@@ -1,0 +1,66 @@
+# 20Q (Twenty Questions) – Project Description
+
+## Vision
+
+A fast, low-latency, multiplayer web game where an LLM Game Master (GM) thinks of a secret word. Players take turns asking **yes/no/unknown/irrelevant** questions and can submit guesses at any time. Rounds are short, competitive, and replayable. The GM is **grounded** in a curated fact sheet plus a cached Wikipedia snippet for the target word to minimize hallucinations.
+
+## Core Objectives
+
+- **Fun first**: snappy answers (<800 ms), clear UI, low friction to join/play.
+- **Reliability**: strictly grounded answers; prefer `unknown` to speculation.
+- **Scalability**: rooms, spectators, leaderboards; cost-effective LLM usage.
+- **Moddable**: easy to add categories/words; optional RAG for long-tail.
+
+## Player Experience
+
+- Join with a name, pick a public room or create one (category/difficulty).
+- See the category, remaining questions, turn order, and a big animated answer card.
+- Ask a question or submit a guess; watch the facts board auto-populate.
+- Win by guessing the word; see a concise reveal with source link and stats.
+
+## Non‑Goals (MVP)
+
+- No mobile app (PWA is fine). No voice chat. No complex social graph.
+
+## Success Criteria
+
+- p50 ≤ 400 ms and p95 ≤ 800 ms per answer.
+- < 0.5¢ model spend per average round (≤15 questions).
+- 95%+ of answers rated correct by internal QA; zero leak of target word.
+
+---
+
+
+
+## Development Approach
+- Iterative development with small changes (max 3 files, max 50 lines per iteration)
+- Each iteration must produce 100% working code
+- Following the TODO.md file for step-by-step implementation
+
+Note on change submissions: When submitting diffs for approval, first describe the logic of the changes in clear English, then provide the code diff.
+
+## Iteration Completion Checklist
+At the end of each iteration, automatically perform these steps without asking for confirmation:
+
+### Pre-Completion Checks (Auto-run):
+- [ ] Run `npm run check-all` to verify no TypeScript errors, linting issues, or unused code (NEVER run `npx tsc --noEmit` or `npm run lint` separately - always use check-all)
+- [ ] Check all modified .ts files against MANUAL_REVIEW.md rules (no explicit return types, no default parameters, no expressions in return)
+- [ ] Provide user with `npm run dev` command to start dev server
+- [ ] Give clear validation steps to verify the iteration goal is achieved
+
+### After User Confirmation:
+- [ ] Update TODO.md checkboxes
+- [ ] Update CLAUDE.md Current Status section with iteration summary
+- [ ] Create git commit with descriptive message (auto-run without confirmation)
+- [ ] Verify no uncommitted changes remain (git status should be clean)
+
+## Architecture Goals
+- TypeScript with strict type checking
+- Modular, extensible codebase
+- Clean separation of concerns
+- Avoid using classes; prefer modules and arrow functions over classes and methods
+
+## Code Style Guidelines
+Most coding standards are automatically enforced by ESLint/TypeScript (see .eslintrc.json). Additional manual review rules that cannot be automatically enforced are documented in MANUAL_REVIEW.md.
+
+
