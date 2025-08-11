@@ -64,9 +64,9 @@ At the end of each iteration, automatically perform these steps without asking f
 Most coding standards are automatically enforced by ESLint/TypeScript (see .eslintrc.json). Additional manual review rules that cannot be automatically enforced are documented in MANUAL_REVIEW.md.
 
 ## Current Status
-**Phase**: Foundation Setup  
-**Completed**: Iteration 5 - Shared Types Package
-**Next Iteration**: 6 - Prisma Setup
+**Phase**: Core Game Logic  
+**Completed**: Iteration 6 - Prisma Setup
+**Next Iteration**: 7 - Database Models
 **Blockers**: None
 
 ### Recent Changes
@@ -75,3 +75,4 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 - **Iteration 3**: Created apps/api with Fastify server, TypeScript configuration, and working health check endpoint
 - **Iteration 4**: Created apps/web with Vite + React + TypeScript, Tailwind CSS, routing, and "20Q Game" homepage
 - **Iteration 5**: Created packages/types with shared TypeScript types (RoomState, RoundState, Player, etc.) and Zod schemas for WebSocket validation, successfully integrated in both API and web apps
+- **Iteration 6**: Added Prisma ORM to apps/api with SQLite database, created schema.prisma with User model, verified Prisma CLI functionality

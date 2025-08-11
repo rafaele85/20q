@@ -38,9 +38,9 @@
 ### ✅ Iteration 6: Prisma Setup
 **Goal**: `npx prisma --version` works and shows Prisma CLI installed
 **Acceptance Criteria**: Prisma CLI available, schema.prisma file created with basic setup
-- [ ] Add Prisma to apps/api dependencies
-- [ ] Create basic schema.prisma with User model only
-- [ ] Verify Prisma CLI works with `npx prisma --version`
+- [x] Add Prisma to apps/api dependencies
+- [x] Create basic schema.prisma with User model only
+- [x] Verify Prisma CLI works with `npx prisma --version`
 
 ### ✅ Iteration 7: Database Models
 **Goal**: `npx prisma db push` creates tables, `npx prisma studio` shows empty tables

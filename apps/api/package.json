@@ -13,7 +13,9 @@
   },
   "dependencies": {
     "fastify": "^5.2.0",
-    "@20q/types": "*"
+    "@20q/types": "*",
+    "prisma": "^6.2.0",
+    "@prisma/client": "^6.2.0"
   },
   "devDependencies": {
     "@20q/config": "*",
