@@ -28,167 +28,242 @@
 
 ### ✅ Iteration 5: Shared Types Package
 **Goal**: Import and use RoomState type in both apps/api and apps/web
-- [ ] Create packages/types for WebSocket contracts
-- [ ] Define RoomState, RoundState, WebSocket event types
-- [ ] Export Zod schemas for validation
+**Acceptance Criteria**: Both API and web apps compile without errors and use shared RoomState type
+- [x] Create packages/types for WebSocket contracts
+- [x] Define RoomState, RoundState, WebSocket event types
+- [x] Export Zod schemas for validation
 
 ## Phase 2: Core Game Logic (Iterations 6-12)
 
-### ✅ Iteration 6: Database Schema
-**Goal**: `npx prisma db push` creates tables, `npx prisma studio` shows empty User/Room/Round/Word tables
-- [ ] Add Prisma to apps/api
-- [ ] Define User, Room, Round, Word models
-- [ ] Create initial migration
+### ✅ Iteration 6: Prisma Setup
+**Goal**: `npx prisma --version` works and shows Prisma CLI installed
+**Acceptance Criteria**: Prisma CLI available, schema.prisma file created with basic setup
+- [ ] Add Prisma to apps/api dependencies
+- [ ] Create basic schema.prisma with User model only
+- [ ] Verify Prisma CLI works with `npx prisma --version`
 
-### ✅ Iteration 7: Basic WebSocket Connection
+### ✅ Iteration 7: Database Models
+**Goal**: `npx prisma db push` creates tables, `npx prisma studio` shows empty tables
+**Acceptance Criteria**: Database created with User, Room, Round, Word tables visible in Prisma Studio
+- [ ] Define User, Room, Round, Word models in schema.prisma
+- [ ] Run `npx prisma db push` to create database
+- [ ] Verify tables exist with `npx prisma studio`
+
+### ✅ Iteration 8: Socket.IO Setup
+**Goal**: Server logs "Socket.IO server started" when API starts
+**Acceptance Criteria**: API server starts with Socket.IO, no connection errors in logs
+- [ ] Add Socket.IO to apps/api dependencies
+- [ ] Initialize Socket.IO server in apps/api
+- [ ] Add basic connection logging (no client yet)
+
+### ✅ Iteration 9: WebSocket Client Connection
 **Goal**: Browser console shows "Connected to server" and server logs "Client connected"
-- [ ] Add Socket.IO to api and web
-- [ ] Implement connection/disconnect handling
-- [ ] Add basic ping/pong to verify connection
+**Acceptance Criteria**: Successful bidirectional connection between web client and API server
+- [ ] Add Socket.IO client to apps/web dependencies
+- [ ] Implement connection in web app
+- [ ] Add ping/pong to verify connection works
 
-### ✅ Iteration 8: Room Management
-**Goal**: Create room via WebSocket, join with room code, see "Player joined" message
-- [ ] Implement room creation and joining
-- [ ] Add room state management with Redis
-- [ ] Basic room event broadcasting
+### ✅ Iteration 10: Room Creation (Memory)
+**Goal**: Create room via WebSocket, get room code back, see "Room created" log
+**Acceptance Criteria**: Room created in memory, returns room code, logs creation event
+- [ ] Implement basic room creation (memory storage only)
+- [ ] Generate unique room codes
+- [ ] Return room code to client
 
-### ✅ Iteration 9: Round State Machine
-**Goal**: Host starts round, state transitions from "idle" → "active", 20-question timer starts
-- [ ] Create round FSM (idle → preloading → active → concluded)
-- [ ] Add timer management
+### ✅ Iteration 11: Room Joining
+**Goal**: Join room with code via WebSocket, see "Player joined" message in both server and client
+**Acceptance Criteria**: Player can join existing room, both participants see join event
+- [ ] Implement room joining by code
+- [ ] Add basic room state tracking
+- [ ] Broadcast join events to room participants
+
+### ✅ Iteration 12: Round State Tracking
+**Goal**: Host starts round, server logs "Round started" with status "active"
+**Acceptance Criteria**: Round state changes from idle to active, logged to console
+- [ ] Add basic round state management (idle → active)
+- [ ] Implement round start command
+- [ ] Log state transitions
+
+### ✅ Iteration 13: Turn Order System
+**Goal**: Round shows current turn player in server logs and client UI
+**Acceptance Criteria**: Turn rotates between players, current turn visible
 - [ ] Implement turn order logic
+- [ ] Track current turn player
+- [ ] Display current turn in UI
 
-### ✅ Iteration 10: Question/Answer Flow
-**Goal**: Player asks "Is it alive?", receives mock "Yes" answer, question appears in history
-- [ ] Add question submission handling
-- [ ] Basic answer validation and broadcasting
-- [ ] Question history tracking
+### ✅ Iteration 14: Question Submission
+**Goal**: Player asks "Is it alive?", server logs "Question received: Is it alive?"
+**Acceptance Criteria**: Question sent via WebSocket, received and logged by server
+- [ ] Add question submission form in web app
+- [ ] Handle question events in API
+- [ ] Validate question format and log
 
-### ✅ Iteration 11: Guess Submission
-**Goal**: Player guesses correct word, round ends with "You won!" message
-- [ ] Implement guess submission logic
-- [ ] Add win condition checking
-- [ ] Basic scoring system
+### ✅ Iteration 15: Mock Answer System
+**Goal**: Server responds with mock "Yes" answer, appears in both client logs and UI
+**Acceptance Criteria**: Mock answers returned immediately, displayed in question history
+- [ ] Implement mock answer responses
+- [ ] Add question history to UI
+- [ ] Broadcast answers to all room participants
 
-### ✅ Iteration 12: LLM GM Service
+### ✅ Iteration 16: Guess Submission
+**Goal**: Player submits guess "apple", server logs "Guess received: apple"
+**Acceptance Criteria**: Guess sent via WebSocket, received and logged by server
+- [ ] Add guess submission form in web app
+- [ ] Handle guess events in API
+- [ ] Log all guess attempts
+
+### ✅ Iteration 17: Win Condition (Mock)
+**Goal**: Guess "apple" (hardcoded correct answer) shows "You won!" message
+**Acceptance Criteria**: Mock win condition triggers, victory message displayed
+- [ ] Add hardcoded correct answer "apple"
+- [ ] Check guesses against correct answer
+- [ ] Display win/lose messages
+
+### ✅ Iteration 18: LLM Package Setup
+**Goal**: `npm run dev` starts API with "LLM service initialized" log
+**Acceptance Criteria**: LLM package created, OpenAI client initialized (no API calls yet)
+- [ ] Create packages/llm with OpenAI dependency
+- [ ] Initialize OpenAI client
+- [ ] Add basic configuration and logging
+
+### ✅ Iteration 19: First LLM Integration
 **Goal**: Ask "Is it edible?" about "apple", get real OpenAI response "Yes"
-- [ ] Create packages/llm with OpenAI integration
+**Acceptance Criteria**: Real LLM response replaces mock answers, logged and displayed
+- [ ] Replace mock answers with LLM calls
 - [ ] Implement basic GM prompting
-- [ ] Add guardrails and timeout handling
+- [ ] Add error handling and timeouts
 
-## Phase 3: Content & UI (Iterations 13-18)
+## Phase 3: Content & UI (Iterations 20-25)
 
-### ✅ Iteration 13: Word Content System
-**Goal**: Start round, random word selected from Animals/Easy category, stored in database
-- [ ] Create packages/content with word catalog
-- [ ] Add categories and difficulty levels
-- [ ] Seed basic word database
+### ✅ Iteration 20: Static Word List
+**Goal**: Server logs "Selected word: apple from Animals/Easy" when round starts
+**Acceptance Criteria**: Hardcoded word list, random selection logged
+- [ ] Create packages/content with static word arrays
+- [ ] Add basic categories (Animals, Objects)
+- [ ] Implement random word selection
 
-### ✅ Iteration 14: Game UI Components
-**Goal**: Styled lobby shows players list, join/create room buttons, category selector
-- [ ] Create packages/ui with shared components
-- [ ] Build room lobby UI
-- [ ] Add basic game board layout
+### ✅ Iteration 21: Database Word Storage
+**Goal**: `npx prisma studio` shows Word table with seeded animals and objects
+**Acceptance Criteria**: Words stored in database, selectable by category
+- [ ] Add Word model to database
+- [ ] Create seed script for basic words
+- [ ] Update word selection to use database
 
-### ✅ Iteration 15: Question Interface
-**Goal**: Question input has character limit, submit button, shows whose turn it is
-- [ ] Add question input form
-- [ ] Display question history
-- [ ] Show current turn indicator
+### ✅ Iteration 22: Basic Lobby UI
+**Goal**: Navigate to /lobby shows "Create Room" and "Join Room" buttons
+**Acceptance Criteria**: Basic lobby page with room creation/joining forms
+- [ ] Create lobby route in web app
+- [ ] Add room creation form
+- [ ] Add room joining form
 
-### ✅ Iteration 16: Answer Display
-**Goal**: Answer appears with 300ms animation, shows response time, auto-adds to facts
-- [ ] Animated answer cards
-- [ ] Facts board auto-population
-- [ ] Answer timing display
+### ✅ Iteration 23: Room UI Components
+**Goal**: In room, see player list and "Start Game" button (host only)
+**Acceptance Criteria**: Room page shows participants, host controls visible
+- [ ] Create room view component
+- [ ] Display connected players
+- [ ] Show host-only controls
 
-### ✅ Iteration 17: Guess Interface
-**Goal**: Guess button available anytime, wrong guess shows feedback, doesn't end game
-- [ ] Guess submission form
-- [ ] Guess validation feedback
-- [ ] Win/lose state display
+### ✅ Iteration 24: Game Board Layout
+**Goal**: Game view shows question input, answer area, and guess button
+**Acceptance Criteria**: All game controls visible and functional (no styling needed)
+- [ ] Create game board component
+- [ ] Add question input with character limit
+- [ ] Add guess submission form
 
-### ✅ Iteration 18: Game Results
-**Goal**: Round end shows target word, winner, time taken, questions used, "Play Again" button
-- [ ] Round completion screen
-- [ ] Stats display (time, questions used)
-- [ ] Next round options
+### ✅ Iteration 25: Question History Display
+**Goal**: After asking question, see it listed with answer in history panel
+**Acceptance Criteria**: Q&A history displayed chronologically
+- [ ] Add question history component
+- [ ] Display questions with answers
+- [ ] Show turn indicators
 
-## Phase 4: Polish & Features (Iterations 19-25)
+## Phase 4: Polish & Features (Iterations 26-32)
 
-### ✅ Iteration 19: Room Settings
-**Goal**: Host selects "Animals/Hard" category, difficulty affects word selection
-- [ ] Category selection
-- [ ] Difficulty settings
-- [ ] Room privacy controls
+### ✅ Iteration 26: Answer Animation
+**Goal**: Answer appears with fade-in animation, takes 300ms to fully appear
+**Acceptance Criteria**: CSS animation on answer display, smooth visual feedback
+- [ ] Add CSS animations to answer cards
+- [ ] Implement answer timing display
+- [ ] Add loading states
 
-### ✅ Iteration 20: Player Management
-**Goal**: Players can change names, spectators see game without participating
-- [ ] Player name management
-- [ ] Spectator mode
-- [ ] Host controls
+### ✅ Iteration 27: Room Settings UI
+**Goal**: Host sees category dropdown with Animals/Objects, selection affects word pool
+**Acceptance Criteria**: Settings form functional, category selection works
+- [ ] Add room settings form
+- [ ] Implement category selection
+- [ ] Connect settings to word selection
 
-### ✅ Iteration 21: Chat System
-**Goal**: Send "Good guess!" message, appears in chat sidebar with timestamp
-- [ ] Basic room chat
-- [ ] Message filtering
-- [ ] Chat history
+### ✅ Iteration 28: Basic Scoring
+**Goal**: Win shows "Score: 85 points (15 questions used)" message
+**Acceptance Criteria**: Score calculated based on questions, displayed at round end
+- [ ] Implement basic scoring algorithm
+- [ ] Display score on win/loss
+- [ ] Track questions used
 
-### ✅ Iteration 22: Scoring & Leaderboards
-**Goal**: Win awards points based on questions used, leaderboard shows top 10 players
-- [ ] Implement scoring algorithm
-- [ ] Create leaderboard views
-- [ ] Track player statistics
+### ✅ Iteration 29: Error Handling
+**Goal**: Disconnect shows "Connection lost" message, reconnect restores game state
+**Acceptance Criteria**: Graceful handling of connection issues
+- [ ] Add connection status indicators
+- [ ] Implement reconnection logic
+- [ ] Preserve game state on reconnect
 
-### ✅ Iteration 23: Performance Optimization
-**Goal**: Answer latency under 400ms, Redis caches word facts, database queries <50ms
-- [ ] Add Redis caching
-- [ ] Optimize LLM response times
-- [ ] Database query optimization
+### ✅ Iteration 30: Basic Chat
+**Goal**: Send "Good guess!" message, appears with timestamp in sidebar
+**Acceptance Criteria**: Room chat functional with message history
+- [ ] Add chat input and display
+- [ ] Implement message broadcasting
+- [ ] Add timestamps to messages
 
-### ✅ Iteration 24: Error Handling
-**Goal**: Disconnect/reconnect preserves game state, errors show user-friendly messages
-- [ ] Comprehensive error boundaries
-- [ ] Graceful failure handling
-- [ ] User feedback on errors
+### ✅ Iteration 31: Performance Monitoring
+**Goal**: Server logs "Answer latency: 250ms" for each LLM response
+**Acceptance Criteria**: Response time tracking, logged for each answer
+- [ ] Add response time tracking
+- [ ] Log performance metrics
+- [ ] Add basic health monitoring
 
-### ✅ Iteration 25: Testing Setup
-**Goal**: `npm test` passes 20+ tests, Playwright automates full game flow
-- [ ] Unit tests for core logic
-- [ ] Integration tests for WebSocket events
-- [ ] E2E tests with Playwright
+### ✅ Iteration 32: Testing Framework
+**Goal**: `npm test` runs and passes 5+ basic unit tests
+**Acceptance Criteria**: Test framework set up, basic tests passing
+- [ ] Add Jest/Vitest to packages
+- [ ] Write basic unit tests
+- [ ] Set up test scripts
 
-## Phase 5: Production Readiness (Iterations 26-30)
+## Phase 5: Production Readiness (Iterations 33-37)
 
-### ✅ Iteration 26: Security & Validation
-**Goal**: Rate limiter blocks spam (5 questions/min), XSS attempts are sanitized
-- [ ] Input sanitization
-- [ ] Rate limiting
-- [ ] Authentication system
+### ✅ Iteration 33: Redis Integration
+**Goal**: Server logs "Redis connected" on startup, room state persists between restarts
+**Acceptance Criteria**: Redis caching working, game state persistence
+- [ ] Add Redis to API dependencies
+- [ ] Implement room state caching
+- [ ] Add Redis connection logging
 
-### ✅ Iteration 27: Monitoring & Logging
-**Goal**: `/metrics` endpoint shows answer latency, logs are structured JSON with correlation IDs
-- [ ] Structured logging with pino
-- [ ] Metrics collection
-- [ ] Health checks
+### ✅ Iteration 34: Input Validation
+**Goal**: Send malicious input, server logs "Invalid input blocked" and sanitizes
+**Acceptance Criteria**: All inputs validated, XSS attempts blocked
+- [ ] Add input sanitization
+- [ ] Implement rate limiting
+- [ ] Add validation logging
 
-### ✅ Iteration 28: Deployment Setup
-**Goal**: `docker-compose up` starts full stack, GitHub Actions deploys on push
-- [ ] Docker configurations
-- [ ] Environment management
-- [ ] CI/CD pipeline
+### ✅ Iteration 35: Docker Setup
+**Goal**: `docker-compose up` starts API, web, and database successfully
+**Acceptance Criteria**: Full stack runs in containers, services communicate
+- [ ] Create Dockerfiles for API and web
+- [ ] Add docker-compose.yml
+- [ ] Test container deployment
 
-### ✅ Iteration 29: RAG Integration (Optional)
-**Goal**: Ask about obscure topic, GM uses Wikipedia snippet for grounded answer
-- [ ] Create packages/retrieval
-- [ ] Wikipedia snippet fetching
-- [ ] Vector search implementation
+### ✅ Iteration 36: Structured Logging
+**Goal**: All logs show as JSON with correlation IDs in console
+**Acceptance Criteria**: Pino logging integrated, structured log format
+- [ ] Replace console.log with pino
+- [ ] Add correlation IDs
+- [ ] Implement structured logging
 
-### ✅ Iteration 30: Final Polish
-**Goal**: Game works perfectly on mobile, smooth animations, <400ms answer latency
-- [ ] Mobile responsiveness
-- [ ] Animations with Framer Motion
-- [ ] Performance tuning
+### ✅ Iteration 37: CI/CD Pipeline
+**Goal**: Push to GitHub triggers build, tests pass, deployment succeeds
+**Acceptance Criteria**: GitHub Actions workflow runs successfully
+- [ ] Create GitHub Actions workflow
+- [ ] Add automated testing
+- [ ] Set up deployment pipeline
 
 ## Success Criteria Checklist
 - [ ] Answer latency: p50 ≤ 400ms, p95 ≤ 800ms
@@ -199,5 +274,5 @@
 
 ## Current Status
 **Phase**: Foundation Setup
-**Next Iteration**: 1 - Initialize Monorepo Structure
+**Next Iteration**: 6 - Prisma Setup
 **Blockers**: None

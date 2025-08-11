@@ -45,8 +45,8 @@ At the end of each iteration, automatically perform these steps without asking f
 ### Pre-Completion Checks (Auto-run):
 - [ ] Run `npm run check-all` to verify no TypeScript errors, linting issues, or unused code (NEVER run `npx tsc --noEmit` or `npm run lint` separately - always use check-all)
 - [ ] Check all modified .ts files against MANUAL_REVIEW.md rules (no explicit return types, no default parameters, no expressions in return)
-- [ ] Provide user with `npm run dev` command to start dev server
-- [ ] Give clear validation steps to verify the iteration goal is achieved
+- [ ] Provide acceptance criteria and testing instructions for the user
+- [ ] Ask for user confirmation that the iteration goal is achieved and working as expected
 
 ### After User Confirmation:
 - [ ] Update TODO.md checkboxes
@@ -65,8 +65,8 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Foundation Setup  
-**Completed**: Iteration 4 - Web App Scaffold
-**Next Iteration**: 5 - Shared Types Package
+**Completed**: Iteration 5 - Shared Types Package
+**Next Iteration**: 6 - Prisma Setup
 **Blockers**: None
 
 ### Recent Changes
@@ -74,3 +74,4 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 - **Iteration 2**: Created packages/config with comprehensive ESLint rules from LINTER-RULES.txt and strict TypeScript configuration
 - **Iteration 3**: Created apps/api with Fastify server, TypeScript configuration, and working health check endpoint
 - **Iteration 4**: Created apps/web with Vite + React + TypeScript, Tailwind CSS, routing, and "20Q Game" homepage
+- **Iteration 5**: Created packages/types with shared TypeScript types (RoomState, RoundState, Player, etc.) and Zod schemas for WebSocket validation, successfully integrated in both API and web apps
