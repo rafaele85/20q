@@ -1,0 +1,28 @@
+{
+  "name": "20q",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run -ws build",
+    "dev": "npm run -ws dev",
+    "lint": "npm run -ws lint",
+    "lint:fix": "npm run -ws lint:fix",
+    "typecheck": "npm run -ws typecheck",
+    "test": "npm run -ws test",
+    "e2e": "npm run -ws e2e",
+    "check-all": "npm run typecheck && npm run lint"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}

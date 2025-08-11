@@ -4,9 +4,9 @@
 
 ### ✅ Iteration 1: Initialize Monorepo Structure
 **Goal**: `npm install` and `npm run lint` work from root directory
-- [ ] Create root package.json with npm workspaces
-- [ ] Create .gitignore, .nvmrc, tsconfig.base.json
-- [ ] Setup basic folder structure (apps/, packages/, infra/)
+- [x] Create root package.json with npm workspaces
+- [x] Create .gitignore, .nvmrc, tsconfig.base.json
+- [x] Setup basic folder structure (apps/, packages/, infra/)
 
 ### ✅ Iteration 2: Shared Configuration
 **Goal**: All packages extend shared ESLint config and pass `npm run typecheck`
