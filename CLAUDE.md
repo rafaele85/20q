@@ -65,11 +65,12 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Foundation Setup  
-**Completed**: Iteration 3 - API App Scaffold
-**Next Iteration**: 4 - Web App Scaffold
+**Completed**: Iteration 4 - Web App Scaffold
+**Next Iteration**: 5 - Shared Types Package
 **Blockers**: None
 
 ### Recent Changes
 - **Iteration 1**: Set up npm workspaces monorepo with root package.json, TypeScript base config, and folder structure
 - **Iteration 2**: Created packages/config with comprehensive ESLint rules from LINTER-RULES.txt and strict TypeScript configuration
 - **Iteration 3**: Created apps/api with Fastify server, TypeScript configuration, and working health check endpoint
+- **Iteration 4**: Created apps/web with Vite + React + TypeScript, Tailwind CSS, routing, and "20Q Game" homepage

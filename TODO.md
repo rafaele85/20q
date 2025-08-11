@@ -22,9 +22,9 @@
 
 ### ✅ Iteration 4: Web App Scaffold  
 **Goal**: Navigate to localhost:5173 shows "20Q Game" homepage
-- [ ] Create apps/web with Vite + React
-- [ ] Setup TypeScript, package.json, Tailwind CSS
-- [ ] Add basic routing and home page
+- [x] Create apps/web with Vite + React
+- [x] Setup TypeScript, package.json, Tailwind CSS
+- [x] Add basic routing and home page
 
 ### ✅ Iteration 5: Shared Types Package
 **Goal**: Import and use RoomState type in both apps/api and apps/web

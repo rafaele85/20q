@@ -1,5 +1,148 @@
-
 # 20Q (Twenty Questions) – Architecture
+
+
+
+### Key Services
+
+- **API/Gateway (HTTP + WS)**: auth, lobby, matchmaking, room lifecycle, WebSocket relay.
+- **Game Orchestrator**: state machine per room (turns, timers, scores).
+- **LLM Judge/GM**: answers yes/no/unknown/irrelevant using preloaded facts + (optional) RAG over a cached Wikipedia snippet of the target.
+- **Content Service**: word catalog (curated JSON + Wikidata/Wikipedia links), difficulty tiers, category filters.
+- **Cache/State**: in-memory + Redis (room state, preloaded snippets/facts, rate-limits).
+- **Storage**: Postgres (users, results, leaderboards, telemetry), object store (logs/replays).
+- **Vector store (optional)**: FAISS/Chroma/pgvector for snippet retrieval if you use RAG.
+
+
+
+### Flow per Question
+
+Client → WS → Game Orchestrator → (retrieve snippet/facts from cache) → LLM Judge (yes/no JSON) → Orchestrator updates state → Broadcast to room.
+
+### Latency Budget
+
+- Retrieval (cached): \~10–30 ms
+- LLM call (small prompt): 120–500 ms
+- Round-trip (EU): 50–100 ms
+- Target: ≤400–800 ms per answer.
+
+## Packages & Libraries (TypeScript-First)
+
+### Backend
+
+- Runtime: Node.js (Fastify or NestJS)
+- WebSockets: `ws` or `socket.io`
+- State & queues: Redis (`ioredis`), optional BullMQ
+- DB: Postgres (`pg` / Prisma ORM)
+- Auth: `passport` or JWT (`jsonwebtoken`)
+- LLM: OpenAI SDK (or `@anthropic-ai/sdk`), LangChain (optional)
+- Retrieval (optional): `pgvector`, `faiss-node`, or `chromadb`
+- Schema validation: `zod`
+- Rate limiting: `rate-limiter-flexible`
+- Telemetry: `pino`, `opentelemetry`, `prom-client`
+
+### Frontend
+
+- React + Vite
+- State: Zustand / Redux Toolkit
+- UI: Tailwind + shadcn/ui
+- Realtime: `socket.io-client` or native WS
+- Forms/validation: React Hook Form + Zod
+- Animations: Framer Motion
+- Optional: XState for mirrored client/server state machines
+
+## Multiplayer Design
+
+### Room Model
+
+- Lobby lists open rooms; players can Create, Join, or Spectate.
+- Roles: Host, Players, Spectators.
+- Turn order: round-robin or free ask with cooldown.
+- Anti-spam: per-user WS rate limit, per-room Q throttle.
+- Scoring: 100 − 3×(questions used); bonus for early guess.
+- Fairness: GM never reveals word; guesses via dedicated action.
+
+### Message Protocol (WS)
+
+- `room.join`, `room.state`, `round.start`, `question.submit`, `answer.emit`, `guess.submit`, `round.end`, `chat.post`
+- All payloads validated with Zod, versioned.
+
+### Persistence
+
+- Save round summary: secret word, category, Q/A log, winner, duration.
+
+## LLM Prompt & RAG (Minimal + Safe)
+
+### Preload Step
+
+- Pick word → fetch facts + snippet → cache in Redis.
+
+### Answering Step
+
+- System prompt: strict arbiter, JSON output `{answer, note?}`
+- User prompt: includes facts, snippet, question.
+- Validate JSON; timeout fallback → `unknown`.
+
+### Hallucination Controls
+
+- Small context window (≤1–2 KB)
+- Force discrete labels
+- Confidence check → downgrade to `unknown` if unsupported
+
+## Game UI
+
+### Top Bar
+
+- Room code, category/difficulty, timer, question count, remaining questions.
+
+### Main Panel
+
+- Animated answer card
+- Known facts as chips
+- Question log
+
+### Right Sidebar
+
+- Turn queue
+- Players list with scores
+- Guess input
+- Hint token (optional)
+
+### Modals
+
+- Start round setup
+- End round reveal
+
+### Mobile
+
+- Bottom dock for Ask / Guess / Chat
+
+## Game Flow (UX)
+
+1. Start page → Play/Create Room → Lobby
+2. Host starts round → Preload target
+3. Players take turns asking → LLM answers
+4. Correct guess or Q limit reached → End screen
+5. Play again or exit
+
+## Data Shapes
+
+```ts
+User { id, name, createdAt }
+Room { id, code, isPublic, hostId, settingsJson, createdAt }
+Round { id, roomId, wordId, startedAt, endedAt, winnerUserId, statsJson }
+Word { id, text, category, difficulty, sourceUrl, factsJson, snippet, createdAt }
+
+RoomState { players[], spectators[], turnIndex, cooldowns }
+RoundState { wordId, facts, snippet, remaining, qLog[], guesses[], startedAt }
+```
+
+## Scaling & Ops
+
+- Horizontal scale: stateless API pods; sticky WS or Redis Pub/Sub.
+- Shards: room affinity.
+- Observability: latency, error rates, token usage.
+- Abuse controls: profanity filter, rate limits, captcha.
+
 
 ## High-Level Components
 
