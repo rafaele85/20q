@@ -10,9 +10,9 @@
 
 ### ✅ Iteration 2: Shared Configuration
 **Goal**: All packages extend shared ESLint config and pass `npm run typecheck`
-- [ ] Create packages/config with ESLint and TypeScript base configs
-- [ ] Configure ESLint rules (formatting + linting)
-- [ ] Setup workspace-level scripts
+- [x] Create packages/config with ESLint and TypeScript base configs
+- [x] Configure ESLint rules (formatting + linting)
+- [x] Setup workspace-level scripts
 
 ### ✅ Iteration 3: API App Scaffold
 **Goal**: `curl localhost:3000/health` returns 200 OK when running `npm run dev`

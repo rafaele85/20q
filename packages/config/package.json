@@ -1,0 +1,23 @@
+{
+  "name": "@20q/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "echo 'No TypeScript files to lint in config package'",
+    "lint:fix": "echo 'No TypeScript files to lint in config package'",
+    "typecheck": "echo 'No TypeScript files to check in config package'"
+  },
+  "exports": {
+    "./eslint": "./eslint.config.js",
+    "./typescript": "./tsconfig.json"
+  },
+  "dependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.18.2",
+    "@typescript-eslint/parser": "^8.18.2",
+    "eslint": "^9.18.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,180 @@
+No console usage - Warns when console is used (should be avoided in production)
+
+Prefer const - Enforces using const instead of let when variables aren't reassigned (error)
+
+No var - Disallows var declarations (must use let/const instead, error)
+
+Strict equality - Requires === and !== instead of ==/!= (error)
+
+Semicolons required - Enforces semicolons at line ends (error)
+
+Trailing commas - Requires trailing commas in multiline objects/arrays (error)
+
+Single quotes - Enforces single quotes for strings (error)
+
+2-space indentation - Requires 2 spaces for indentation (error)
+
+Spaces inside curly braces - Requires { space } in objects (error)
+
+No spaces inside array brackets - Forbids [ space ] in arrays (error)
+
+Unused variables - Errors on unused variables and parameters
+
+Consistent curly braces - Requires braces for all control statements (even single-line, error)
+
+TypeScript functions require explicit return types (e.g., function foo(): number).
+
+Warns when any is used as a type (discourages untyped code).
+
+Errors if a switch case falls through (missing break or return).
+
+arrow-parens: Requires parentheses around arrow function parameters ((x) => x).
+
+arrow-spacing: Enforces spacing around arrow functions (() => {}).
+
+brace-style: Requires consistent brace placement (e.g., { on the same line).
+
+comma-spacing: Spaces after commas, but not before ([1, 2, 3]).
+
+consistent-this: Forces this to be aliased consistently (e.g., const self = this).
+
+dot-notation: Requires obj.prop instead of obj['prop'] where possible.
+
+prefer-arrow-callback: Prefers arrow functions over function expressions.
+
+func-call-spacing: Bans spaces between function names and parens (foo() not foo ()).
+
+key-spacing: Strict alignment in object properties ({ key: value }).
+
+keyword-spacing: Spaces around keywords like if, for, etc.
+
+linebreak-style: Forces Unix line endings (\n).
+
+new-parens: Requires parentheses when using new (new Foo()).
+
+semi-spacing: No space before semicolons, space after (;).
+
+space-infix-ops: Spaces around operators (x + y).
+
+space-before-blocks: Space before blocks (if () {).
+
+space-before-function-paren:
+- No space for named functions (function foo()).
+- Space for anonymous functions (function ()).
+- Space for async arrows (async () =>).
+
+space-in-parens: No spaces inside parentheses ((x) not ( x )).
+
+space-unary-ops: Spaces after unary operators (!x).
+
+array-bracket-newline: Multiline arrays must have brackets on new lines if >=3 items.
+
+array-element-newline: Each array element on a new line in multiline arrays.
+
+object-property-newline: Each property on a new line if object is multiline.
+
+object-curly-newline: Multiline objects must have braces on new lines if >=3 properties.
+
+function-call-argument-newline: Consistent line breaks in function arguments.
+
+function-paren-newline: Multiline arguments must have parens on new lines.
+
+newline-per-chained-call: Newlines for chained methods (e.g., a().b().c()).
+
+no-bitwise: Bans bitwise operators (&, |, etc.).
+
+no-caller: Bans arguments.caller/arguments.callee.
+
+no-confusing-arrow: Prevents ambiguous arrow functions (e.g., x => (y ? 1 : 2)).
+
+no-empty: Errors on empty blocks (if (x) {}).
+
+no-eq-null: Bans == null/!= null (use ===).
+
+no-extend-native: Warns against modifying native prototypes (e.g., Array.prototype.foo = ...).
+
+no-lonely-if: Bans if as the only statement in an else block.
+
+no-new-object: Bans new Object() (use {}).
+
+no-new-wrappers: Bans new String/Number/Boolean.
+
+no-process-exit: Bans process.exit() (use graceful shutdowns).
+
+no-prototype-builtins: Bans direct Object.prototype methods (e.g., obj.hasOwnProperty()).
+
+no-return-assign: Bans assignments in return statements (return x = 1).
+
+no-shadow: Disallows variable shadowing (e.g., redeclaring let x in a nested scope).
+
+no-undef: Errors on undefined variables (but allows typeof checks).
+
+no-useless-computed-key: Bans unnecessary computed keys ({ ['a']: 1 } → { a: 1 }).
+
+strict: Enforces global 'use strict'.
+
+yoda: Bans Yoda conditions (if (42 === x) → if (x === 42)).
+
+no-multiple-empty-lines: Max 1 empty line (0 at file end).
+
+eol-last: Requires newline at end of file.
+
+padded-blocks: Bans padding inside blocks ({x} not { x }).
+
+padding-line-between-statements:
+- Blank lines around return, throw, break.
+- Blank lines after const/let/var/if.
+- No blank lines between consecutive case statements.
+
+@typescript-eslint/no-floating-promises: Errors on unhandled Promises (must use await or .catch()).
+
+no-debugger: Errors on debugger statements.
+
+no-underscore-dangle: Bans dangling underscores in identifiers (_private).
+
+no-alert: Bans alert(), confirm(), prompt().
+
+no-lone-blocks: Disallows unnecessary standalone blocks ({ foo(); }).
+
+no-await-in-loop: Disallows await inside loops (may indicate inefficient code)
+
+no-case-declarations: Requires block-scoping in case statements
+
+no-class-assign: Disallows reassigning class names
+
+no-compare-neg-zero: Bans comparisons with -0 (use Object.is(x, -0))
+
+no-cond-assign: Prevents assignments in conditional expressions
+
+no-constant-condition: Flags constant conditions (e.g., if (true))
+
+no-multi-assign: Disallows chained assignments (a = b = c = 1)
+
+no-process-env: Bans direct process.env usage (encourages config objects)
+
+prefer-destructuring: Encourages destructuring assignments
+
+prefer-numeric-literals: Prefers 0x1 over parseInt()
+
+prefer-promise-reject-errors: Requires Error objects in Promise.reject()
+
+prefer-rest-params: Favors ...args over arguments
+
+prefer-spread: Encourages spread syntax over .apply()
+
+prefer-template: Requires template literals over string concatenation
+
+No magic numbers (exceptions: 0, 1, -1, 2)
+
+Prefer typescript types over interfaces 
+
+No explicit function return types
+
+Max number of function arguments: 2. If there are more than 2 arguments, wrap them into an object
+
+**No Expressions in Return**: Always return a single constant or variable, never expressions or calculations
+
+No TODO comments in code. All TODOs should go into TODO.md file
+
+use commas and not semicolons as field separator in type definitions
+
