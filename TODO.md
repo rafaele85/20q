@@ -52,9 +52,9 @@
 ### ✅ Iteration 8: Socket.IO Setup
 **Goal**: Server logs "Socket.IO server started" when API starts
 **Acceptance Criteria**: API server starts with Socket.IO, no connection errors in logs
-- [ ] Add Socket.IO to apps/api dependencies
-- [ ] Initialize Socket.IO server in apps/api
-- [ ] Add basic connection logging (no client yet)
+- [x] Add Socket.IO to apps/api dependencies
+- [x] Initialize Socket.IO server in apps/api
+- [x] Add basic connection logging (no client yet)
 
 ### ✅ Iteration 9: WebSocket Client Connection
 **Goal**: Browser console shows "Connected to server" and server logs "Client connected"

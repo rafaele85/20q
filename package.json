@@ -15,11 +15,15 @@
     "typecheck": "npm run -ws typecheck",
     "test": "npm run -ws test",
     "e2e": "npm run -ws e2e",
-    "check-all": "npm run typecheck && npm run lint"
+    "check-unused": "cd apps/api && npx ts-prune && cd ../web && npx ts-prune && cd ../../packages/types && npx ts-prune",
+    "check-circular": "madge --circular --extensions ts,tsx apps packages",
+    "check-all": "npm run typecheck && npm run lint && npm run check-unused && npm run check-circular"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "ts-prune": "^0.10.3",
+    "madge": "^8.0.0"
   },
   "engines": {
     "node": ">=18.0.0",

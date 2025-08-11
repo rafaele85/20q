@@ -15,7 +15,9 @@
     "fastify": "^5.2.0",
     "@20q/types": "*",
     "prisma": "^6.2.0",
-    "@prisma/client": "^6.2.0"
+    "@prisma/client": "^6.2.0",
+    "socket.io": "^4.8.1",
+    "@fastify/websocket": "^11.0.1"
   },
   "devDependencies": {
     "@20q/config": "*",
