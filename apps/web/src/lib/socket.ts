@@ -62,6 +62,29 @@ class SocketService {
     return Promise.reject(new Error('Socket not connected'));
   }
 
+  joinRoom(roomCode: string, playerName: string) {
+    if (this.socket) {
+      this.socket.emit('room:join', {
+        roomCode,
+        playerName, 
+      });
+      
+      return new Promise((resolve, reject) => {
+        this.socket?.once('room:joined', (response) => {
+          if (response.success) {
+            console.log('Joined room:', response.room.code);
+            resolve(response.room);
+          } else {
+            console.error('Failed to join room:', response.error);
+            reject(new Error(response.error));
+          }
+        });
+      });
+    }
+    
+    return Promise.reject(new Error('Socket not connected'));
+  }
+
   getSocket() {
     return this.socket;
   }

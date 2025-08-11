@@ -73,9 +73,9 @@
 ### ✅ Iteration 11: Room Joining
 **Goal**: Join room with code via WebSocket, see "Player joined" message in both server and client
 **Acceptance Criteria**: Player can join existing room, both participants see join event
-- [ ] Implement room joining by code
-- [ ] Add basic room state tracking
-- [ ] Broadcast join events to room participants
+- [x] Implement room joining by code
+- [x] Add basic room state tracking
+- [x] Broadcast join events to room participants
 
 ### ✅ Iteration 12: Round State Tracking
 **Goal**: Host starts round, server logs "Round started" with status "active"

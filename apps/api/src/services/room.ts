@@ -74,6 +74,68 @@ class RoomService {
   getAllRooms() {
     return Array.from(this.rooms.values());
   }
+
+  addPlayerToRoom({ 
+    roomId, 
+    playerId, 
+    playerName,
+  }: { 
+    roomId: string; 
+    playerId: string; 
+    playerName: string; 
+  }) {
+    const room = this.rooms.get(roomId);
+    
+    if (!room) {
+      throw new Error('Room not found');
+    }
+
+    // Check if player is already in room
+    if (room.players.find((p) => p.id === playerId)) {
+      throw new Error('Player already in room');
+    }
+
+    // Check room capacity
+    if (room.players.length >= room.settings.maxPlayers) {
+      throw new Error('Room is full');
+    }
+
+    const player = {
+      id: playerId,
+      name: playerName,
+      isHost: playerId === room.hostId,
+      joinedAt: new Date().toISOString(),
+    };
+
+    room.players.push(player);
+    
+    return room;
+  }
+
+  removePlayerFromRoom(roomId: string, playerId: string) {
+    const room = this.rooms.get(roomId);
+    
+    if (!room) {
+      return null;
+    }
+
+    const playerIndex = room.players.findIndex((p) => p.id === playerId);
+    
+    if (playerIndex === -1) {
+      return null;
+    }
+
+    room.players.splice(playerIndex, 1);
+    
+    // If room is empty, delete it
+    if (room.players.length === 0) {
+      this.deleteRoom(roomId);
+      
+      return null;
+    }
+    
+    return room;
+  }
 }
 
 export const roomService = new RoomService();

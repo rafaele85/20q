@@ -54,6 +54,31 @@ const start = async () => {
       
       socket.on('disconnect', () => {
         fastify.log.info(`Client disconnected: ${socket.id}`);
+        
+        // Clean up player from any rooms they were in
+        const allRooms = roomService.getAllRooms();
+        
+        for (const room of allRooms) {
+          const wasInRoom = room.players.some((p) => p.id === socket.id);
+          
+          if (wasInRoom) {
+            const updatedRoom = roomService.removePlayerFromRoom(room.id, socket.id);
+            
+            if (updatedRoom) {
+              // Broadcast player left to remaining players
+              socket.to(room.id).emit('player:left', {
+                playerId: socket.id,
+                room: updatedRoom,
+              });
+              
+              fastify.log.info(`Player ${socket.id} left room ${room.code}`);
+            } else {
+              fastify.log.info(`Room ${room.code} deleted (empty)`);
+            }
+            
+            break; // Player can only be in one room at a time
+          }
+        }
       });
 
       // Ping/pong for latency testing
@@ -78,6 +103,64 @@ const start = async () => {
           socket.emit('room:created', {
             success: false,
             error: 'Failed to create room',
+          });
+        }
+      });
+
+      // Room joining
+      socket.on('room:join', (data) => {
+        try {
+          const { roomCode, playerName } = data;
+          const playerId = socket.id;
+          
+          if (!roomCode || !playerName) {
+            socket.emit('room:joined', {
+              success: false,
+              error: 'Room code and player name are required',
+            });
+            
+            return;
+          }
+
+          const room = roomService.getRoomByCode(roomCode);
+          
+          if (!room) {
+            socket.emit('room:joined', {
+              success: false,
+              error: 'Room not found',
+            });
+            
+            return;
+          }
+
+          const updatedRoom = roomService.addPlayerToRoom({
+            roomId: room.id,
+            playerId,
+            playerName, 
+          });
+          
+          // Join the socket to the room for broadcasting
+          void socket.join(room.id);
+          
+          fastify.log.info(`Player ${playerName} (${playerId}) joined room ${room.code}`);
+          
+          // Notify the player they joined successfully
+          socket.emit('room:joined', {
+            success: true,
+            room: updatedRoom,
+            playerId,
+          });
+
+          // Broadcast to all other players in the room
+          socket.to(room.id).emit('player:joined', {
+            player: updatedRoom.players.find((p) => p.id === playerId),
+            room: updatedRoom,
+          });
+        } catch (error) {
+          fastify.log.error(`Error joining room: ${String(error)}`);
+          socket.emit('room:joined', {
+            success: false,
+            error: error instanceof Error ? error.message : 'Failed to join room',
           });
         }
       });

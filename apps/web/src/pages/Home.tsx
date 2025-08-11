@@ -5,6 +5,8 @@ import { socketService } from '../lib/socket';
 const Home = () => {
   const [connected, setConnected] = useState(false);
   const [roomCode, setRoomCode] = useState<string | null>(null);
+  const [joinCode, setJoinCode] = useState('');
+  const [playerName, setPlayerName] = useState('');
 
   useEffect(() => {
     const socket = socketService.connect();
@@ -35,6 +37,20 @@ const Home = () => {
       setRoomCode(room.code);
     } catch (error) {
       console.error('Failed to create room:', error);
+    }
+  };
+
+  const handleJoinRoom = async () => {
+    if (!joinCode.trim() || !playerName.trim()) {
+      return;
+    }
+
+    try {
+      const room = await socketService.joinRoom(joinCode.trim(), playerName.trim()) as RoomState;
+
+      setRoomCode(room.code);
+    } catch (error) {
+      console.error('Failed to join room:', error);
     }
   };
 
@@ -87,21 +103,51 @@ const Home = () => {
           )}
         </div>
 
-        <div className="space-x-4">
-          <button 
-            onClick={handleCreateRoom}
-            disabled={!connected}
-            className="bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors"
-          >
-            Create Room
-          </button>
-          <button 
-            onClick={handlePing}
-            disabled={!connected}
-            className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors"
-          >
-            Test Ping
-          </button>
+        <div className="space-y-6">
+          <div className="space-x-4">
+            <button 
+              onClick={handleCreateRoom}
+              disabled={!connected}
+              className="bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors"
+            >
+              Create Room
+            </button>
+            <button 
+              onClick={handlePing}
+              disabled={!connected}
+              className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors"
+            >
+              Test Ping
+            </button>
+          </div>
+
+          <div className="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-6 max-w-md mx-auto">
+            <h3 className="text-white text-lg font-semibold mb-4">Join Existing Room</h3>
+            <div className="space-y-3">
+              <input
+                type="text"
+                placeholder="Your name"
+                value={playerName}
+                onChange={(e) => setPlayerName(e.target.value)}
+                className="w-full px-4 py-2 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              />
+              <input
+                type="text"
+                placeholder="Room code (e.g. ABC123)"
+                value={joinCode}
+                onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                maxLength={6}
+                className="w-full px-4 py-2 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              />
+              <button
+                onClick={handleJoinRoom}
+                disabled={!connected || !joinCode.trim() || !playerName.trim()}
+                className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-gray-600 text-white font-bold py-3 rounded-lg transition-colors"
+              >
+                Join Room
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
