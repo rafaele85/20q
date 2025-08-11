@@ -16,9 +16,9 @@
 
 ### ✅ Iteration 3: API App Scaffold
 **Goal**: `curl localhost:3000/health` returns 200 OK when running `npm run dev`
-- [ ] Create apps/api with Fastify server
-- [ ] Setup TypeScript, package.json, basic folder structure
-- [ ] Add health check endpoint
+- [x] Create apps/api with Fastify server
+- [x] Setup TypeScript, package.json, basic folder structure
+- [x] Add health check endpoint
 
 ### ✅ Iteration 4: Web App Scaffold  
 **Goal**: Navigate to localhost:5173 shows "20Q Game" homepage
