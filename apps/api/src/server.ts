@@ -54,6 +54,11 @@ const start = async () => {
       socket.on('disconnect', () => {
         fastify.log.info(`Client disconnected: ${socket.id}`);
       });
+
+      // Ping/pong for latency testing
+      socket.on('ping', (timestamp) => {
+        socket.emit('pong', timestamp);
+      });
     });
   } catch (err) {
     fastify.log.error(err);

@@ -1,6 +1,32 @@
+import { useEffect, useState } from 'react';
 import type { RoomState } from '@20q/types';
+import { socketService } from '../lib/socket';
 
 const Home = () => {
+  const [connected, setConnected] = useState(false);
+
+  useEffect(() => {
+    const socket = socketService.connect();
+
+    socket.on('connect', () => {
+      setConnected(true);
+      console.log('Connected to server');
+    });
+
+    socket.on('disconnect', () => {
+      setConnected(false);
+      console.log('Disconnected from server');
+    });
+
+    return () => {
+      socketService.disconnect();
+    };
+  }, []);
+
+  const handlePing = () => {
+    socketService.ping();
+  };
+
   // Test that we can use shared types
   const mockRoom: RoomState = {
     id: 'test-room',
@@ -29,9 +55,32 @@ const Home = () => {
         <p className="text-xl text-gray-200 mb-8">
           Challenge the AI Game Master with yes/no questions
         </p>
-        <button className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors">
-          Start Game
-        </button>
+        
+        <div className="mb-8">
+          <div className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-medium ${
+            connected 
+              ? 'bg-green-600 text-white' 
+              : 'bg-red-600 text-white'
+          }`}>
+            <div className={`w-2 h-2 rounded-full mr-2 ${
+              connected ? 'bg-green-300' : 'bg-red-300'
+            }`} />
+            {connected ? 'Connected to server' : 'Disconnected'}
+          </div>
+        </div>
+
+        <div className="space-x-4">
+          <button className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors">
+            Start Game
+          </button>
+          <button 
+            onClick={handlePing}
+            disabled={!connected}
+            className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors"
+          >
+            Test Ping
+          </button>
+        </div>
       </div>
     </div>
   );

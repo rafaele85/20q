@@ -59,9 +59,9 @@
 ### ✅ Iteration 9: WebSocket Client Connection
 **Goal**: Browser console shows "Connected to server" and server logs "Client connected"
 **Acceptance Criteria**: Successful bidirectional connection between web client and API server
-- [ ] Add Socket.IO client to apps/web dependencies
-- [ ] Implement connection in web app
-- [ ] Add ping/pong to verify connection works
+- [x] Add Socket.IO client to apps/web dependencies
+- [x] Implement connection in web app
+- [x] Add ping/pong to verify connection works
 
 ### ✅ Iteration 10: Room Creation (Memory)
 **Goal**: Create room via WebSocket, get room code back, see "Room created" log

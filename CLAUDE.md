@@ -65,8 +65,8 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 8 - Socket.IO Setup
-**Next Iteration**: 9 - WebSocket Client Connection
+**Completed**: Iteration 9 - WebSocket Client Connection
+**Next Iteration**: 10 - Room Creation (Memory)
 **Blockers**: None
 
 ### Recent Changes
@@ -78,3 +78,4 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 - **Iteration 6**: Added Prisma ORM to apps/api with SQLite database, created schema.prisma with User model, verified Prisma CLI functionality
 - **Iteration 7**: Defined complete database schema with User, Room, Round, Word models and relations, created SQLite database with all tables
 - **Iteration 8**: Integrated Socket.IO server with Fastify, added connection/disconnection logging, configured CORS for web client, enhanced check-all script with unused code and circular dependency detection
+- **Iteration 9**: Implemented Socket.IO client in web app with connection status indicator, ping/pong latency testing, and bidirectional communication with server
