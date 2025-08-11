@@ -4,6 +4,7 @@ import { socketService } from '../lib/socket';
 
 const Home = () => {
   const [connected, setConnected] = useState(false);
+  const [roomCode, setRoomCode] = useState<string | null>(null);
 
   useEffect(() => {
     const socket = socketService.connect();
@@ -25,6 +26,16 @@ const Home = () => {
 
   const handlePing = () => {
     socketService.ping();
+  };
+
+  const handleCreateRoom = async () => {
+    try {
+      const room = await socketService.createRoom() as RoomState;
+
+      setRoomCode(room.code);
+    } catch (error) {
+      console.error('Failed to create room:', error);
+    }
   };
 
   // Test that we can use shared types
@@ -56,7 +67,7 @@ const Home = () => {
           Challenge the AI Game Master with yes/no questions
         </p>
         
-        <div className="mb-8">
+        <div className="mb-8 space-y-4">
           <div className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-medium ${
             connected 
               ? 'bg-green-600 text-white' 
@@ -67,11 +78,22 @@ const Home = () => {
             }`} />
             {connected ? 'Connected to server' : 'Disconnected'}
           </div>
+
+          {roomCode && (
+            <div className="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-4">
+              <p className="text-white text-sm mb-2">Room Created!</p>
+              <p className="text-white text-2xl font-mono font-bold">{roomCode}</p>
+            </div>
+          )}
         </div>
 
         <div className="space-x-4">
-          <button className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors">
-            Start Game
+          <button 
+            onClick={handleCreateRoom}
+            disabled={!connected}
+            className="bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors"
+          >
+            Create Room
           </button>
           <button 
             onClick={handlePing}

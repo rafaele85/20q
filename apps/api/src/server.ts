@@ -1,6 +1,7 @@
 import Fastify from 'fastify';
 import { Server } from 'socket.io';
 import type { RoomState } from '@20q/types';
+import { roomService } from './services/room.js';
 
 const fastify = Fastify({ logger: true });
 
@@ -58,6 +59,27 @@ const start = async () => {
       // Ping/pong for latency testing
       socket.on('ping', (timestamp) => {
         socket.emit('pong', timestamp);
+      });
+
+      // Room creation
+      socket.on('room:create', (data) => {
+        try {
+          const hostId = data?.hostId || socket.id;
+          const room = roomService.createRoom(hostId);
+          
+          fastify.log.info(`Room created: ${room.code} (ID: ${room.id})`);
+          
+          socket.emit('room:created', {
+            success: true,
+            room,
+          });
+        } catch (error) {
+          fastify.log.error(`Error creating room: ${String(error)}`);
+          socket.emit('room:created', {
+            success: false,
+            error: 'Failed to create room',
+          });
+        }
       });
     });
   } catch (err) {

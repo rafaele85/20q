@@ -42,6 +42,26 @@ class SocketService {
     }
   }
 
+  createRoom(hostId?: string) {
+    if (this.socket) {
+      this.socket.emit('room:create', { hostId });
+      
+      return new Promise((resolve, reject) => {
+        this.socket?.once('room:created', (response) => {
+          if (response.success) {
+            console.log('Room created:', response.room.code);
+            resolve(response.room);
+          } else {
+            console.error('Failed to create room:', response.error);
+            reject(new Error(response.error));
+          }
+        });
+      });
+    }
+    
+    return Promise.reject(new Error('Socket not connected'));
+  }
+
   getSocket() {
     return this.socket;
   }

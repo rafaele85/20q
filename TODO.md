@@ -66,9 +66,9 @@
 ### ✅ Iteration 10: Room Creation (Memory)
 **Goal**: Create room via WebSocket, get room code back, see "Room created" log
 **Acceptance Criteria**: Room created in memory, returns room code, logs creation event
-- [ ] Implement basic room creation (memory storage only)
-- [ ] Generate unique room codes
-- [ ] Return room code to client
+- [x] Implement basic room creation (memory storage only)
+- [x] Generate unique room codes
+- [x] Return room code to client
 
 ### ✅ Iteration 11: Room Joining
 **Goal**: Join room with code via WebSocket, see "Player joined" message in both server and client
