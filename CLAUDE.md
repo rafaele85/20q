@@ -65,8 +65,8 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 6 - Prisma Setup
-**Next Iteration**: 7 - Database Models
+**Completed**: Iteration 7 - Database Models
+**Next Iteration**: 8 - Socket.IO Setup
 **Blockers**: None
 
 ### Recent Changes
@@ -76,3 +76,4 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 - **Iteration 4**: Created apps/web with Vite + React + TypeScript, Tailwind CSS, routing, and "20Q Game" homepage
 - **Iteration 5**: Created packages/types with shared TypeScript types (RoomState, RoundState, Player, etc.) and Zod schemas for WebSocket validation, successfully integrated in both API and web apps
 - **Iteration 6**: Added Prisma ORM to apps/api with SQLite database, created schema.prisma with User model, verified Prisma CLI functionality
+- **Iteration 7**: Defined complete database schema with User, Room, Round, Word models and relations, created SQLite database with all tables

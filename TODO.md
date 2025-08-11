@@ -45,9 +45,9 @@
 ### ✅ Iteration 7: Database Models
 **Goal**: `npx prisma db push` creates tables, `npx prisma studio` shows empty tables
 **Acceptance Criteria**: Database created with User, Room, Round, Word tables visible in Prisma Studio
-- [ ] Define User, Room, Round, Word models in schema.prisma
-- [ ] Run `npx prisma db push` to create database
-- [ ] Verify tables exist with `npx prisma studio`
+- [x] Define User, Room, Round, Word models in schema.prisma
+- [x] Run `npx prisma db push` to create database
+- [x] Verify tables exist with `npx prisma studio`
 
 ### ✅ Iteration 8: Socket.IO Setup
 **Goal**: Server logs "Socket.IO server started" when API starts

@@ -15,5 +15,57 @@ model User {
   name      String
   createdAt DateTime @default(now())
 
+  // Relations
+  hostedRooms Room[]  @relation("RoomHost")
+  wonRounds   Round[] @relation("RoundWinner")
+
   @@map("users")
+}
+
+model Room {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  isPublic  Boolean
+  hostId    String
+  settings  String   // JSON string
+  createdAt DateTime @default(now())
+
+  // Relations
+  host   User    @relation("RoomHost", fields: [hostId], references: [id])
+  rounds Round[]
+
+  @@map("rooms")
+}
+
+model Round {
+  id           String    @id @default(cuid())
+  roomId       String
+  wordId       String
+  startedAt    DateTime
+  endedAt      DateTime?
+  winnerUserId String?
+  stats        String    // JSON string
+
+  // Relations
+  room   Room  @relation(fields: [roomId], references: [id])
+  word   Word  @relation(fields: [wordId], references: [id])
+  winner User? @relation("RoundWinner", fields: [winnerUserId], references: [id])
+
+  @@map("rounds")
+}
+
+model Word {
+  id         String   @id @default(cuid())
+  text       String
+  category   String
+  difficulty Int
+  sourceUrl  String
+  facts      String   // JSON string
+  snippet    String
+  createdAt  DateTime @default(now())
+
+  // Relations
+  rounds Round[]
+
+  @@map("words")
 }
