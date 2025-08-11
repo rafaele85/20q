@@ -1,4 +1,25 @@
+import type { RoomState } from '@20q/types';
+
 const Home = () => {
+  // Test that we can use shared types
+  const mockRoom: RoomState = {
+    id: 'test-room',
+    code: 'ABC123', 
+    isPublic: true,
+    hostId: 'host-1',
+    players: [],
+    spectators: [],
+    settings: {
+      category: 'Animals',
+      difficulty: 1,
+      maxPlayers: 8,
+      questionsLimit: 20,
+    },
+    createdAt: new Date().toISOString(),
+  };
+
+  console.log('Shared types test:', mockRoom);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
       <div className="text-center">

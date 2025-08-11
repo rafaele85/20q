@@ -1,4 +1,5 @@
 import Fastify from 'fastify';
+import type { RoomState } from '@20q/types';
 
 const fastify = Fastify({ logger: true });
 
@@ -7,6 +8,27 @@ fastify.get('/health', async () => {
     status: 'ok',
     timestamp: new Date().toISOString(), 
   };
+});
+
+// Test endpoint to verify types sharing works
+fastify.get('/test-types', async () => {
+  const mockRoom: RoomState = {
+    id: 'test-room',
+    code: 'ABC123',
+    isPublic: true,
+    hostId: 'host-1',
+    players: [],
+    spectators: [],
+    settings: {
+      category: 'Animals',
+      difficulty: 1,
+      maxPlayers: 8,
+      questionsLimit: 20,
+    },
+    createdAt: new Date().toISOString(),
+  };
+  
+  return { room: mockRoom };
 });
 
 const start = async () => {
