@@ -33,6 +33,24 @@
 - [x] Define RoomState, RoundState, WebSocket event types
 - [x] Export Zod schemas for validation
 
+## Game Mechanics Summary (Current State)
+
+### ✅ Core Features Implemented
+- **Room System**: Create/join rooms with 6-character codes
+- **Turn-Based Gameplay**: Players rotate asking questions
+- **Real-Time Communication**: WebSocket events for questions/answers
+- **Question History**: Chronological display of all questions and answers
+- **Mock Answers**: All questions currently get "yes" responses for testing
+
+### 🎯 Simplified Game Flow (No Separate Guess System)
+- Players ask any yes/no question: "Is it alive?", "Is it red?", "Is it apple?"
+- Win by asking "Is it [correct word]?" - no separate guess forms
+- 20 question limit per round (lose condition)
+- Turn advances after each question automatically
+
+### 📋 Next Priority: Win/Lose Conditions (Iteration 17)
+Before building advanced UI, need to implement basic game completion logic.
+
 ## Phase 2: Core Game Logic (Iterations 6-12)
 
 ### ✅ Iteration 6: Prisma Setup
@@ -106,19 +124,20 @@
 - [x] Broadcast answers to all room participants
 - [x] Refactor TSX files to use subcomponents and JSX variables instead of conditional rendering
 
-### ✅ Iteration 16: Guess Submission
-**Goal**: Player submits guess "apple", server logs "Guess received: apple"
-**Acceptance Criteria**: Guess sent via WebSocket, received and logged by server
-- [ ] Add guess submission form in web app
-- [ ] Handle guess events in API
-- [ ] Log all guess attempts
+### ✅ Iteration 16: Guess Submission (Simplified to Questions)
+**Goal**: Simplify game mechanics - players ask "Is it apple?" instead of separate guess system
+**Acceptance Criteria**: Remove guess forms, keep only question form, suggest guess format in placeholder
+- [x] Remove guess submission forms and handlers
+- [x] Remove guess WebSocket events from API  
+- [x] Simplify to single question system with examples like "Is it apple?"
 
 ### ✅ Iteration 17: Win Condition (Mock)
-**Goal**: Guess "apple" (hardcoded correct answer) shows "You won!" message
-**Acceptance Criteria**: Mock win condition triggers, victory message displayed
-- [ ] Add hardcoded correct answer "apple"
-- [ ] Check guesses against correct answer
-- [ ] Display win/lose messages
+**Goal**: Question "Is it apple?" (hardcoded correct answer) shows "You won!" message
+**Acceptance Criteria**: Mock win condition triggers when asking about correct answer, victory message displayed
+- [ ] Add hardcoded correct answer "apple" to round state
+- [ ] Detect when player asks "Is it apple?" and respond with "yes"
+- [ ] Display win message and end round when correct answer is guessed
+- [ ] Display lose message when 20 questions are exceeded
 
 ### ✅ Iteration 18: LLM Package Setup
 **Goal**: `npm run dev` starts API with "LLM service initialized" log
@@ -138,45 +157,51 @@
 
 ### ✅ Iteration 20: Static Word List
 **Goal**: Server logs "Selected word: apple from Animals/Easy" when round starts
-**Acceptance Criteria**: Hardcoded word list, random selection logged
+**Acceptance Criteria**: Hardcoded word list, random selection logged, replaces hardcoded "apple"
 - [ ] Create packages/content with static word arrays
-- [ ] Add basic categories (Animals, Objects)
-- [ ] Implement random word selection
+- [ ] Add basic categories (Animals, Objects) 
+- [ ] Implement random word selection for rounds
+- [ ] Update win condition to use selected word instead of hardcoded "apple"
 
-### ✅ Iteration 21: Database Word Storage
-**Goal**: `npx prisma studio` shows Word table with seeded animals and objects
-**Acceptance Criteria**: Words stored in database, selectable by category
-- [ ] Add Word model to database
-- [ ] Create seed script for basic words
-- [ ] Update word selection to use database
+### ✅ Iteration 21: Question Limit & Lose Condition
+**Goal**: Round ends with "You lost" message when 20 questions are asked
+**Acceptance Criteria**: Question counter enforced, lose condition displays modal
+- [ ] Enforce 20-question limit per round
+- [ ] Display lose modal when limit exceeded
+- [ ] Show correct answer on lose screen
+- [ ] Return all players to lobby after lose condition
 
-### ✅ Iteration 22: Basic Lobby UI
-**Goal**: Navigate to /lobby shows "Create Room" and "Join Room" buttons
-**Acceptance Criteria**: Basic lobby page with room creation/joining forms
-- [ ] Create lobby route in web app
-- [ ] Add room creation form
-- [ ] Add room joining form
+### ✅ Iteration 22: Landing Page & Navigation
+**Goal**: Navigate to "/" shows game title, rules, and "Create Room" button
+**Acceptance Criteria**: Dedicated landing page with clear call-to-action
+- [ ] Create landing page route with game title and description
+- [ ] Add basic rules explanation
+- [ ] Add large "Create Room" button
+- [ ] Add language switcher placeholder (corner)
 
-### ✅ Iteration 23: Room UI Components
-**Goal**: In room, see player list and "Start Game" button (host only)
-**Acceptance Criteria**: Room page shows participants, host controls visible
-- [ ] Create room view component
-- [ ] Display connected players
-- [ ] Show host-only controls
+### ✅ Iteration 23: Enhanced Lobby UI
+**Goal**: Improve lobby with player avatars, invite links, and better host/player distinction  
+**Acceptance Criteria**: Professional lobby interface matching design spec
+- [ ] Add player avatar placeholders in left sidebar
+- [ ] Add "Invite friends" link that copies room URL (top left)
+- [ ] Add player dropdown menu (top right) with quit option
+- [ ] Style host vs. non-host waiting states
 
-### ✅ Iteration 24: Game Board Layout
-**Goal**: Game view shows question input, answer area, and guess button
-**Acceptance Criteria**: All game controls visible and functional (no styling needed)
-- [ ] Create game board component
-- [ ] Add question input with character limit
-- [ ] Add guess submission form
+### ✅ Iteration 24: Enhanced Game UI Layout
+**Goal**: Implement target game UI with avatars, turn indicators, and improved layout
+**Acceptance Criteria**: Match design spec for active round interface
+- [ ] Add left sidebar with player avatars and turn highlighting
+- [ ] Move current turn indicator to top
+- [ ] Improve question history styling (center, scrollable)
+- [ ] Move question input to bottom with multi-line text area
 
-### ✅ Iteration 25: Question History Display
-**Goal**: After asking question, see it listed with answer in history panel
-**Acceptance Criteria**: Q&A history displayed chronologically
-- [ ] Add question history component
-- [ ] Display questions with answers
-- [ ] Show turn indicators
+### ✅ Iteration 25: Win/Lose Modal System
+**Goal**: Replace simple messages with animated modal popups for win/lose scenarios
+**Acceptance Criteria**: Professional game ending experience with modals
+- [ ] Create win modal component: "Correct answer: [word]. You won!"
+- [ ] Create lose modal component: "You lost. Correct answer: [word]"
+- [ ] Add "Continue" button that returns to lobby
+- [ ] Add modal animations and proper z-index layering
 
 ## Phase 4: Polish & Features (Iterations 26-32)
 
@@ -283,6 +308,18 @@
 - [ ] **Duplicate Question Detection**: Check if the same question was already asked before allowing submission
 
 ## Current Status
-**Phase**: Foundation Setup
-**Next Iteration**: 6 - Prisma Setup
+**Phase**: Core Game Logic  
+**Completed**: Iteration 16 - Simplified Question System (Removed Guess Forms)
+**Next Iteration**: 17 - Win Condition (Mock)
 **Blockers**: None
+
+### Recent Progress
+- ✅ **Iteration 16**: Removed separate guess system - simplified to questions only
+- ✅ **Game Flow**: Players ask "Is it apple?" instead of using guess forms  
+- ✅ **Code Cleanup**: Removed ~200 lines of guess-specific code
+- ✅ **Documentation**: Updated CLAUDE.md with detailed UI flow and current status
+
+### Next Steps Priority
+1. **Iteration 17**: Implement win/lose conditions with hardcoded "apple" answer
+2. **Iteration 18-19**: Add LLM integration for real answers
+3. **Iteration 20+**: Enhanced UI matching the design specifications

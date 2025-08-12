@@ -2,7 +2,7 @@
 
 ## Vision
 
-A fast, low-latency, multiplayer web game where an LLM Game Master (GM) thinks of a secret word. Players take turns asking **yes/no/unknown/irrelevant** questions and can submit guesses at any time. Rounds are short, competitive, and replayable. The GM is **grounded** in a curated fact sheet plus a cached Wikipedia snippet for the target word to minimize hallucinations.
+A fast, low-latency, multiplayer web game where an LLM Game Master (GM) thinks of a secret word. Players take turns asking **yes/no/unknown/irrelevant** questions. Players can guess the answer by asking "Is it [word]?" questions. Rounds are short, competitive, and replayable. The GM is **grounded** in a curated fact sheet plus a cached Wikipedia snippet for the target word to minimize hallucinations.
 
 ## Core Objectives
 
@@ -11,12 +11,75 @@ A fast, low-latency, multiplayer web game where an LLM Game Master (GM) thinks o
 - **Scalability**: rooms, spectators, leaderboards; cost-effective LLM usage.
 - **Moddable**: easy to add categories/words; optional RAG for long-tail.
 
-## Player Experience
+## Game Flow & User Interface
 
-- Join with a name, pick a public room or create one (category/difficulty).
-- See the category, remaining questions, turn order, and a big animated answer card.
-- Ask a question or submit a guess; watch the facts board auto-populate.
-- Win by guessing the word; see a concise reveal with source link and stats.
+### 1. Landing Page
+- **Game title** and description with basic rules
+- **Language switcher** in the corner
+- Large **"Create Room"** button for easy access
+
+### 2. Create Room Page  
+- **Name input** for the host player
+- **"Create Room"** button to generate room and code
+
+### 3. Room Lobby (Round Not Started)
+- **Top right**: Player avatar with dropdown menu (Quit game)
+- **Top left**: "Invite friends" link (copies room URL to clipboard)
+- **Center**: 
+  - Host sees large **"Start Round"** button
+  - Non-host players see **"Waiting for host to start round"** message
+- **Left sidebar**: All player avatars (current player at top, larger)
+
+### 4. Active Round (Game In Progress)
+- **Top right**: Player avatar with dropdown menu (Quit game)  
+- **Top**: Current turn indicator showing whose turn it is
+- **Left sidebar**: All player avatars with current player highlighted (orange border)
+- **Center**: Scrollable **Question/Answer history** showing chronological game progress
+- **Bottom**: 2-3 line question input text area with **"Submit"** button
+  - Placeholder suggests: "Ask your question (e.g., Is it alive? Is it apple?)"
+
+### 5. Victory Scenario
+- **Winner**: Large popup modal animation showing **"Correct answer: [word]. You won!"**
+  - **"Continue"** button returns to lobby for next round
+- **Other players**: Large popup modal animation showing **"Correct answer: [word]. [Player] won!"**
+  - **"Continue"** button returns to lobby for next round
+
+### 6. Lose Scenario (Max Questions Reached)
+- **All players**: Large popup modal animation showing **"You lost. Correct answer: [word]"**
+  - **"Continue"** button returns to lobby for next round
+
+## Current Implementation Status
+
+### ✅ Implemented Features
+- **Room creation and joining** with unique 6-character codes
+- **Turn-based gameplay** with automatic player rotation
+- **Real-time question/answer system** via WebSocket events
+- **Question history display** showing all questions and answers chronologically
+- **Connection status indicators** and basic error handling
+- **Mock answer system** (currently all questions get "yes" responses)
+
+### 🎯 Current UI (Simplified Version)
+- Single page application with basic room creation/joining
+- Text-based interface showing room code, player list, and turn order
+- Question input form appears only during player's turn
+- Scrollable question history with player names and answers
+- Connection status indicator (Connected/Disconnected)
+
+### 📋 Target UI (Described Above)
+The detailed UI flow above represents the target design with:
+- Dedicated landing page, lobby, and game screens
+- Player avatars and visual turn indicators  
+- Modal popups for win/lose scenarios
+- Invite links and proper navigation
+- Professional game interface with animations
+
+## Game Mechanics
+
+- **Turn-based**: Players rotate asking one question per turn
+- **Question types**: Any yes/no question, including guesses like "Is it apple?"
+- **Real-time**: All players see questions and answers immediately
+- **Win condition**: Ask "Is it [correct word]?" to win the round (to be implemented)
+- **Question limit**: 20 questions per round (lose condition if exceeded)
 
 ## Non‑Goals (MVP)
 
@@ -65,8 +128,8 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 15 - Mock Answer System
-**Next Iteration**: 16 - Guess Submission
+**Completed**: Iteration 16 - Guess Submission
+**Next Iteration**: 17 - Win Condition (Mock)
 **Blockers**: None
 
 ### Recent Changes
@@ -85,3 +148,4 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 - **Iteration 13**: Implemented turn order system with round-robin player rotation, turn tracking via advanceTurn()/getCurrentTurnPlayer() methods, server-side turn logging, and real-time current turn display in UI
 - **Iteration 14**: Added question submission with form validation, server-side question logging, automatic turn advancement after questions, and real-time event broadcasting to all players
 - **Iteration 15**: Implemented mock answer system returning immediate "yes" responses, question history UI component, crypto.randomUUID() for unique IDs, and refactored TSX files to use subcomponents and JSX variables instead of conditional rendering
+- **Iteration 16**: Simplified game mechanics by removing separate guess system - players now ask "Is it apple?" as regular questions instead of having dedicated guess forms and handlers

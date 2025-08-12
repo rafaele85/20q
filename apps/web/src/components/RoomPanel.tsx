@@ -16,7 +16,7 @@ type RoomPanelProps = {
 
 const RoomPanel = ({ 
   room, 
-  question, 
+  question,
   onQuestionChange, 
   onQuestionSubmit, 
   onStartRound, 

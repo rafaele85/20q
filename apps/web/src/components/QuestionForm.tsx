@@ -21,7 +21,7 @@ const QuestionForm = ({
     <div className="mt-3 space-y-2">
       <input
         type="text"
-        placeholder="Ask your question (e.g., Is it alive?)"
+        placeholder="Ask your question (e.g., Is it alive? Is it apple?)"
         value={question}
         onChange={(e) => onQuestionChange(e.target.value)}
         onKeyPress={handleKeyPress}

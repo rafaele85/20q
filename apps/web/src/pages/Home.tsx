@@ -52,7 +52,7 @@ const Home = () => {
     });
 
     socket.on('question:answered', (data) => {
-      console.log('Question answered:', data.questionEntry);
+      console.log('Question answered:', data.questionEntry.question, '→', data.questionEntry.answer);
       setCurrentRoom(data.room);
     });
 
