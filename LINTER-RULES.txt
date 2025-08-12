@@ -178,3 +178,5 @@ No TODO comments in code. All TODOs should go into TODO.md file
 
 use commas and not semicolons as field separator in type definitions
 
+No explicit or implicit "any"
+
