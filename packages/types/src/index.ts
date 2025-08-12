@@ -25,6 +25,11 @@ export type RoomState = {
   createdAt: string;
 }
 
+export type ExtendedRoomState = RoomState & {
+  currentRound: RoundState | null;
+  roundStatus: 'idle' | 'active' | 'concluded';
+}
+
 export type QuestionAnswer = {
   id: string;
   question: string;

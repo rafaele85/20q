@@ -1,4 +1,5 @@
 import { io, Socket } from 'socket.io-client';
+import type { ExtendedRoomState } from '@20q/types';
 
 class SocketService {
   private socket: Socket | null = null;
@@ -42,7 +43,7 @@ class SocketService {
     }
   }
 
-  createRoom(hostId?: string) {
+  createRoom(hostId?: string): Promise<ExtendedRoomState> {
     if (this.socket) {
       this.socket.emit('room:create', { hostId });
       
@@ -62,7 +63,7 @@ class SocketService {
     return Promise.reject(new Error('Socket not connected'));
   }
 
-  joinRoom(roomCode: string, playerName: string) {
+  joinRoom(roomCode: string, playerName: string): Promise<ExtendedRoomState> {
     if (this.socket) {
       this.socket.emit('room:join', {
         roomCode,
@@ -85,7 +86,7 @@ class SocketService {
     return Promise.reject(new Error('Socket not connected'));
   }
 
-  startRound(roomId: string) {
+  startRound(roomId: string): Promise<ExtendedRoomState> {
     if (this.socket) {
       this.socket.emit('round:start', { roomId });
       

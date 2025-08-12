@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
-import type { RoomState } from '@20q/types';
+import type {
+  RoomState,
+  ExtendedRoomState,
+  Player,
+} from '@20q/types';
 import { socketService } from '../lib/socket';
 
 const Home = () => {
   const [connected, setConnected] = useState(false);
   const [roomCode, setRoomCode] = useState<string | null>(null);
-  const [currentRoom, setCurrentRoom] = useState<RoomState | null>(null);
+  const [currentRoom, setCurrentRoom] = useState<ExtendedRoomState | null>(null);
   const [joinCode, setJoinCode] = useState('');
   const [playerName, setPlayerName] = useState('');
 
@@ -50,7 +54,7 @@ const Home = () => {
 
   const handleCreateRoom = async () => {
     try {
-      const room = await socketService.createRoom() as RoomState;
+      const room = await socketService.createRoom();
 
       setRoomCode(room.code);
       setCurrentRoom(room);
@@ -65,7 +69,7 @@ const Home = () => {
     }
 
     try {
-      const room = await socketService.joinRoom(joinCode.trim(), playerName.trim()) as RoomState;
+      const room = await socketService.joinRoom(joinCode.trim(), playerName.trim());
 
       setRoomCode(room.code);
       setCurrentRoom(room);
@@ -80,7 +84,7 @@ const Home = () => {
     }
 
     try {
-      const room = await socketService.startRound(currentRoom.id) as RoomState;
+      const room = await socketService.startRound(currentRoom.id);
 
       setCurrentRoom(room);
     } catch (error) {
@@ -107,13 +111,13 @@ const Home = () => {
   console.log('Shared types test:', mockRoom);
 
   const getCurrentTurnPlayerName = () => {
-    if (!currentRoom || !(currentRoom as any).currentRound) {
+    if (!currentRoom || !currentRoom.currentRound) {
       return 'Unknown';
     }
 
-    const turnPlayerId = (currentRoom as any).currentRound?.turnPlayerId;
+    const turnPlayerId = currentRoom.currentRound?.turnPlayerId;
 
-    return currentRoom.players.find((p) => p.id === turnPlayerId)?.name || 'Unknown';
+    return currentRoom.players.find((p: Player) => p.id === turnPlayerId)?.name || 'Unknown';
   };
 
   return (
@@ -147,10 +151,10 @@ const Home = () => {
                     <p className="text-white text-sm">
                       Players: {currentRoom.players.length}/{currentRoom.settings.maxPlayers}
                     </p>
-                    {(currentRoom as any).currentRound && (
+                    {currentRoom.currentRound && (
                       <div className="mt-2 p-2 bg-blue-600 bg-opacity-50 rounded">
                         <p className="text-white text-sm font-semibold">Round Active</p>
-                        {(currentRoom as any).currentRound.turnPlayerId && (
+                        {currentRoom.currentRound.turnPlayerId && (
                           <p className="text-white text-xs">
                             Current turn: {getCurrentTurnPlayerName()}
                           </p>
@@ -161,12 +165,12 @@ const Home = () => {
                 )}
               </div>
 
-              {currentRoom && !(currentRoom as any).currentRound && (
+              {currentRoom && !currentRoom.currentRound && (
                 <>
                   <div className="text-white text-sm">
                     <p className="font-semibold mb-1">Turn Order:</p>
                     <div className="space-y-1">
-                      {currentRoom.players.map((player, index) => (
+                      {currentRoom.players.map((player: Player, index: number) => (
                         <div key={player.id} className="flex items-center space-x-2">
                           <span className="w-5 h-5 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center">
                             {index + 1}
