@@ -35,16 +35,18 @@ fastify.get('/test-types', async () => {
 
 const start = async () => {
   try {
-    await fastify.listen({ port: 3000 });
-    fastify.log.info('Server listening on http://localhost:3000');
-    
-    // Initialize Socket.IO server
+    // Initialize Socket.IO server BEFORE starting Fastify
     const io = new Server(fastify.server, {
       cors: {
-        origin: 'http://localhost:5173', // Vite dev server
+        origin: /^http:\/\/localhost:\d+$/, // Allow any localhost port for development
         methods: ['GET', 'POST'],
       },
     });
+    
+    fastify.log.info('Socket.IO server initialized');
+    
+    await fastify.listen({ port: 3000 });
+    fastify.log.info('Server listening on http://localhost:3000');
     
     fastify.log.info('Socket.IO server started');
     
@@ -225,6 +227,45 @@ const start = async () => {
             success: false,
             error: error instanceof Error ? error.message : 'Failed to start round',
           });
+        }
+      });
+
+      // Question submission
+      socket.on('question:submit', (data) => {
+        try {
+          const { roomId, question } = data;
+
+          if (!roomId || !question) {
+            fastify.log.error('Missing roomId or question in question:submit');
+
+            return;
+          }
+
+          const room = roomService.getRoomById(roomId);
+
+          if (!room) {
+            fastify.log.error(`Room not found for question submission: ${roomId}`);
+
+            return;
+          }
+
+          // Check if it's an active round
+          if (room.roundStatus !== 'active' || !room.currentRound) {
+            fastify.log.error(`No active round in room ${room.code} for question submission`);
+
+            return;
+          }
+
+          // Check if it's the player's turn
+          if (room.currentRound.turnPlayerId !== socket.id) {
+            fastify.log.error(`Player ${socket.id} tried to ask question but it's not their turn in room ${room.code}`);
+
+            return;
+          }
+
+          fastify.log.info(`Question received: "${question}" from player ${socket.id} in room ${room.code}`);
+        } catch (error) {
+          fastify.log.error(`Error handling question submission: ${String(error)}`);
         }
       });
     });

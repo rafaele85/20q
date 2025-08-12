@@ -43,67 +43,78 @@ class SocketService {
     }
   }
 
-  createRoom(hostId?: string) {
-    if (this.socket) {
-      this.socket.emit('room:create', { hostId });
-      
-      return new Promise<ExtendedRoomState>((resolve, reject) => {
-        this.socket?.once('room:created', (response) => {
-          if (response.success && response.room) {
-            console.log('Room created:', response.room.code);
-            resolve(response.room);
-          } else {
-            console.error('Failed to create room:', response.error);
-            reject(new Error(response.error));
-          }
-        });
-      });
+  async createRoom(hostId?: string) {
+    if (!this.socket) {
+      throw new Error('Socket not connected');
     }
+
+    this.socket.emit('room:create', { hostId });
     
-    return Promise.reject(new Error('Socket not connected'));
+    return new Promise<ExtendedRoomState>((resolve, reject) => {
+      this.socket?.once('room:created', (response) => {
+        if (response.success && response.room) {
+          console.log('Room created:', response.room.code);
+          resolve(response.room);
+        } else {
+          console.error('Failed to create room:', response.error);
+          reject(new Error(response.error));
+        }
+      });
+    });
   }
 
-  joinRoom(roomCode: string, playerName: string) {
-    if (this.socket) {
-      this.socket.emit('room:join', {
-        roomCode,
-        playerName, 
-      });
-      
-      return new Promise<ExtendedRoomState>((resolve, reject) => {
-        this.socket?.once('room:joined', (response) => {
-          if (response.success && response.room) {
-            console.log('Joined room:', response.room.code);
-            resolve(response.room);
-          } else {
-            console.error('Failed to join room:', response.error);
-            reject(new Error(response.error));
-          }
-        });
-      });
+  async joinRoom(roomCode: string, playerName: string) {
+    if (!this.socket) {
+      throw new Error('Socket not connected');
     }
+
+    this.socket.emit('room:join', {
+      roomCode,
+      playerName, 
+    });
     
-    return Promise.reject(new Error('Socket not connected'));
+    return new Promise<ExtendedRoomState>((resolve, reject) => {
+      this.socket?.once('room:joined', (response) => {
+        if (response.success && response.room) {
+          console.log('Joined room:', response.room.code);
+          resolve(response.room);
+        } else {
+          console.error('Failed to join room:', response.error);
+          reject(new Error(response.error));
+        }
+      });
+    });
   }
 
-  startRound(roomId: string) {
-    if (this.socket) {
-      this.socket.emit('round:start', { roomId });
-      
-      return new Promise<ExtendedRoomState>((resolve, reject) => {
-        this.socket?.once('round:started', (response) => {
-          if (response.success && response.room) {
-            console.log('Round started in room:', response.room.code);
-            resolve(response.room);
-          } else {
-            console.error('Failed to start round:', response.error);
-            reject(new Error(response.error));
-          }
-        });
-      });
+  async startRound(roomId: string) {
+    if (!this.socket) {
+      throw new Error('Socket not connected');
     }
+
+    this.socket.emit('round:start', { roomId });
     
-    return Promise.reject(new Error('Socket not connected'));
+    return new Promise<ExtendedRoomState>((resolve, reject) => {
+      this.socket?.once('round:started', (response) => {
+        if (response.success && response.room) {
+          console.log('Round started in room:', response.room.code);
+          resolve(response.room);
+        } else {
+          console.error('Failed to start round:', response.error);
+          reject(new Error(response.error));
+        }
+      });
+    });
+  }
+
+  async submitQuestion(roomId: string, questionText: string) {
+    if (!this.socket) {
+      throw new Error('Socket not connected');
+    }
+
+    this.socket.emit('question:submit', {
+      roomId,
+      question: questionText,
+    });
   }
 
   getSocket() {

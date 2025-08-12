@@ -12,6 +12,7 @@ const Home = () => {
   const [currentRoom, setCurrentRoom] = useState<ExtendedRoomState | null>(null);
   const [joinCode, setJoinCode] = useState('');
   const [playerName, setPlayerName] = useState('');
+  const [question, setQuestion] = useState('');
 
   useEffect(() => {
     const socket = socketService.connect();
@@ -120,6 +121,30 @@ const Home = () => {
     return currentRoom.players.find((p: Player) => p.id === turnPlayerId)?.name || 'Unknown';
   };
 
+  const handleQuestionSubmit = async () => {
+    if (!currentRoom || !question.trim()) {
+      return;
+    }
+
+    try {
+      await socketService.submitQuestion(currentRoom.id, question.trim());
+
+      setQuestion('');
+    } catch (error) {
+      console.error('Failed to submit question:', error);
+    }
+  };
+
+  const isMyTurn = () => {
+    if (!currentRoom || !currentRoom.currentRound) {
+      return false;
+    }
+
+    const mySocketId = socketService.getSocket()?.id;
+
+    return currentRoom.currentRound.turnPlayerId === mySocketId;
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
       <div className="text-center">
@@ -158,6 +183,26 @@ const Home = () => {
                           <p className="text-white text-xs">
                             Current turn: {getCurrentTurnPlayerName()}
                           </p>
+                        )}
+                        {isMyTurn() && (
+                          <div className="mt-3 space-y-2">
+                            <input
+                              type="text"
+                              placeholder="Ask your question (e.g., Is it alive?)"
+                              value={question}
+                              onChange={(e) => setQuestion(e.target.value)}
+                              onKeyPress={(e) => e.key === 'Enter' && handleQuestionSubmit()}
+                              className="w-full px-3 py-2 rounded bg-white bg-opacity-20 border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+                              maxLength={200}
+                            />
+                            <button
+                              onClick={handleQuestionSubmit}
+                              disabled={!question.trim()}
+                              className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-bold py-2 px-4 rounded text-sm transition-colors"
+                            >
+                              Ask Question
+                            </button>
+                          </div>
                         )}
                       </div>
                     )}
