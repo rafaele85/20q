@@ -1,0 +1,301 @@
+import type { Server, Socket } from 'socket.io';
+import type { FastifyInstance } from 'fastify';
+import { roomService } from './room.js';
+import { gameService } from './game.js';
+
+export class SocketService {
+  private io: Server;
+  private logger: FastifyInstance['log'];
+
+  constructor(io: Server, logger: FastifyInstance['log']) {
+    this.io = io;
+    this.logger = logger;
+  }
+
+  handleConnection(socket: Socket) {
+    this.logger.info(`Client connected: ${socket.id}`);
+    
+    socket.on('disconnect', () => this.handleDisconnect(socket));
+    socket.on('ping', (timestamp) => this.handlePing(socket, timestamp));
+    socket.on('room:create', (data) => this.handleRoomCreate(socket, data));
+    socket.on('room:join', (data) => this.handleRoomJoin(socket, data));
+    socket.on('round:start', (data) => this.handleRoundStart(socket, data));
+    socket.on('question:submit', (data) => this.handleQuestionSubmit(socket, data));
+  }
+
+  private handleDisconnect(socket: Socket) {
+    this.logger.info(`Client disconnected: ${socket.id}`);
+    
+    const allRooms = roomService.getAllRooms();
+    
+    for (const room of allRooms) {
+      const wasInRoom = room.players.some((p) => p.id === socket.id);
+      
+      if (wasInRoom) {
+        const updatedRoom = roomService.removePlayerFromRoom(room.id, socket.id);
+        
+        if (updatedRoom) {
+          socket.to(room.id).emit('player:left', {
+            playerId: socket.id,
+            room: updatedRoom,
+          });
+          
+          this.logger.info(`Player ${socket.id} left room ${room.code}`);
+        } else {
+          this.logger.info(`Room ${room.code} deleted (empty)`);
+        }
+        
+        break;
+      }
+    }
+  }
+
+  private handlePing(socket: Socket, timestamp: number) {
+    socket.emit('pong', timestamp);
+  }
+
+  private handleRoomCreate(socket: Socket, data: unknown) {
+    try {
+      const hostId = (data as { hostId?: string })?.hostId || socket.id;
+      const room = roomService.createRoom(hostId);
+      
+      void socket.join(room.id);
+      
+      this.logger.info(`Room created: ${room.code} (ID: ${room.id})`);
+      
+      socket.emit('room:created', {
+        success: true,
+        room,
+      });
+    } catch (error) {
+      this.logger.error(`Error creating room: ${String(error)}`);
+      socket.emit('room:created', {
+        success: false,
+        error: 'Failed to create room',
+      });
+    }
+  }
+
+  private handleRoomJoin(socket: Socket, data: unknown) {
+    try {
+      const { roomCode, playerName } = data as { roomCode?: string; playerName?: string };
+      const playerId = socket.id;
+      
+      if (!roomCode || !playerName) {
+        socket.emit('room:joined', {
+          success: false,
+          error: 'Room code and player name are required',
+        });
+        
+        return;
+      }
+
+      const room = roomService.getRoomByCode(roomCode);
+      
+      if (!room) {
+        socket.emit('room:joined', {
+          success: false,
+          error: 'Room not found',
+        });
+        
+        return;
+      }
+
+      const updatedRoom = roomService.addPlayerToRoom({
+        roomId: room.id,
+        playerId,
+        playerName, 
+      });
+      
+      void socket.join(room.id);
+      
+      this.logger.info(`Player ${playerName} (${playerId}) joined room ${room.code}`);
+      
+      socket.emit('room:joined', {
+        success: true,
+        room: updatedRoom,
+        playerId,
+      });
+
+      socket.to(room.id).emit('player:joined', {
+        player: updatedRoom.players.find((p) => p.id === playerId),
+        room: updatedRoom,
+      });
+    } catch (error) {
+      this.logger.error(`Error joining room: ${String(error)}`);
+      socket.emit('room:joined', {
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to join room',
+      });
+    }
+  }
+
+  private handleRoundStart(socket: Socket, data: unknown) {
+    try {
+      const { roomId } = data as { roomId?: string };
+      
+      if (!roomId) {
+        socket.emit('round:started', {
+          success: false,
+          error: 'Room ID is required',
+        });
+        
+        return;
+      }
+
+      const room = roomService.getRoomById(roomId);
+      
+      if (!room) {
+        socket.emit('round:started', {
+          success: false,
+          error: 'Room not found',
+        });
+        
+        return;
+      }
+
+      if (room.hostId !== socket.id) {
+        socket.emit('round:started', {
+          success: false,
+          error: 'Only the host can start rounds',
+        });
+        
+        return;
+      }
+
+      const updatedRoom = roomService.startRound(roomId);
+      const currentTurnPlayer = roomService.getCurrentTurnPlayer(roomId);
+      
+      this.logger.info(`Round started in room ${room.code} - Status: ${updatedRoom.roundStatus}, Current turn: ${currentTurnPlayer?.name || 'Unknown'} (${currentTurnPlayer?.id})`);
+      
+      socket.to(roomId).emit('round:started', {
+        success: true,
+        room: updatedRoom,
+      });
+
+      socket.emit('round:started', {
+        success: true,
+        room: updatedRoom,
+      });
+    } catch (error) {
+      this.logger.error(`Error starting round: ${String(error)}`);
+      socket.emit('round:started', {
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to start round',
+      });
+    }
+  }
+
+  private handleQuestionSubmit(socket: Socket, data: unknown) {
+    try {
+      const { roomId, question } = data as { roomId?: string; question?: string };
+
+      if (!roomId || !question) {
+        this.logger.error('Missing roomId or question in question:submit');
+        
+        return;
+      }
+
+      const room = roomService.getRoomById(roomId);
+
+      if (!room) {
+        this.logger.error(`Room not found for question submission: ${roomId}`);
+        
+        return;
+      }
+
+      if (room.roundStatus !== 'active' || !room.currentRound) {
+        this.logger.error(`No active round in room ${room.code} for question submission`);
+        
+        return;
+      }
+
+      if (room.currentRound.turnPlayerId !== socket.id) {
+        this.logger.error(`Player ${socket.id} tried to ask question but it's not their turn in room ${room.code}`);
+        
+        return;
+      }
+
+      this.logger.info(`Question received: "${question}" from player ${socket.id} in room ${room.code}`);
+
+      const result = gameService.processQuestion({
+        roomId,
+        question,
+        playerId: socket.id,
+      });
+
+      if (result.type === 'win') {
+        const questionEntry = roomService.addQuestionToRound(roomId, {
+          question,
+          answer: 'yes',
+          playerId: socket.id,
+          timestamp: new Date().toISOString(),
+        });
+
+        this.io.to(roomId).emit('question:answered', {
+          questionEntry,
+          room: roomService.getRoomById(roomId),
+        });
+
+        this.io.to(roomId).emit('round:ended', {
+          result: 'win',
+          winnerId: socket.id,
+          winnerName: room.players.find((p) => p.id === socket.id)?.name || 'Unknown',
+          secretWord: result.secretWord,
+          room: result.room,
+        });
+
+        this.logger.info(`Player ${socket.id} won the round in room ${room.code} with answer: "${result.secretWord}"`);
+      } 
+      
+      if (result.type === 'lose') {
+        const questionEntry = roomService.addQuestionToRound(roomId, {
+          question,
+          answer: result.answer,
+          playerId: socket.id,
+          timestamp: new Date().toISOString(),
+        });
+
+        this.io.to(roomId).emit('question:answered', {
+          questionEntry,
+          room: roomService.getRoomById(roomId),
+        });
+
+        this.io.to(roomId).emit('round:ended', {
+          result: 'lose',
+          secretWord: result.secretWord,
+          room: result.room,
+        });
+
+        this.logger.info(`Question limit reached in room ${room.code} - players lost`);
+      }
+      
+      if (result.type === 'continue') {
+        const questionEntry = roomService.addQuestionToRound(roomId, {
+          question,
+          answer: result.answer,
+          playerId: socket.id,
+          timestamp: new Date().toISOString(),
+        });
+
+        this.io.to(roomId).emit('question:answered', {
+          questionEntry,
+          room: roomService.getRoomById(roomId),
+        });
+
+        const { room: updatedRoom, currentTurnPlayer } = roomService.advanceTurn(roomId);
+        
+        this.logger.info(`Turn advanced to: ${currentTurnPlayer.name} (${currentTurnPlayer.id}) in room ${room.code}`);
+
+        this.io.to(roomId).emit('turn:advanced', {
+          room: updatedRoom,
+          currentTurnPlayer,
+        });
+
+        this.logger.info(`Mock answer generated: "${result.answer}" for question: "${question}"`);
+      }
+    } catch (error) {
+      this.logger.error(`Error handling question submission: ${String(error)}`);
+    }
+  }
+}
