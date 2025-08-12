@@ -7,7 +7,7 @@
 - **API/Gateway (HTTP + WS)**: auth, lobby, matchmaking, room lifecycle, WebSocket relay.
 - **Game Orchestrator**: state machine per room (turns, timers, scores).
 - **LLM Judge/GM**: answers yes/no/unknown/irrelevant using preloaded facts + (optional) RAG over a cached Wikipedia snippet of the target.
-- **Content Service**: word catalog (curated JSON + Wikidata/Wikipedia links), difficulty tiers, category filters.
+- **Content Service**: word catalog (curated JSON + Wikidata/Wikipedia links).
 - **Cache/State**: in-memory + Redis (room state, preloaded snippets/facts, rate-limits).
 - **Storage**: Postgres (users, results, leaderboards, telemetry), object store (logs/replays).
 - **Vector store (optional)**: FAISS/Chroma/pgvector for snippet retrieval if you use RAG.
@@ -68,7 +68,7 @@ Client → WS → Game Orchestrator → (retrieve snippet/facts from cache) → 
 
 ### Persistence
 
-- Save round summary: secret word, category, Q/A log, winner, duration.
+- Save round summary: secret word, Q/A log, winner, duration.
 
 ## LLM Prompt & RAG (Minimal + Safe)
 
@@ -92,7 +92,7 @@ Client → WS → Game Orchestrator → (retrieve snippet/facts from cache) → 
 
 ### Top Bar
 
-- Room code, category/difficulty, timer, question count, remaining questions.
+- Room code, timer, question count, remaining questions.
 
 ### Main Panel
 
@@ -130,7 +130,7 @@ Client → WS → Game Orchestrator → (retrieve snippet/facts from cache) → 
 User { id, name, createdAt }
 Room { id, code, isPublic, hostId, settingsJson, createdAt }
 Round { id, roomId, wordId, startedAt, endedAt, winnerUserId, statsJson }
-Word { id, text, category, difficulty, sourceUrl, factsJson, snippet, createdAt }
+Word { id, text, sourceUrl, factsJson, snippet, createdAt }
 
 RoomState { players[], spectators[], turnIndex, cooldowns }
 RoundState { wordId, facts, snippet, remaining, qLog[], guesses[], startedAt }
@@ -161,7 +161,7 @@ RoundState { wordId, facts, snippet, remaining, qLog[], guesses[], startedAt }
   - Per question: returns `{ answer: yes|no|unknown|irrelevant, note? }` in strict JSON.
   - Uses OpenAI SDK (small model) + guardrails (schema validation, timeouts).
 - **Content Service**
-  - Curated word catalog with categories/difficulty, facts JSON, Wikipedia URL.
+  - Curated word catalog with facts JSON, Wikipedia URL.
   - Optional on-demand RAG (vector search over pre-indexed wiki subset).
 - **State/Cache**: Redis for ephemeral room/round state and preloaded assets.
 - **DB**: Postgres (Prisma) for users, rooms, rounds, leaderboards.
@@ -174,7 +174,7 @@ RoundState { wordId, facts, snippet, remaining, qLog[], guesses[], startedAt }
 model User { id String @id @default(cuid()); name String; createdAt DateTime @default(now()) }
 model Room { id String @id @default(cuid()); code String @unique; isPublic Boolean; hostId String; settings Json; createdAt DateTime @default(now()) }
 model Round { id String @id @default(cuid()); roomId String; wordId String; startedAt DateTime; endedAt DateTime?; winnerUserId String?; stats Json }
-model Word { id String @id; text String; category String; difficulty Int; sourceUrl String; facts Json; snippet String; createdAt DateTime @default(now()) }
+model Word { id String @id; text String; sourceUrl String; facts Json; snippet String; createdAt DateTime @default(now()) }
 ```
 
 ## WebSocket Events (v1)
@@ -250,7 +250,7 @@ This approach keeps prompts maintainable and allows non-developers to iterate on
 1. **MVP Single‑Room**: local hotseat, curated words, no RAG.
 2. **Multiplayer**: rooms, scoring, leaderboards; Redis state.
 3. **RAG Preload**: wiki snippet fetch + attribute extractor; strict grounding.
-4. **Polish**: categories/difficulty, mobile‑first UI, animations.
+4. **Polish**: mobile‑first UI, animations, enhanced UX.
 5. **Scale**: ranked play, seasons, telemetry‑driven word tuning.
 
 
@@ -301,7 +301,7 @@ A pragmatic structure using **npm workspaces** (no Turborepo, no Prettier). ESLi
 │  │  │  ├─ ws/                # socket event handlers (zod-validated)
 │  │  │  ├─ services/
 │  │  │  │  ├─ gm/             # LLM GM client + guardrails
-│  │  │  │  ├─ content/        # word picker, difficulty, categories
+│  │  │  │  ├─ content/        # word picker and management
 │  │  │  │  ├─ cache/          # Redis adapters
 │  │  │  │  ├─ db/             # Prisma client
 │  │  │  │  └─ telemetry/      # metrics, tracing

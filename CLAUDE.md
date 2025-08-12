@@ -9,7 +9,7 @@ A fast, low-latency, multiplayer web game where an LLM Game Master (GM) thinks o
 - **Fun first**: snappy answers (<800 ms), clear UI, low friction to join/play.
 - **Reliability**: strictly grounded answers; prefer `unknown` to speculation.
 - **Scalability**: rooms, spectators, leaderboards; cost-effective LLM usage.
-- **Moddable**: easy to add categories/words; optional RAG for long-tail.
+- **Moddable**: easy to add words; optional RAG for long-tail.
 
 ## Game Flow & User Interface
 
@@ -80,6 +80,31 @@ The detailed UI flow above represents the target design with:
 - **Real-time**: All players see questions and answers immediately
 - **Win condition**: Ask "Is it [correct word]?" to win the round (to be implemented)
 - **Question limit**: 20 questions per round (lose condition if exceeded)
+
+### Answer Types & GM Logic
+
+The LLM Game Master responds with one of four answer types:
+
+- **"Yes"** - The fact is true according to the GM's knowledge
+- **"No"** - The fact is false according to the GM's knowledge  
+- **"Unknown"** - The fact is not in the GM's preloaded or retrievable knowledge
+- **"Irrelevant"** - The question could be answered, but doesn't help logically prune the set of possible answers. Also applies when answering yes or no may differ based on personal opinion or bias, so a definite yes/no would confuse players rather than help them.
+
+#### Examples:
+
+**"Unknown" Answer:**
+- Secret word: "Blackberry"
+- Question: "Was it the first smartphone sold on a rainy day?"  
+- Why Unknown: Even though this is formally a yes/no question, there is no information available to correctly answer this question yes or no.
+
+**"Irrelevant" Answer:**
+- Secret word: "Laptop"  
+- Question: "Would it be a good name for a rock band?"
+- Why Irrelevant: The answer is judgmental - it may be a good name for some people and not good for others. A definite yes/no would not help players identify the secret word.
+
+- Secret word: "Apple"
+- Question: "Does this country have more people than Argentina?"
+- Why Irrelevant: The question is about countries and demographics, which has no logical connection to identifying whether the secret word is "apple". This type of question doesn't help narrow down the possibilities.
 
 ## Non‑Goals (MVP)
 

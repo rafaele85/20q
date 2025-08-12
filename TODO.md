@@ -172,7 +172,6 @@ Before building advanced UI, need to implement basic game completion logic.
 **Acceptance Criteria**: Complete game history persisted, words loaded from DB
 - [ ] Store round data in database with full game history
 - [ ] Migrate word list from hardcoded to database Word table
-- [ ] Add word categories and difficulty levels
 - [ ] Store question/answer logs for each round
 - [ ] Add winner tracking and basic statistics
 
@@ -188,10 +187,10 @@ Before building advanced UI, need to implement basic game completion logic.
 ## Phase 3: Content & UI (Iterations 23-28)
 
 ### ✅ Iteration 23: Static Word List
-**Goal**: Server logs "Selected word: apple from Animals/Easy" when round starts
+**Goal**: Server logs "Selected word: apple" when round starts
 **Acceptance Criteria**: Hardcoded word list, random selection logged, replaces hardcoded "apple"
 - [x] Create packages/content with static word arrays (implemented in WordService)
-- [ ] Add basic categories (Animals, Objects) 
+ 
 - [x] Implement random word selection for rounds
 - [x] Update win condition to use selected word instead of hardcoded "apple"
 
@@ -245,11 +244,11 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Add loading states
 
 ### ✅ Iteration 27: Room Settings UI
-**Goal**: Host sees category dropdown with Animals/Objects, selection affects word pool
-**Acceptance Criteria**: Settings form functional, category selection works
+**Goal**: Host sees game settings options and can configure room preferences
+**Acceptance Criteria**: Settings form functional, room configuration works
 - [ ] Add room settings form
-- [ ] Implement category selection
-- [ ] Connect settings to word selection
+- [ ] Implement game configuration options
+- [ ] Connect settings to game mechanics
 
 ### ✅ Iteration 28: Basic Scoring
 **Goal**: Win shows "Score: 85 points (15 questions used)" message
@@ -374,3 +373,13 @@ Before building advanced UI, need to implement basic game completion logic.
 1. **Iteration 19**: Add question validation system (length, format, yes/no detection)
 2. **Iteration 20**: Replace hardcoded answers with real LLM responses
 3. **Iteration 21+**: Enhanced UI matching the design specifications
+
+## Game Difficulty Implementation
+- [ ] **Implement game difficulty selection (easy-medium-hard)** which would define how difficult to guess the secret word should be
+  - **Easy**: Restrict to small, concrete, everyday objects (e.g., "apple", "chair", "book", "car")
+  - **Medium**: Include larger objects, animals, and common concepts (e.g., "elephant", "mountain", "guitar", "friendship")  
+  - **Hard**: Allow abstract categories and complex concepts (e.g., "love", "democracy", "justice", "algorithm")
+  - [ ] Update secret word generation prompt to accept difficulty parameter
+  - [ ] Add difficulty selection to room settings UI
+  - [ ] Modify LLM word generation to filter by difficulty level
+  - [ ] Create difficulty-specific word validation criteria

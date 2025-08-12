@@ -55,14 +55,12 @@ model Round {
 }
 
 model Word {
-  id         String   @id @default(cuid())
-  text       String
-  category   String
-  difficulty Int
-  sourceUrl  String
-  facts      String   // JSON string
-  snippet    String
-  createdAt  DateTime @default(now())
+  id        String   @id @default(cuid())
+  text      String
+  sourceUrl String
+  facts     String   // JSON string
+  snippet   String
+  createdAt DateTime @default(now())
 
   // Relations
   rounds Round[]

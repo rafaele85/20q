@@ -24,7 +24,6 @@ export class RoundService {
       roomId,
       wordId: 'temp-word-id', // Placeholder for word selection
       secretWord,
-      category: room.settings.category,
       status: 'active',
       currentTurn: 0,
       turnPlayerId: room.players[0]?.id || null,

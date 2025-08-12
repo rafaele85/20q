@@ -8,8 +8,6 @@ export type Player = {
 }
 
 export type RoomSettings = {
-  category: string;
-  difficulty: number;
   maxPlayers: number;
   questionsLimit: number;
 }
@@ -45,7 +43,6 @@ export type RoundState = {
   roomId: string;
   wordId: string;
   secretWord: string;
-  category: string;
   status: 'idle' | 'preloading' | 'active' | 'concluded';
   currentTurn: number;
   turnPlayerId: string | null;
@@ -61,8 +58,6 @@ export type RoundState = {
 export type Word = {
   id: string;
   text: string;
-  category: string;
-  difficulty: number;
   sourceUrl?: string;
   facts: Record<string, unknown>;
   snippet?: string;
@@ -76,8 +71,6 @@ export const PlayerSchema = z.object({
 });
 
 export const RoomSettingsSchema = z.object({
-  category: z.string(),
-  difficulty: z.number(),
   maxPlayers: z.number(),
   questionsLimit: z.number(),
 });
@@ -113,7 +106,6 @@ export const RoundStateSchema = z.object({
   roomId: z.string(),
   wordId: z.string(),
   secretWord: z.string(),
-  category: z.string(),
   status: z.enum([
     'idle',
     'preloading',

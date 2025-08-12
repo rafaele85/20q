@@ -47,8 +47,6 @@ export class RoomService {
       ],
       spectators: [],
       settings: {
-        category: 'Animals',
-        difficulty: 1,
         maxPlayers: 8,
         questionsLimit: 20,
       },
