@@ -1,4 +1,5 @@
 import { roomService } from './room.js';
+import { wordService } from './word.js';
 
 export class AnswerService {
   checkForWinCondition(roomId: string, question: string) {
@@ -11,31 +12,17 @@ export class AnswerService {
       };
     }
 
-    const secretWord = room.currentRound.secretWord.toLowerCase();
-    const questionLower = question.toLowerCase().trim();
-    
-    // Check if question is asking "Is it [secretWord]?" in various formats
-    const winPatterns = [
-      `is it ${secretWord}?`,
-      `is it ${secretWord}`,
-      `is it a ${secretWord}?`,
-      `is it a ${secretWord}`,
-      `is it an ${secretWord}?`,
-      `is it an ${secretWord}`,
-    ];
-
-    const isWin = winPatterns.some((pattern) => questionLower === pattern);
+    const { secretWord } = room.currentRound;
+    const isWin = wordService.isGuess(question, secretWord);
     
     return {
       isWin,
-      secretWord: room.currentRound.secretWord,
+      secretWord,
     };
   }
 
-  generateAnswer(): 'yes' | 'no' | 'unknown' | 'irrelevant' {
-    // Mock answer system - currently returns 'no' for all non-winning questions
-    // This will be replaced with actual LLM integration
-    return 'no';
+  generateAnswer(secretWord: string, question: string): 'yes' | 'no' | 'unknown' | 'irrelevant' {
+    return wordService.validateQuestion(secretWord, question);
   }
 
   processAnswerForQuestion({
@@ -58,7 +45,7 @@ export class AnswerService {
     }
 
     // Generate regular answer for non-winning questions
-    const answer = this.generateAnswer();
+    const answer = this.generateAnswer(secretWord!, question);
     
     return {
       answer,

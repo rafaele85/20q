@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 import type { RoundState } from '@20q/types';
 import { roomService } from './room.js';
+import { wordService } from './word.js';
 
 export class RoundService {
   startRound(roomId: string) {
@@ -16,12 +17,13 @@ export class RoundService {
 
     // Create a new round
     const roundId = randomUUID();
+    const secretWord = wordService.generateRandomWord();
 
     const round: RoundState = {
       id: roundId,
       roomId,
       wordId: 'temp-word-id', // Placeholder for word selection
-      secretWord: 'apple', // Hardcoded for mock win condition
+      secretWord,
       category: room.settings.category,
       status: 'active',
       currentTurn: 0,
@@ -39,6 +41,9 @@ export class RoundService {
       currentRound: round,
       roundStatus: 'active',
     });
+    
+    // eslint-disable-next-line no-console, no-undef
+    console.log(`Round started for room ${roomId}: Secret word is "${secretWord}"`);
     
     return updatedRoom;
   }
