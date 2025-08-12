@@ -128,8 +128,8 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 16 - Guess Submission
-**Next Iteration**: 17 - Win Condition (Mock)
+**Completed**: Iteration 17 - Win Condition (Mock)
+**Next Iteration**: 18 - LLM Package Setup
 **Blockers**: None
 
 ### Recent Changes
@@ -147,5 +147,6 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 - **Iteration 12**: Added round state management with idle→active→concluded transitions, host-only round start permissions, real-time UI updates, and proper button visibility controls
 - **Iteration 13**: Implemented turn order system with round-robin player rotation, turn tracking via advanceTurn()/getCurrentTurnPlayer() methods, server-side turn logging, and real-time current turn display in UI
 - **Iteration 14**: Added question submission with form validation, server-side question logging, automatic turn advancement after questions, and real-time event broadcasting to all players
-- **Iteration 15**: Implemented mock answer system returning immediate "yes" responses, question history UI component, crypto.randomUUID() for unique IDs, and refactored TSX files to use subcomponents and JSX variables instead of conditional rendering
-- **Iteration 16**: Simplified game mechanics by removing separate guess system - players now ask "Is it apple?" as regular questions instead of having dedicated guess forms and handlers
+- **Iteration 15**: Implemented mock answer system with hardcoded "yes" responses, question history display in chronological order, refactored UI components using JSX variables and subcomponents for cleaner conditional rendering
+- **Iteration 16**: Simplified game mechanics by removing separate guess forms and handlers - players now ask "Is it apple?" as regular questions instead of using dedicated guess submission system
+- **Iteration 17**: Implemented complete win/lose conditions with hardcoded "apple" secret word, pattern-based win detection for "Is it apple?" variations, animated modal system displaying win/lose results with emojis, and real-time round completion broadcasting

@@ -164,6 +164,7 @@ class RoomService {
       id: roundId,
       roomId,
       wordId: 'temp-word-id', // Placeholder for word selection
+      secretWord: 'apple', // Hardcoded for mock win condition
       category: room.settings.category,
       status: 'active',
       currentTurn: 0,
@@ -291,6 +292,37 @@ class RoomService {
     room.currentRound.questionsRemaining = room.settings.questionsLimit - room.currentRound.questionsUsed;
     
     return questionEntry;
+  }
+
+  checkForWinCondition(roomId: string, question: string) {
+    const room = this.rooms.get(roomId);
+    
+    if (!room || !room.currentRound) {
+      return {
+        isWin: false,
+        secretWord: null,
+      };
+    }
+
+    const secretWord = room.currentRound.secretWord.toLowerCase();
+    const questionLower = question.toLowerCase().trim();
+    
+    // Check if question is asking "Is it [secretWord]?" in various formats
+    const winPatterns = [
+      `is it ${secretWord}?`,
+      `is it ${secretWord}`,
+      `is it a ${secretWord}?`,
+      `is it a ${secretWord}`,
+      `is it an ${secretWord}?`,
+      `is it an ${secretWord}`,
+    ];
+
+    const isWin = winPatterns.some((pattern) => questionLower === pattern);
+    
+    return {
+      isWin,
+      secretWord: room.currentRound.secretWord,
+    };
   }
 }
 

@@ -1,3 +1,5 @@
+import React from 'react';
+
 type QuestionFormProps = {
   question: string;
   onQuestionChange: (value: string) => void;

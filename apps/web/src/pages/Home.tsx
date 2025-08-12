@@ -15,6 +15,11 @@ const Home = () => {
   const [joinCode, setJoinCode] = useState('');
   const [playerName, setPlayerName] = useState('');
   const [question, setQuestion] = useState('');
+  const [gameResult, setGameResult] = useState<{ 
+    type: 'win' | 'lose'; 
+    winner?: string; 
+    secretWord: string; 
+  } | null>(null);
 
   useEffect(() => {
     const socket = socketService.connect();
@@ -54,6 +59,24 @@ const Home = () => {
     socket.on('question:answered', (data) => {
       console.log('Question answered:', data.questionEntry.question, '→', data.questionEntry.answer);
       setCurrentRoom(data.room);
+    });
+
+    socket.on('round:ended', (data) => {
+      console.log('Round ended:', data.result, 'Secret word:', data.secretWord);
+      setCurrentRoom(data.room);
+      
+      if (data.result === 'win') {
+        setGameResult({
+          type: 'win',
+          winner: data.winnerName,
+          secretWord: data.secretWord,
+        });
+      } else {
+        setGameResult({
+          type: 'lose',
+          secretWord: data.secretWord,
+        });
+      }
     });
 
     return () => {
@@ -155,6 +178,10 @@ const Home = () => {
     return currentRoom.currentRound.turnPlayerId === mySocketId;
   };
 
+  const handleCloseGameResult = () => {
+    setGameResult(null);
+  };
+
   // JSX variables for cleaner conditional rendering
   const header = (
     <>
@@ -217,6 +244,40 @@ const Home = () => {
     </div>
   );
 
+  const gameResultModal = gameResult && (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div className="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+        <div className="text-center">
+          {gameResult.type === 'win' ? (
+            <>
+              <div className="text-6xl mb-4">🎉</div>
+              <h2 className="text-2xl font-bold text-green-600 mb-2">You Won!</h2>
+              <p className="text-gray-700 mb-4">
+                <span className="font-semibold">{gameResult.winner}</span> correctly guessed: 
+                <span className="font-bold text-blue-600"> {gameResult.secretWord}</span>
+              </p>
+            </>
+          ) : (
+            <>
+              <div className="text-6xl mb-4">😔</div>
+              <h2 className="text-2xl font-bold text-red-600 mb-2">You Lost!</h2>
+              <p className="text-gray-700 mb-4">
+                You ran out of questions. The answer was: 
+                <span className="font-bold text-blue-600"> {gameResult.secretWord}</span>
+              </p>
+            </>
+          )}
+          <button
+            onClick={handleCloseGameResult}
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-colors"
+          >
+            Continue
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
       <div className="text-center">
@@ -224,6 +285,7 @@ const Home = () => {
         {statusSection}
         {lobbyView}
       </div>
+      {gameResultModal}
     </div>
   );
 };

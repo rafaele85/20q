@@ -265,36 +265,96 @@ const start = async () => {
 
           fastify.log.info(`Question received: "${question}" from player ${socket.id} in room ${room.code}`);
 
-          // Mock answer - always respond with "yes" for now
-          
-          const mockAnswer = 'yes';
-          
-          fastify.log.info(`Mock answer generated: "${mockAnswer}" for question: "${question}"`);
+          // Check for win condition
+          const { isWin, secretWord } = roomService.checkForWinCondition(roomId, question);
 
-          // Add question and answer to room's question log
-          const questionEntry = roomService.addQuestionToRound(roomId, {
-            question,
-            answer: mockAnswer,
-            playerId: socket.id,
-            timestamp: new Date().toISOString(),
-          });
+          let answer: 'yes' | 'no' | 'unknown' | 'irrelevant' = 'no';
 
-          // Broadcast the question and answer to all players
-          io.to(roomId).emit('question:answered', {
-            questionEntry,
-            room: roomService.getRoomById(roomId),
-          });
+          if (isWin) {
+            answer = 'yes';
+            
+            // End the round with the winner
+            const updatedRoom = roomService.endRound(roomId, socket.id);
+            
+            fastify.log.info(`Player ${socket.id} won the round in room ${room.code} with answer: "${secretWord}"`);
 
-          // Advance to next player's turn
-          const { room: updatedRoom, currentTurnPlayer } = roomService.advanceTurn(roomId);
-          
-          fastify.log.info(`Turn advanced to: ${currentTurnPlayer.name} (${currentTurnPlayer.id}) in room ${room.code}`);
+            // Add question and answer to room's question log
+            const questionEntry = roomService.addQuestionToRound(roomId, {
+              question,
+              answer,
+              playerId: socket.id,
+              timestamp: new Date().toISOString(),
+            });
 
-          // Broadcast updated room state to all players
-          io.to(roomId).emit('turn:advanced', {
-            room: updatedRoom,
-            currentTurnPlayer,
-          });
+            // Broadcast the winning question and answer
+            io.to(roomId).emit('question:answered', {
+              questionEntry,
+              room: roomService.getRoomById(roomId),
+            });
+
+            // Broadcast win event
+            io.to(roomId).emit('round:ended', {
+              result: 'win',
+              winnerId: socket.id,
+              winnerName: room.players.find((p) => p.id === socket.id)?.name || 'Unknown',
+              secretWord,
+              room: updatedRoom,
+            });
+          } else if (room.currentRound.questionsUsed >= room.settings.questionsLimit - 1) { // -1 because we haven't added this question yet
+            // This will be the last question - game over with lose condition
+            const updatedRoom = roomService.endRound(roomId); // No winner
+            
+            fastify.log.info(`Question limit reached in room ${room.code} - players lost`);
+
+            // Add final question and answer to room's question log
+            const questionEntry = roomService.addQuestionToRound(roomId, {
+              question,
+              answer,
+              playerId: socket.id,
+              timestamp: new Date().toISOString(),
+            });
+
+            // Broadcast the final question and answer
+            io.to(roomId).emit('question:answered', {
+              questionEntry,
+              room: roomService.getRoomById(roomId),
+            });
+
+            // Broadcast lose event
+            io.to(roomId).emit('round:ended', {
+              result: 'lose',
+              secretWord,
+              room: updatedRoom,
+            });
+          } else {
+            // Normal question - add to log and advance turn
+            fastify.log.info(`Mock answer generated: "${answer}" for question: "${question}"`);
+
+            // Add question and answer to room's question log
+            const questionEntry = roomService.addQuestionToRound(roomId, {
+              question,
+              answer,
+              playerId: socket.id,
+              timestamp: new Date().toISOString(),
+            });
+
+            // Broadcast the question and answer to all players
+            io.to(roomId).emit('question:answered', {
+              questionEntry,
+              room: roomService.getRoomById(roomId),
+            });
+
+            // Advance to next player's turn
+            const { room: updatedRoom, currentTurnPlayer } = roomService.advanceTurn(roomId);
+            
+            fastify.log.info(`Turn advanced to: ${currentTurnPlayer.name} (${currentTurnPlayer.id}) in room ${room.code}`);
+
+            // Broadcast updated room state to all players
+            io.to(roomId).emit('turn:advanced', {
+              room: updatedRoom,
+              currentTurnPlayer,
+            });
+          }
         } catch (error) {
           fastify.log.error(`Error handling question submission: ${String(error)}`);
         }

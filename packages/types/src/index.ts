@@ -44,6 +44,7 @@ export type RoundState = {
   id: string;
   roomId: string;
   wordId: string;
+  secretWord: string;
   category: string;
   status: 'idle' | 'preloading' | 'active' | 'concluded';
   currentTurn: number;
@@ -111,6 +112,7 @@ export const RoundStateSchema = z.object({
   id: z.string(),
   roomId: z.string(),
   wordId: z.string(),
+  secretWord: z.string(),
   category: z.string(),
   status: z.enum([
     'idle',

@@ -134,10 +134,10 @@ Before building advanced UI, need to implement basic game completion logic.
 ### ✅ Iteration 17: Win Condition (Mock)
 **Goal**: Question "Is it apple?" (hardcoded correct answer) shows "You won!" message
 **Acceptance Criteria**: Mock win condition triggers when asking about correct answer, victory message displayed
-- [ ] Add hardcoded correct answer "apple" to round state
-- [ ] Detect when player asks "Is it apple?" and respond with "yes"
-- [ ] Display win message and end round when correct answer is guessed
-- [ ] Display lose message when 20 questions are exceeded
+- [x] Add hardcoded correct answer "apple" to round state
+- [x] Detect when player asks "Is it apple?" and respond with "yes"
+- [x] Display win message and end round when correct answer is guessed
+- [x] Display lose message when 20 questions are exceeded
 
 ### ✅ Iteration 18: LLM Package Setup
 **Goal**: `npm run dev` starts API with "LLM service initialized" log
@@ -306,20 +306,21 @@ Before building advanced UI, need to implement basic game completion logic.
 
 ## Game Logic Enhancements
 - [ ] **Duplicate Question Detection**: Check if the same question was already asked before allowing submission
+- [ ] **LLM-based Guess Detection**: Replace hardcoded win patterns with LLM analysis to determine if a question is a guess vs. regular question (e.g., "Is it apple?" vs "Is it red?")
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 16 - Simplified Question System (Removed Guess Forms)
-**Next Iteration**: 17 - Win Condition (Mock)
+**Completed**: Iteration 17 - Win Condition (Mock)
+**Next Iteration**: 18 - LLM Package Setup
 **Blockers**: None
 
 ### Recent Progress
-- ✅ **Iteration 16**: Removed separate guess system - simplified to questions only
-- ✅ **Game Flow**: Players ask "Is it apple?" instead of using guess forms  
-- ✅ **Code Cleanup**: Removed ~200 lines of guess-specific code
-- ✅ **Documentation**: Updated CLAUDE.md with detailed UI flow and current status
+- ✅ **Iteration 17**: Implemented win/lose conditions with hardcoded "apple" answer
+- ✅ **Win Detection**: Pattern matching for "Is it apple?" variations triggers victory
+- ✅ **Game Completion**: Win/lose modals display results and secret word
+- ✅ **Event Broadcasting**: Real-time round completion notifications to all players
 
 ### Next Steps Priority
-1. **Iteration 17**: Implement win/lose conditions with hardcoded "apple" answer
-2. **Iteration 18-19**: Add LLM integration for real answers
+1. **Iteration 18**: Set up LLM package with OpenAI client initialization
+2. **Iteration 19**: Replace mock answers with real LLM responses
 3. **Iteration 20+**: Enhanced UI matching the design specifications
