@@ -265,6 +265,26 @@ const start = async () => {
 
           fastify.log.info(`Question received: "${question}" from player ${socket.id} in room ${room.code}`);
 
+          // Mock answer - always respond with "yes" for now
+          
+          const mockAnswer = 'yes';
+          
+          fastify.log.info(`Mock answer generated: "${mockAnswer}" for question: "${question}"`);
+
+          // Add question and answer to room's question log
+          const questionEntry = roomService.addQuestionToRound(roomId, {
+            question,
+            answer: mockAnswer,
+            playerId: socket.id,
+            timestamp: new Date().toISOString(),
+          });
+
+          // Broadcast the question and answer to all players
+          io.to(roomId).emit('question:answered', {
+            questionEntry,
+            room: roomService.getRoomById(roomId),
+          });
+
           // Advance to next player's turn
           const { room: updatedRoom, currentTurnPlayer } = roomService.advanceTurn(roomId);
           

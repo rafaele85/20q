@@ -65,8 +65,8 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 13 - Turn Order System
-**Next Iteration**: 14 - Question Submission
+**Completed**: Iteration 15 - Mock Answer System
+**Next Iteration**: 16 - Guess Submission
 **Blockers**: None
 
 ### Recent Changes
@@ -83,3 +83,5 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 - **Iteration 11**: Implemented room joining system with player name validation, Socket.IO room broadcasting, player disconnect cleanup, and join room UI form
 - **Iteration 12**: Added round state management with idle→active→concluded transitions, host-only round start permissions, real-time UI updates, and proper button visibility controls
 - **Iteration 13**: Implemented turn order system with round-robin player rotation, turn tracking via advanceTurn()/getCurrentTurnPlayer() methods, server-side turn logging, and real-time current turn display in UI
+- **Iteration 14**: Added question submission with form validation, server-side question logging, automatic turn advancement after questions, and real-time event broadcasting to all players
+- **Iteration 15**: Implemented mock answer system returning immediate "yes" responses, question history UI component, crypto.randomUUID() for unique IDs, and refactored TSX files to use subcomponents and JSX variables instead of conditional rendering

@@ -94,16 +94,17 @@
 ### ✅ Iteration 14: Question Submission
 **Goal**: Player asks "Is it alive?", server logs "Question received: Is it alive?"
 **Acceptance Criteria**: Question sent via WebSocket, received and logged by server
-- [ ] Add question submission form in web app
-- [ ] Handle question events in API
-- [ ] Validate question format and log
+- [x] Add question submission form in web app
+- [x] Handle question events in API
+- [x] Validate question format and log
 
 ### ✅ Iteration 15: Mock Answer System
 **Goal**: Server responds with mock "Yes" answer, appears in both client logs and UI
 **Acceptance Criteria**: Mock answers returned immediately, displayed in question history
-- [ ] Implement mock answer responses
-- [ ] Add question history to UI
-- [ ] Broadcast answers to all room participants
+- [x] Implement mock answer responses
+- [x] Add question history to UI
+- [x] Broadcast answers to all room participants
+- [x] Refactor TSX files to use subcomponents and JSX variables instead of conditional rendering
 
 ### ✅ Iteration 16: Guess Submission
 **Goal**: Player submits guess "apple", server logs "Guess received: apple"
@@ -277,6 +278,9 @@
 - [ ] **Environment Configuration**: Replace hardcoded localhost URLs with environment variables for API/frontend URLs
 - [ ] **Security Headers**: Add proper security headers for production deployment
 - [ ] **Rate Limiting**: Add rate limiting for Socket.IO events to prevent abuse
+
+## Game Logic Enhancements
+- [ ] **Duplicate Question Detection**: Check if the same question was already asked before allowing submission
 
 ## Current Status
 **Phase**: Foundation Setup

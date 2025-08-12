@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import type { RoomState, RoundState } from '@20q/types';
 
 type RoundStatus = 'idle' | 'active' | 'concluded';
@@ -10,8 +11,6 @@ type InMemoryRoom = {
 
 class RoomService {
   private static readonly ROOM_CODE_LENGTH = 6; // eslint-disable-line no-magic-numbers
-  private static readonly ROOM_ID_SUFFIX_LENGTH = 9; // eslint-disable-line no-magic-numbers
-  private static readonly RANDOM_BASE = 36; // eslint-disable-line no-magic-numbers
 
   private rooms = new Map<string, InMemoryRoom>();
 
@@ -33,8 +32,7 @@ class RoomService {
 
   createRoom(hostId: string) {
     const code = this.generateRoomCode();
-    const roomId = `room_${Date.now()}_${Math.random().toString(RoomService.RANDOM_BASE)
-      .substr(2, RoomService.ROOM_ID_SUFFIX_LENGTH)}`;
+    const roomId = randomUUID();
     
     const room: InMemoryRoom = {
       id: roomId,
@@ -160,8 +158,7 @@ class RoomService {
     }
 
     // Create a new round
-    const roundId = `round_${Date.now()}_${Math.random().toString(RoomService.RANDOM_BASE)
-      .substr(2, RoomService.ROOM_ID_SUFFIX_LENGTH)}`;
+    const roundId = randomUUID();
 
     const round: RoundState = {
       id: roundId,
@@ -266,6 +263,34 @@ class RoomService {
       turnIndex: index,
       isCurrent: room.currentRound?.currentTurn === index,
     }));
+  }
+
+  addQuestionToRound(roomId: string, questionData: {
+    question: string;
+    answer: 'yes' | 'no' | 'unknown' | 'irrelevant';
+    playerId: string;
+    timestamp: string;
+  }) {
+    const room = this.rooms.get(roomId);
+    
+    if (!room || !room.currentRound) {
+      throw new Error('No active round to add question to');
+    }
+
+    const questionEntry = {
+      id: randomUUID(),
+      question: questionData.question,
+      answer: questionData.answer,
+      playerId: questionData.playerId,
+      playerName: room.players.find((p) => p.id === questionData.playerId)?.name || 'Unknown',
+      timestamp: questionData.timestamp,
+    };
+
+    room.currentRound.questionLog.push(questionEntry);
+    room.currentRound.questionsUsed += 1;
+    room.currentRound.questionsRemaining = room.settings.questionsLimit - room.currentRound.questionsUsed;
+    
+    return questionEntry;
   }
 }
 
