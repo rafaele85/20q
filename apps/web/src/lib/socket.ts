@@ -43,13 +43,13 @@ class SocketService {
     }
   }
 
-  createRoom(hostId?: string): Promise<ExtendedRoomState> {
+  createRoom(hostId?: string) {
     if (this.socket) {
       this.socket.emit('room:create', { hostId });
       
-      return new Promise((resolve, reject) => {
+      return new Promise<ExtendedRoomState>((resolve, reject) => {
         this.socket?.once('room:created', (response) => {
-          if (response.success) {
+          if (response.success && response.room) {
             console.log('Room created:', response.room.code);
             resolve(response.room);
           } else {
@@ -63,16 +63,16 @@ class SocketService {
     return Promise.reject(new Error('Socket not connected'));
   }
 
-  joinRoom(roomCode: string, playerName: string): Promise<ExtendedRoomState> {
+  joinRoom(roomCode: string, playerName: string) {
     if (this.socket) {
       this.socket.emit('room:join', {
         roomCode,
         playerName, 
       });
       
-      return new Promise((resolve, reject) => {
+      return new Promise<ExtendedRoomState>((resolve, reject) => {
         this.socket?.once('room:joined', (response) => {
-          if (response.success) {
+          if (response.success && response.room) {
             console.log('Joined room:', response.room.code);
             resolve(response.room);
           } else {
@@ -86,13 +86,13 @@ class SocketService {
     return Promise.reject(new Error('Socket not connected'));
   }
 
-  startRound(roomId: string): Promise<ExtendedRoomState> {
+  startRound(roomId: string) {
     if (this.socket) {
       this.socket.emit('round:start', { roomId });
       
-      return new Promise((resolve, reject) => {
+      return new Promise<ExtendedRoomState>((resolve, reject) => {
         this.socket?.once('round:started', (response) => {
-          if (response.success) {
+          if (response.success && response.room) {
             console.log('Round started in room:', response.room.code);
             resolve(response.room);
           } else {

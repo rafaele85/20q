@@ -25,6 +25,20 @@ The following coding style rules are **NOT automatically enforced** by ESLint or
 
 **Rationale**: Makes debugging easier and promotes clear variable naming.
 
+### Type Assertions (Typecasting) Review
+**Rule**: Manually verify all type assertions are necessary and safe
+- ❌ Unnecessary: `const str = getValue() as string` (when getValue() already returns string)
+- ❌ Unsafe: `const user = data as User` (without runtime validation)
+- ✅ Necessary: `const input = document.getElementById('myInput') as HTMLInputElement` (DOM narrowing)
+- ✅ Safe: `const parsed = JSON.parse(str) as ParsedData` (with validation)
+
+**Rationale**: Type assertions bypass TypeScript's type checking and can introduce runtime errors if used incorrectly.
+
+**Review checklist for type assertions:**
+1. Is the assertion actually necessary? (Could proper typing eliminate it?)
+2. Is it safe? (Does runtime data actually match the asserted type?)
+3. Could runtime validation be added for safety?
+
 ---
 
 **Note**: Automatically enforced coding rules (function parameters, type vs interface, comma delimiters, magic numbers, TODO comments, etc.) are configured in `.eslintrc.json` and do not need manual review.
