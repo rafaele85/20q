@@ -139,37 +139,69 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] Display win message and end round when correct answer is guessed
 - [x] Display lose message when 20 questions are exceeded
 
-### ✅ Iteration 18: LLM Package Setup
-**Goal**: `npm run dev` starts API with "LLM service initialized" log
-**Acceptance Criteria**: LLM package created, OpenAI client initialized (no API calls yet)
-- [ ] Create packages/llm with OpenAI dependency
-- [ ] Initialize OpenAI client
-- [ ] Add basic configuration and logging
+### ✅ Iteration 18: Binary Search Question Logic
+**Goal**: Replace exhaustive question lists with efficient binary search tree for word identification
+**Acceptance Criteria**: Strategic questions that divide word space efficiently, maximum 5 questions to identify any word
+- [x] Analyze 11 words and design optimal binary search tree
+- [x] Create strategic question set (10 questions vs previous 60+)
+- [x] Implement question normalization (auto-remove question marks)
+- [x] Update word service with binary search validation logic
+- [x] Each word has unique "fingerprint" of YES answers
+- [x] Test binary search paths for all words
 
-### ✅ Iteration 19: First LLM Integration
+### ✅ Iteration 19: First LLM Integration  
 **Goal**: Ask "Is it edible?" about "apple", get real OpenAI response "Yes"
 **Acceptance Criteria**: Real LLM response replaces mock answers, logged and displayed
+- [ ] Create packages/llm with OpenAI dependency
+- [ ] Initialize OpenAI client with configuration
 - [ ] Replace mock answers with LLM calls
 - [ ] Implement basic GM prompting
 - [ ] Add error handling and timeouts
 
-## Phase 3: Content & UI (Iterations 20-25)
+### ✅ Iteration 20: Database Integration (Rooms & Users)
+**Goal**: Replace in-memory storage with persistent database via Prisma
+**Acceptance Criteria**: Rooms and users persist across server restarts
+- [ ] Initialize Prisma client in API service
+- [ ] Create user records for players joining rooms
+- [ ] Store room data in database instead of memory
+- [ ] Add room persistence across server restarts
+- [ ] Implement basic user management (name, join history)
 
-### ✅ Iteration 20: Static Word List
+### ✅ Iteration 21: Database Integration (Rounds & Words)  
+**Goal**: Store round history and word data in database
+**Acceptance Criteria**: Complete game history persisted, words loaded from DB
+- [ ] Store round data in database with full game history
+- [ ] Migrate word list from hardcoded to database Word table
+- [ ] Add word categories and difficulty levels
+- [ ] Store question/answer logs for each round
+- [ ] Add winner tracking and basic statistics
+
+### ✅ Iteration 22: LLM Question Validation System
+**Goal**: Use LLM to validate questions before processing
+**Acceptance Criteria**: Invalid questions caught by LLM, clear feedback to users  
+- [ ] Add LLM-based validation for question length and format
+- [ ] Detect multiple questions in single submission via LLM
+- [ ] Use LLM to detect non-yes/no questions (e.g. "What color is it?")
+- [ ] Return appropriate error responses for invalid questions
+- [ ] Add client-side validation hints based on LLM feedback
+
+## Phase 3: Content & UI (Iterations 23-28)
+
+### ✅ Iteration 23: Static Word List
 **Goal**: Server logs "Selected word: apple from Animals/Easy" when round starts
 **Acceptance Criteria**: Hardcoded word list, random selection logged, replaces hardcoded "apple"
-- [ ] Create packages/content with static word arrays
+- [x] Create packages/content with static word arrays (implemented in WordService)
 - [ ] Add basic categories (Animals, Objects) 
-- [ ] Implement random word selection for rounds
-- [ ] Update win condition to use selected word instead of hardcoded "apple"
+- [x] Implement random word selection for rounds
+- [x] Update win condition to use selected word instead of hardcoded "apple"
 
-### ✅ Iteration 21: Question Limit & Lose Condition
+### ✅ Iteration 24: Question Limit & Lose Condition
 **Goal**: Round ends with "You lost" message when 20 questions are asked
 **Acceptance Criteria**: Question counter enforced, lose condition displays modal
-- [ ] Enforce 20-question limit per round
-- [ ] Display lose modal when limit exceeded
-- [ ] Show correct answer on lose screen
-- [ ] Return all players to lobby after lose condition
+- [x] Enforce 20-question limit per round
+- [x] Display lose modal when limit exceeded
+- [x] Show correct answer on lose screen
+- [x] Return all players to lobby after lose condition
 
 ### ✅ Iteration 22: Landing Page & Navigation
 **Goal**: Navigate to "/" shows game title, rules, and "Create Room" button
@@ -304,23 +336,26 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] **Security Headers**: Add proper security headers for production deployment
 - [ ] **Rate Limiting**: Add rate limiting for Socket.IO events to prevent abuse
 
+## UI Enhancements
+- [ ] Make sure the game is not reset when the user refreshes the page
+
 ## Game Logic Enhancements
 - [ ] **Duplicate Question Detection**: Check if the same question was already asked before allowing submission
 - [ ] **LLM-based Guess Detection**: Replace hardcoded win patterns with LLM analysis to determine if a question is a guess vs. regular question (e.g., "Is it apple?" vs "Is it red?")
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 17 - Win Condition (Mock)
-**Next Iteration**: 18 - LLM Package Setup
+**Completed**: Iteration 18 - Binary Search Question Logic
+**Next Iteration**: 19 - Question Validation System
 **Blockers**: None
 
 ### Recent Progress
-- ✅ **Iteration 17**: Implemented win/lose conditions with hardcoded "apple" answer
-- ✅ **Win Detection**: Pattern matching for "Is it apple?" variations triggers victory
-- ✅ **Game Completion**: Win/lose modals display results and secret word
-- ✅ **Event Broadcasting**: Real-time round completion notifications to all players
+- ✅ **Iteration 18**: Implemented binary search question logic for efficient word identification
+- ✅ **Strategic Questions**: Reduced from 60+ questions to 10 optimized binary search questions
+- ✅ **Question Normalization**: Automatic question mark removal for clean comparison
+- ✅ **Unique Fingerprints**: Each word identifiable with maximum 5 questions vs previous 20
 
 ### Next Steps Priority
-1. **Iteration 18**: Set up LLM package with OpenAI client initialization
-2. **Iteration 19**: Replace mock answers with real LLM responses
-3. **Iteration 20+**: Enhanced UI matching the design specifications
+1. **Iteration 19**: Add question validation system (length, format, yes/no detection)
+2. **Iteration 20**: Replace hardcoded answers with real LLM responses
+3. **Iteration 21+**: Enhanced UI matching the design specifications

@@ -128,8 +128,8 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 17 - Win Condition (Mock)
-**Next Iteration**: 18 - LLM Package Setup
+**Completed**: Iteration 18 - Binary Search Question Logic
+**Next Iteration**: 19 - Question Validation System
 **Blockers**: None
 
 ### Recent Changes
@@ -150,3 +150,4 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 - **Iteration 15**: Implemented mock answer system with hardcoded "yes" responses, question history display in chronological order, refactored UI components using JSX variables and subcomponents for cleaner conditional rendering
 - **Iteration 16**: Simplified game mechanics by removing separate guess forms and handlers - players now ask "Is it apple?" as regular questions instead of using dedicated guess submission system
 - **Iteration 17**: Implemented complete win/lose conditions with hardcoded "apple" secret word, pattern-based win detection for "Is it apple?" variations, animated modal system displaying win/lose results with emojis, and real-time round completion broadcasting
+- **Iteration 18**: Replaced exhaustive question lists with efficient binary search tree, reduced from 60+ questions to 10 strategic questions, implemented question normalization (auto-removes question marks), each word now has unique "fingerprint" of YES answers allowing identification in maximum 5 questions
