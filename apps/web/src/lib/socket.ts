@@ -85,6 +85,26 @@ class SocketService {
     return Promise.reject(new Error('Socket not connected'));
   }
 
+  startRound(roomId: string) {
+    if (this.socket) {
+      this.socket.emit('round:start', { roomId });
+      
+      return new Promise((resolve, reject) => {
+        this.socket?.once('round:started', (response) => {
+          if (response.success) {
+            console.log('Round started in room:', response.room.code);
+            resolve(response.room);
+          } else {
+            console.error('Failed to start round:', response.error);
+            reject(new Error(response.error));
+          }
+        });
+      });
+    }
+    
+    return Promise.reject(new Error('Socket not connected'));
+  }
+
   getSocket() {
     return this.socket;
   }

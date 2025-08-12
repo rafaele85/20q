@@ -92,6 +92,9 @@ const start = async () => {
           const hostId = data?.hostId || socket.id;
           const room = roomService.createRoom(hostId);
           
+          // Join the host to the Socket.IO room automatically
+          void socket.join(room.id);
+          
           fastify.log.info(`Room created: ${room.code} (ID: ${room.id})`);
           
           socket.emit('room:created', {
@@ -161,6 +164,65 @@ const start = async () => {
           socket.emit('room:joined', {
             success: false,
             error: error instanceof Error ? error.message : 'Failed to join room',
+          });
+        }
+      });
+
+      // Round management
+      socket.on('round:start', (data) => {
+        try {
+          const { roomId } = data;
+          
+          if (!roomId) {
+            socket.emit('round:started', {
+              success: false,
+              error: 'Room ID is required',
+            });
+            
+            return;
+          }
+
+          const room = roomService.getRoomById(roomId);
+          
+          if (!room) {
+            socket.emit('round:started', {
+              success: false,
+              error: 'Room not found',
+            });
+            
+            return;
+          }
+
+          // Check if user is the host
+          if (room.hostId !== socket.id) {
+            socket.emit('round:started', {
+              success: false,
+              error: 'Only the host can start rounds',
+            });
+            
+            return;
+          }
+
+          const updatedRoom = roomService.startRound(roomId);
+          
+          fastify.log.info(`Round started in room ${room.code} - Status: ${updatedRoom.roundStatus}`);
+          
+          // Notify all players in the room
+          socket.to(roomId).emit('round:started', {
+            success: true,
+            room: updatedRoom,
+          });
+
+          // Also notify the host
+          socket.emit('round:started', {
+            success: true,
+            room: updatedRoom,
+          });
+        } catch (error) {
+          fastify.log.error(`Error starting round: ${String(error)}`);
+          socket.emit('round:started', {
+            success: false,
+            error: error instanceof Error ? error.message : 'Failed to start round',
           });
         }
       });

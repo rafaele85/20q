@@ -1,7 +1,11 @@
-import type { RoomState } from '@20q/types';
+import type { RoomState, RoundState } from '@20q/types';
+
+type RoundStatus = 'idle' | 'active' | 'concluded';
 
 type InMemoryRoom = {
   // Add any server-side specific fields if needed
+  currentRound: RoundState | null;
+  roundStatus: RoundStatus;
 } & RoomState
 
 class RoomService {
@@ -37,7 +41,13 @@ class RoomService {
       code,
       isPublic: true,
       hostId,
-      players: [],
+      players: [
+        {
+          id: hostId,
+          name: 'Host', // Default name, can be updated later
+          isHost: true,
+        },
+      ],
       spectators: [],
       settings: {
         category: 'Animals',
@@ -46,6 +56,8 @@ class RoomService {
         questionsLimit: 20,
       },
       createdAt: new Date().toISOString(),
+      currentRound: null,
+      roundStatus: 'idle',
     };
 
     this.rooms.set(roomId, room);
@@ -104,7 +116,6 @@ class RoomService {
       id: playerId,
       name: playerName,
       isHost: playerId === room.hostId,
-      joinedAt: new Date().toISOString(),
     };
 
     room.players.push(player);
@@ -133,6 +144,76 @@ class RoomService {
       
       return null;
     }
+    
+    return room;
+  }
+
+  startRound(roomId: string) {
+    const room = this.rooms.get(roomId);
+    
+    if (!room) {
+      throw new Error('Room not found');
+    }
+
+    if (room.roundStatus !== 'idle') {
+      throw new Error('Round already in progress or concluded');
+    }
+
+    // Create a new round
+    const roundId = `round_${Date.now()}_${Math.random().toString(RoomService.RANDOM_BASE)
+      .substr(2, RoomService.ROOM_ID_SUFFIX_LENGTH)}`;
+
+    const round: RoundState = {
+      id: roundId,
+      roomId,
+      wordId: 'temp-word-id', // Placeholder for word selection
+      category: room.settings.category,
+      status: 'active',
+      currentTurn: 0,
+      turnPlayerId: room.players[0]?.id || null,
+      questionsUsed: 0,
+      questionsRemaining: room.settings.questionsLimit,
+      questionLog: [],
+      guesses: [],
+      startedAt: new Date().toISOString(),
+      endedAt: null,
+      winnerUserId: null,
+    };
+
+    room.currentRound = round;
+    room.roundStatus = 'active';
+    
+    return room;
+  }
+
+  endRound(roomId: string, winnerId?: string) {
+    const room = this.rooms.get(roomId);
+    
+    if (!room) {
+      throw new Error('Room not found');
+    }
+
+    if (room.roundStatus !== 'active' || !room.currentRound) {
+      throw new Error('No active round to end');
+    }
+
+    room.currentRound.endedAt = new Date().toISOString();
+    room.currentRound.winnerUserId = winnerId || null;
+    room.currentRound.status = 'concluded';
+    room.roundStatus = 'concluded';
+    
+    return room;
+  }
+
+  resetRoom(roomId: string) {
+    const room = this.rooms.get(roomId);
+    
+    if (!room) {
+      throw new Error('Room not found');
+    }
+
+    room.currentRound = null;
+    room.roundStatus = 'idle';
     
     return room;
   }

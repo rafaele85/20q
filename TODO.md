@@ -80,9 +80,9 @@
 ### ✅ Iteration 12: Round State Tracking
 **Goal**: Host starts round, server logs "Round started" with status "active"
 **Acceptance Criteria**: Round state changes from idle to active, logged to console
-- [ ] Add basic round state management (idle → active)
-- [ ] Implement round start command
-- [ ] Log state transitions
+- [x] Add basic round state management (idle → active)
+- [x] Implement round start command
+- [x] Log state transitions
 
 ### ✅ Iteration 13: Turn Order System
 **Goal**: Round shows current turn player in server logs and client UI
