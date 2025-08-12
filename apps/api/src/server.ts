@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import Fastify from 'fastify';
 import { Server } from 'socket.io';
 import type { RoomState } from '@20q/types';

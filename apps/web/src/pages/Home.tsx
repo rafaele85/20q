@@ -15,6 +15,10 @@ const Home = () => {
   const [joinCode, setJoinCode] = useState('');
   const [playerName, setPlayerName] = useState('');
   const [question, setQuestion] = useState('');
+  const [validationError, setValidationError] = useState<{ 
+    error: string; 
+    issues: string[]; 
+  } | null>(null);
   const [gameResult, setGameResult] = useState<{ 
     type: 'win' | 'lose'; 
     winner?: string; 
@@ -59,6 +63,23 @@ const Home = () => {
     socket.on('question:answered', (data) => {
       console.log('Question answered:', data.questionEntry.question, '→', data.questionEntry.answer);
       setCurrentRoom(data.room);
+      setValidationError(null); // Clear any previous validation errors
+    });
+
+    socket.on('question:validation_error', (data) => {
+      console.log('Question validation failed:', data.error, data.issues);
+      setValidationError({
+        error: data.error,
+        issues: data.issues,
+      });
+    });
+
+    socket.on('question:error', (data) => {
+      console.error('Question submission error:', data.error);
+      setValidationError({
+        error: data.error,
+        issues: [],
+      });
     });
 
     socket.on('round:ended', (data) => {
@@ -154,6 +175,14 @@ const Home = () => {
     return currentRoom.players.find((p: Player) => p.id === turnPlayerId)?.name || 'Unknown';
   };
 
+  const handleQuestionChange = (value: string) => {
+    setQuestion(value);
+    // Clear validation errors when user starts typing
+    if (validationError) {
+      setValidationError(null);
+    }
+  };
+
   const handleQuestionSubmit = async () => {
     if (!currentRoom || !question.trim()) {
       return;
@@ -163,6 +192,7 @@ const Home = () => {
       await socketService.submitQuestion(currentRoom.id, question.trim());
 
       setQuestion('');
+      setValidationError(null);
     } catch (error) {
       console.error('Failed to submit question:', error);
     }
@@ -201,11 +231,12 @@ const Home = () => {
         <RoomPanel
           room={currentRoom}
           question={question}
-          onQuestionChange={setQuestion}
+          onQuestionChange={handleQuestionChange}
           onQuestionSubmit={handleQuestionSubmit}
           onStartRound={handleStartRound}
           getCurrentTurnPlayerName={getCurrentTurnPlayerName}
           isMyTurn={isMyTurn}
+          validationError={validationError}
         />
       )}
     </div>

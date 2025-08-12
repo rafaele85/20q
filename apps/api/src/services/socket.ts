@@ -4,6 +4,7 @@ import { roomService } from './room.js';
 import { playerService } from './player.js';
 import { roundService } from './round.js';
 import { questionService } from './question.js';
+import { validateQuestion } from '@20q/llm';
 import { gameService } from './game.js';
 
 export class SocketService {
@@ -189,13 +190,14 @@ export class SocketService {
     }
   }
 
-  private handleQuestionSubmit(socket: Socket, data: unknown) {
+  private async handleQuestionSubmit(socket: Socket, data: unknown) {
     try {
       const { roomId, question } = data as { roomId?: string; question?: string };
 
       if (!roomId || !question) {
         this.logger.error('Missing roomId or question in question:submit');
-        
+        socket.emit('question:error', { error: 'Missing required fields' });
+
         return;
       }
 
@@ -203,11 +205,25 @@ export class SocketService {
 
       if (!room) {
         this.logger.error(`Room not found for question submission: ${roomId}`);
-        
+        socket.emit('question:error', { error: 'Room not found' });
+
         return;
       }
 
       this.logger.info(`Question received: "${question}" from player ${socket.id} in room ${room.code}`);
+
+      // Validate the question using LLM
+      const validation = await validateQuestion(question);
+      
+      if (!validation.isValid) {
+        this.logger.info(`Question validation failed: ${validation.error} - Issues: ${validation.issues?.join(', ')}`);
+        socket.emit('question:validation_error', {
+          error: validation.error || 'Invalid question',
+          issues: validation.issues || [],
+        });
+
+        return;
+      }
 
       const result = gameService.processQuestion({
         roomId,

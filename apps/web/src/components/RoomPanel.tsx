@@ -12,6 +12,7 @@ type RoomPanelProps = {
   onStartRound: () => void;
   getCurrentTurnPlayerName: () => string;
   isMyTurn: () => boolean;
+  validationError: { error: string; issues: string[] } | null;
 };
 
 const RoomPanel = ({ 
@@ -22,6 +23,7 @@ const RoomPanel = ({
   onStartRound, 
   getCurrentTurnPlayerName, 
   isMyTurn,
+  validationError,
 }: RoomPanelProps) => {
   const isHost = room.hostId === socketService.getSocket()?.id;
   const isRoundActive = room.currentRound !== null;
@@ -52,6 +54,7 @@ const RoomPanel = ({
           onQuestionChange={onQuestionChange}
           onSubmit={onQuestionSubmit}
           disabled={!question.trim()}
+          validationError={validationError}
         />
       )}
       {room.currentRound && (

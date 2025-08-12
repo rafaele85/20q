@@ -1,0 +1,32 @@
+{
+  "name": "@20q/llm",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/llmIndex.js",
+  "types": "dist/llmIndex.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/llmIndex.js",
+      "types": "./dist/llmIndex.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"No tests yet\""
+  },
+  "dependencies": {
+    "openai": "^4.73.1"
+  },
+  "devDependencies": {
+    "@20q/config": "*",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

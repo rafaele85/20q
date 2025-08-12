@@ -198,10 +198,22 @@ States: `idle → preloading → active → concluded`.
 
 ## LLM Prompting & Guardrails
 
-- **System**: “Strict yes/no arbiter. Use ONLY provided FACTS + SNIPPET. Output JSON {answer: yes|no|unknown|irrelevant, note?}. Prefer unknown if unsupported. Never reveal the target.”
+- **System**: "Strict yes/no arbiter. Use ONLY provided FACTS + SNIPPET. Output JSON {answer: yes|no|unknown|irrelevant, note?}. Prefer unknown if unsupported. Never reveal the target."
 - **User (per Q)**: include compact facts, a ≤1–2 KB snippet window, and the question.
 - **Validation**: Zod schema; timeout fallback → `unknown`; low‑confidence retrieval → `unknown`.
 - **Cost control**: tiny outputs; reuse system prompt; per-room cached context.
+
+### Prompt Management
+
+**All LLM prompts must be stored in separate `.prompt.txt` files** in `packages/llm/src/prompts/` directory:
+
+- **Rationale**: Separates prompt engineering from code logic, enables easier prompt iteration and version control
+- **Format**: Plain text files with `{placeholder}` variables for dynamic content  
+- **Naming**: Descriptive names like `questionValidator.prompt.txt`, `gamemaster.prompt.txt`
+- **Loading**: Use `readFileSync()` to load prompts at runtime and replace placeholders
+- **Example**: `questionValidator.prompt.txt` contains the question validation prompt with `{question}` placeholder
+
+This approach keeps prompts maintainable and allows non-developers to iterate on prompt engineering.
 
 ## Performance Targets
 
@@ -337,7 +349,7 @@ A pragmatic structure using **npm workspaces** (no Turborepo, no Prettier). ESLi
 │  │
 │  ├─ llm/                     # LLM prompts, guardrails, small wrappers
 │  │  ├─ src/
-│  │  │  ├─ prompts/
+│  │  │  ├─ prompts/           # *.prompt.txt files for all LLM prompts (see note below)
 │  │  │  ├─ guardrails/        # zod schemas, validators, timeouts
 │  │  │  └─ clients/           # OpenAI client, LangChain adapters (optional)
 │  │  ├─ package.json

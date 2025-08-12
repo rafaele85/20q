@@ -343,6 +343,21 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] **Duplicate Question Detection**: Check if the same question was already asked before allowing submission
 - [ ] **LLM-based Guess Detection**: Replace hardcoded win patterns with LLM analysis to determine if a question is a guess vs. regular question (e.g., "Is it apple?" vs "Is it red?")
 
+## UX Enhancements
+- [ ] **Question Validation Loading State**: During LLM validation (which can take 2-3 seconds), disable/hide the question input field and show a "thinking" animation or loading spinner to indicate the system is processing the question
+
+## Future Enhancements
+
+### Multilingual Support
+- [ ] **Multi-language LLM Prompts**: Create localized versions of all LLM prompts in `packages/llm/src/prompts/` directory
+  - [ ] Question validation prompts (questionValidator.{lang}.prompt.txt)
+  - [ ] Game master prompts for answering questions 
+  - [ ] All prompt examples and instructions translated to target languages
+- [ ] **Language Detection & Routing**: Implement language detection for user questions and route to appropriate language-specific prompts
+- [ ] **Multilingual Word Database**: Expand word database to include translations and language-specific word lists
+- [ ] **UI Internationalization**: Add i18n support for frontend text and interface elements
+- [ ] **Cross-language Game Rooms**: Consider support for mixed-language rooms with automatic translation
+
 ## Current Status
 **Phase**: Core Game Logic  
 **Completed**: Iteration 18 - Binary Search Question Logic

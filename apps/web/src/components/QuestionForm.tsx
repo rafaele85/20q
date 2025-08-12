@@ -5,6 +5,7 @@ type QuestionFormProps = {
   onQuestionChange: (value: string) => void;
   onSubmit: () => void;
   disabled: boolean;
+  validationError?: { error: string; issues: string[] } | null;
 };
 
 const QuestionForm = ({
@@ -12,12 +13,18 @@ const QuestionForm = ({
   onQuestionChange,
   onSubmit,
   disabled,
+  validationError,
 }: QuestionFormProps) => {
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       onSubmit();
     }
   };
+
+  const hasValidationError = validationError !== null;
+  const inputBorderColor = hasValidationError 
+    ? 'border-red-400 focus:ring-red-400' 
+    : 'border-white border-opacity-30 focus:ring-blue-400';
 
   return (
     <div className="mt-3 space-y-2">
@@ -27,9 +34,26 @@ const QuestionForm = ({
         value={question}
         onChange={(e) => onQuestionChange(e.target.value)}
         onKeyPress={handleKeyPress}
-        className="w-full px-3 py-2 rounded bg-white bg-opacity-20 border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+        className={`w-full px-3 py-2 rounded bg-white bg-opacity-20 border text-white placeholder-gray-300 focus:outline-none focus:ring-2 text-sm ${inputBorderColor}`}
         maxLength={200}
       />
+      
+      {validationError && (
+        <div className="bg-red-600 bg-opacity-80 text-white text-xs p-2 rounded">
+          <div className="font-semibold">{validationError.error}</div>
+          {validationError.issues.length > 0 && (
+            <ul className="mt-1 space-y-1">
+              {validationError.issues.map((issue, index) => (
+                <li key={index} className="flex items-start">
+                  <span className="mr-1">•</span>
+                  <span>{issue}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+      
       <button
         onClick={onSubmit}
         disabled={disabled}
