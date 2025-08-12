@@ -204,8 +204,9 @@ const start = async () => {
           }
 
           const updatedRoom = roomService.startRound(roomId);
+          const currentTurnPlayer = roomService.getCurrentTurnPlayer(roomId);
           
-          fastify.log.info(`Round started in room ${room.code} - Status: ${updatedRoom.roundStatus}`);
+          fastify.log.info(`Round started in room ${room.code} - Status: ${updatedRoom.roundStatus}, Current turn: ${currentTurnPlayer?.name || 'Unknown'} (${currentTurnPlayer?.id})`);
           
           // Notify all players in the room
           socket.to(roomId).emit('round:started', {

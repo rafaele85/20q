@@ -87,9 +87,9 @@
 ### ✅ Iteration 13: Turn Order System
 **Goal**: Round shows current turn player in server logs and client UI
 **Acceptance Criteria**: Turn rotates between players, current turn visible
-- [ ] Implement turn order logic
-- [ ] Track current turn player
-- [ ] Display current turn in UI
+- [x] Implement turn order logic
+- [x] Track current turn player
+- [x] Display current turn in UI
 
 ### ✅ Iteration 14: Question Submission
 **Goal**: Player asks "Is it alive?", server logs "Question received: Is it alive?"

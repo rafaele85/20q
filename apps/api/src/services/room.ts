@@ -217,6 +217,56 @@ class RoomService {
     
     return room;
   }
+
+  getCurrentTurnPlayer(roomId: string) {
+    const room = this.rooms.get(roomId);
+    
+    if (!room || !room.currentRound) {
+      return null;
+    }
+
+    const currentPlayerId = room.currentRound.turnPlayerId;
+    
+    return room.players.find((player) => player.id === currentPlayerId) || null;
+  }
+
+  advanceTurn(roomId: string) {
+    const room = this.rooms.get(roomId);
+    
+    if (!room || !room.currentRound || room.players.length === 0) {
+      throw new Error('Cannot advance turn - invalid room or round state');
+    }
+
+    const currentTurnIndex = room.currentRound.currentTurn;
+    const nextTurnIndex = (currentTurnIndex + 1) % room.players.length;
+    const nextPlayer = room.players[nextTurnIndex];
+
+    if (!nextPlayer) {
+      throw new Error('No next player found');
+    }
+
+    room.currentRound.currentTurn = nextTurnIndex;
+    room.currentRound.turnPlayerId = nextPlayer.id;
+    
+    return {
+      room,
+      currentTurnPlayer: nextPlayer,
+    };
+  }
+
+  getTurnOrder(roomId: string) {
+    const room = this.rooms.get(roomId);
+    
+    if (!room) {
+      return [];
+    }
+
+    return room.players.map((player, index) => ({
+      ...player,
+      turnIndex: index,
+      isCurrent: room.currentRound?.currentTurn === index,
+    }));
+  }
 }
 
 export const roomService = new RoomService();

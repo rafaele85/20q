@@ -34,7 +34,7 @@ export const baseConfig = [
       
       // Quotes and spacing
       'quotes': ['error', 'single'],
-      'indent': ['error', 2],
+      'indent': 'off',
       'object-curly-spacing': ['error', 'always'],
       'array-bracket-spacing': ['error', 'never'],
       

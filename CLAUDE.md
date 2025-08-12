@@ -65,8 +65,8 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 12 - Round State Tracking
-**Next Iteration**: 13 - Turn Order System
+**Completed**: Iteration 13 - Turn Order System
+**Next Iteration**: 14 - Question Submission
 **Blockers**: None
 
 ### Recent Changes
@@ -82,3 +82,4 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 - **Iteration 10**: Created in-memory room management system with unique 6-character room codes, WebSocket room creation events, and UI for displaying generated room codes
 - **Iteration 11**: Implemented room joining system with player name validation, Socket.IO room broadcasting, player disconnect cleanup, and join room UI form
 - **Iteration 12**: Added round state management with idle→active→concluded transitions, host-only round start permissions, real-time UI updates, and proper button visibility controls
+- **Iteration 13**: Implemented turn order system with round-robin player rotation, turn tracking via advanceTurn()/getCurrentTurnPlayer() methods, server-side turn logging, and real-time current turn display in UI

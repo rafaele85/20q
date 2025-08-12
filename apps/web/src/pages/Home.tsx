@@ -22,7 +22,6 @@ const Home = () => {
       console.log('Disconnected from server');
     });
 
-    // Listen for real-time room updates
     socket.on('player:joined', (data) => {
       console.log('Player joined:', data.player.name);
       setCurrentRoom(data.room);
@@ -89,7 +88,6 @@ const Home = () => {
     }
   };
 
-  // Test that we can use shared types
   const mockRoom: RoomState = {
     id: 'test-room',
     code: 'ABC123', 
@@ -107,6 +105,16 @@ const Home = () => {
   };
 
   console.log('Shared types test:', mockRoom);
+
+  const getCurrentTurnPlayerName = () => {
+    if (!currentRoom || !(currentRoom as any).currentRound) {
+      return 'Unknown';
+    }
+
+    const turnPlayerId = (currentRoom as any).currentRound?.turnPlayerId;
+
+    return currentRoom.players.find((p) => p.id === turnPlayerId)?.name || 'Unknown';
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
@@ -135,20 +143,52 @@ const Home = () => {
               <div>
                 <p className="text-white text-sm mb-2">Room: {roomCode}</p>
                 {currentRoom && (
-                  <p className="text-white text-sm">
-                    Players: {currentRoom.players.length}/{currentRoom.settings.maxPlayers}
-                  </p>
+                  <>
+                    <p className="text-white text-sm">
+                      Players: {currentRoom.players.length}/{currentRoom.settings.maxPlayers}
+                    </p>
+                    {(currentRoom as any).currentRound && (
+                      <div className="mt-2 p-2 bg-blue-600 bg-opacity-50 rounded">
+                        <p className="text-white text-sm font-semibold">Round Active</p>
+                        {(currentRoom as any).currentRound.turnPlayerId && (
+                          <p className="text-white text-xs">
+                            Current turn: {getCurrentTurnPlayerName()}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
-              
-              {currentRoom && currentRoom.hostId === socketService.getSocket()?.id && (
-                <button
-                  onClick={handleStartRound}
-                  disabled={!connected || currentRoom.players.length === 0}
-                  className="w-full bg-orange-600 hover:bg-orange-700 disabled:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors"
-                >
-                  Start Round
-                </button>
+
+              {currentRoom && !(currentRoom as any).currentRound && (
+                <>
+                  <div className="text-white text-sm">
+                    <p className="font-semibold mb-1">Turn Order:</p>
+                    <div className="space-y-1">
+                      {currentRoom.players.map((player, index) => (
+                        <div key={player.id} className="flex items-center space-x-2">
+                          <span className="w-5 h-5 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center">
+                            {index + 1}
+                          </span>
+                          <span className="text-xs">
+                            {player.name} {player.isHost && '(Host)'}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {currentRoom.hostId === socketService.getSocket()?.id && (
+                    <button
+                      onClick={handleStartRound}
+                      disabled={!connected || currentRoom.players.length === 0}
+                      className="w-full bg-orange-600 hover:bg-orange-700 disabled:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors"
+                    >
+                      Start Round
+                    </button>
+                  )}
+                </>
               )}
             </div>
           )}
