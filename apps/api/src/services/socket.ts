@@ -1,6 +1,9 @@
 import type { Server, Socket } from 'socket.io';
 import type { FastifyInstance } from 'fastify';
 import { roomService } from './room.js';
+import { playerService } from './player.js';
+import { roundService } from './round.js';
+import { questionService } from './question.js';
 import { gameService } from './game.js';
 
 export class SocketService {
@@ -32,7 +35,7 @@ export class SocketService {
       const wasInRoom = room.players.some((p) => p.id === socket.id);
       
       if (wasInRoom) {
-        const updatedRoom = roomService.removePlayerFromRoom(room.id, socket.id);
+        const updatedRoom = playerService.removePlayerFromRoom(room.id, socket.id);
         
         if (updatedRoom) {
           socket.to(room.id).emit('player:left', {
@@ -101,7 +104,7 @@ export class SocketService {
         return;
       }
 
-      const updatedRoom = roomService.addPlayerToRoom({
+      const updatedRoom = playerService.addPlayerToRoom({
         roomId: room.id,
         playerId,
         playerName, 
@@ -163,8 +166,8 @@ export class SocketService {
         return;
       }
 
-      const updatedRoom = roomService.startRound(roomId);
-      const currentTurnPlayer = roomService.getCurrentTurnPlayer(roomId);
+      const updatedRoom = roundService.startRound(roomId);
+      const currentTurnPlayer = playerService.getCurrentTurnPlayer(roomId);
       
       this.logger.info(`Round started in room ${room.code} - Status: ${updatedRoom.roundStatus}, Current turn: ${currentTurnPlayer?.name || 'Unknown'} (${currentTurnPlayer?.id})`);
       
@@ -204,18 +207,6 @@ export class SocketService {
         return;
       }
 
-      if (room.roundStatus !== 'active' || !room.currentRound) {
-        this.logger.error(`No active round in room ${room.code} for question submission`);
-        
-        return;
-      }
-
-      if (room.currentRound.turnPlayerId !== socket.id) {
-        this.logger.error(`Player ${socket.id} tried to ask question but it's not their turn in room ${room.code}`);
-        
-        return;
-      }
-
       this.logger.info(`Question received: "${question}" from player ${socket.id} in room ${room.code}`);
 
       const result = gameService.processQuestion({
@@ -225,7 +216,7 @@ export class SocketService {
       });
 
       if (result.type === 'win') {
-        const questionEntry = roomService.addQuestionToRound(roomId, {
+        const questionEntry = questionService.addQuestionToRound(roomId, {
           question,
           answer: 'yes',
           playerId: socket.id,
@@ -249,7 +240,7 @@ export class SocketService {
       } 
       
       if (result.type === 'lose') {
-        const questionEntry = roomService.addQuestionToRound(roomId, {
+        const questionEntry = questionService.addQuestionToRound(roomId, {
           question,
           answer: result.answer,
           playerId: socket.id,
@@ -271,19 +262,21 @@ export class SocketService {
       }
       
       if (result.type === 'continue') {
-        const questionEntry = roomService.addQuestionToRound(roomId, {
+        const {
+          questionEntry,
+          room: updatedRoom,
+          currentTurnPlayer,
+        } = gameService.addQuestionAndAdvanceTurn({
+          roomId,
           question,
           answer: result.answer,
           playerId: socket.id,
-          timestamp: new Date().toISOString(),
         });
 
         this.io.to(roomId).emit('question:answered', {
           questionEntry,
           room: roomService.getRoomById(roomId),
         });
-
-        const { room: updatedRoom, currentTurnPlayer } = roomService.advanceTurn(roomId);
         
         this.logger.info(`Turn advanced to: ${currentTurnPlayer.name} (${currentTurnPlayer.id}) in room ${room.code}`);
 

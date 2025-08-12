@@ -151,7 +151,14 @@ export const baseConfig = [
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
-      '@typescript-eslint/no-unnecessary-type-assertion': 'error'
+      '@typescript-eslint/no-unnecessary-type-assertion': 'error',
+      'no-restricted-syntax': [
+        'error',
+        {
+          'selector': 'TSTypeReference[typeName.type="TSQualifiedName"][typeName.left.type="ImportExpression"]',
+          'message': 'Do not use import() expressions in type annotations. Import the type at the top level instead.'
+        }
+      ]
     }
   }
 ];

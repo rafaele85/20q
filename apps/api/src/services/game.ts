@@ -1,9 +1,12 @@
-import { roomService } from './room.js';
+import { roundService } from './round.js';
+import { questionService } from './question.js';
+import { answerService } from './answer.js';
+import { playerService } from './player.js';
 
 type QuestionResult = 
   | { type: 'continue'; answer: 'yes' | 'no' | 'unknown' | 'irrelevant' }
-  | { type: 'win'; secretWord: string; room: ReturnType<typeof roomService.endRound> }
-  | { type: 'lose'; answer: 'yes' | 'no' | 'unknown' | 'irrelevant'; secretWord: string; room: ReturnType<typeof roomService.endRound> };
+  | { type: 'win'; secretWord: string; room: ReturnType<typeof roundService.endRound> }
+  | { type: 'lose'; answer: 'yes' | 'no' | 'unknown' | 'irrelevant'; secretWord: string; room: ReturnType<typeof roundService.endRound> };
 
 export class GameService {
   processQuestion({
@@ -15,51 +18,79 @@ export class GameService {
     question: string;
     playerId: string;
   }): QuestionResult {
-    const room = roomService.getRoomById(roomId);
+    // Validate it's the player's turn
+    questionService.validateQuestionTurn(roomId, playerId);
 
-    if (!room || !room.currentRound) {
-      throw new Error('Invalid room or round state');
-    }
+    // Process the answer
+    const {
+      answer,
+      isWin,
+      secretWord,
+    } = answerService.processAnswerForQuestion({
+      roomId,
+      question,
+      playerId,
+    });
 
-    const { isWin, secretWord } = roomService.checkForWinCondition(roomId, question);
-
+    // Handle win condition
     if (isWin) {
-      const updatedRoom = roomService.endRound(roomId, playerId);
+      const updatedRoom = roundService.endRound(roomId, playerId);
       
       return {
         type: 'win',
-        secretWord: secretWord!,
+        secretWord,
         room: updatedRoom,
       };
     }
 
-    // Check if this would be the last question
-    const isLastQuestion = room.currentRound.questionsUsed >= room.settings.questionsLimit - 1;
+    // Check if this would be the last question (question limit reached)
+    const isLastQuestion = questionService.checkQuestionLimit(roomId);
 
     if (isLastQuestion) {
-      const updatedRoom = roomService.endRound(roomId);
+      const updatedRoom = roundService.endRound(roomId);
       
       return {
         type: 'lose',
-        answer: 'no', // Mock answer for losing scenario
-        secretWord: secretWord!,
+        answer,
+        secretWord,
         room: updatedRoom,
       };
     }
 
-    // Normal question - generate mock answer
-    const answer = this.generateMockAnswer();
-    
+    // Normal question - continue game
     return {
       type: 'continue',
       answer,
     };
   }
 
-  private generateMockAnswer(): 'yes' | 'no' | 'unknown' | 'irrelevant' {
-    // Mock answer system - currently returns 'no' for all non-winning questions
-    // This will be replaced with actual LLM integration
-    return 'no';
+  addQuestionAndAdvanceTurn({
+    roomId,
+    question,
+    answer,
+    playerId,
+  }: {
+    roomId: string;
+    question: string;
+    answer: 'yes' | 'no' | 'unknown' | 'irrelevant';
+    playerId: string;
+  }) {
+    // Add question to the round
+    const questionEntry = questionService.addQuestionToRound(roomId, {
+      question,
+      answer,
+      playerId,
+      timestamp: new Date().toISOString(),
+    });
+
+    // Advance to next player's turn
+    const { room: updatedRoom, currentTurnPlayer } = playerService.advanceTurn(roomId);
+
+    return {
+      questionEntry,
+      room: updatedRoom,
+      currentTurnPlayer,
+    };
   }
 }
 
