@@ -44,6 +44,11 @@ const Home = () => {
       }
     });
 
+    socket.on('turn:advanced', (data) => {
+      console.log('Turn advanced to:', data.currentTurnPlayer.name);
+      setCurrentRoom(data.room);
+    });
+
     return () => {
       socketService.disconnect();
     };

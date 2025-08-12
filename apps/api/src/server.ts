@@ -264,6 +264,17 @@ const start = async () => {
           }
 
           fastify.log.info(`Question received: "${question}" from player ${socket.id} in room ${room.code}`);
+
+          // Advance to next player's turn
+          const { room: updatedRoom, currentTurnPlayer } = roomService.advanceTurn(roomId);
+          
+          fastify.log.info(`Turn advanced to: ${currentTurnPlayer.name} (${currentTurnPlayer.id}) in room ${room.code}`);
+
+          // Broadcast updated room state to all players
+          io.to(roomId).emit('turn:advanced', {
+            room: updatedRoom,
+            currentTurnPlayer,
+          });
         } catch (error) {
           fastify.log.error(`Error handling question submission: ${String(error)}`);
         }

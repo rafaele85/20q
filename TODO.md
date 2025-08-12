@@ -272,6 +272,12 @@
 - [ ] Zero target word leakage
 - [ ] Clean codebase following MANUAL_REVIEW.md rules
 
+## Production Readiness Tasks
+- [ ] **CORS Configuration**: Update Socket.IO CORS from development regex `/^http:\/\/localhost:\d+$/` to production domains (e.g., specific frontend URLs, environment-based configuration)
+- [ ] **Environment Configuration**: Replace hardcoded localhost URLs with environment variables for API/frontend URLs
+- [ ] **Security Headers**: Add proper security headers for production deployment
+- [ ] **Rate Limiting**: Add rate limiting for Socket.IO events to prevent abuse
+
 ## Current Status
 **Phase**: Foundation Setup
 **Next Iteration**: 6 - Prisma Setup
