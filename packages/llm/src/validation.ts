@@ -1,20 +1,11 @@
-import OpenAI from 'openai';
-import { readFileSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
-
-const currentFile = fileURLToPath(import.meta.url);
-const currentDir = dirname(currentFile);
+import { openAIAdaptor } from './adaptors/openAIAdaptor.js';
+import { loadPrompt } from './utils/promptLoader.js';
 
 export type QuestionValidationResult = {
   isValid: boolean;
   error?: string;
   issues?: string[];
 }
-
-// Initialize OpenAI client with API key from environment
-// eslint-disable-next-line no-process-env, no-undef, dot-notation
-const openai = new OpenAI({ apiKey: process.env['OPENAI_API_KEY'] });
 
 export const validateQuestion = async (question: string): Promise<QuestionValidationResult> => {
   try {
@@ -43,31 +34,23 @@ export const validateQuestion = async (question: string): Promise<QuestionValida
     }
 
     // Load prompt template from file
-    const promptTemplate = readFileSync(
-      join(currentDir, 'prompts', 'questionValidator.prompt.txt'),
-      'utf-8',
-    );
+    const promptTemplate = loadPrompt('questionValidator.prompt.txt');
     
     // Replace placeholder with actual question
     const prompt = promptTemplate.replace('{question}', normalizedQuestion);
 
-    const response = await openai.chat.completions.create({
-      model: 'gpt-3.5-turbo',
-      messages: [
-{
- role: 'user',
-content: prompt, 
-},
-],
+    const result = await openAIAdaptor.generateCompletion({
+      prompt,
+      model: openAIAdaptor.getDefaultModel(),
       temperature: 0.1,
-      max_tokens: 200,
+      maxTokens: 200,
     });
 
-    const content = response.choices[0]?.message?.content;
-
-    if (!content) {
-      throw new Error('No response from OpenAI');
+    if (!result.success) {
+      throw new Error(result.error);
     }
+
+    const { content } = result.response;
 
     // Debug: Log the raw LLM response
     // eslint-disable-next-line no-console, no-undef

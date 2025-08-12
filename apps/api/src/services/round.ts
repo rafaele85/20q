@@ -4,7 +4,7 @@ import { roomService } from './room.js';
 import { wordService } from './word.js';
 
 export class RoundService {
-  startRound(roomId: string) {
+  async startRound(roomId: string) {
     const room = roomService.getRoomById(roomId);
     
     if (!room) {
@@ -17,7 +17,7 @@ export class RoundService {
 
     // Create a new round
     const roundId = randomUUID();
-    const secretWord = wordService.generateRandomWord();
+    const secretWord = await wordService.generateSecretWord();
 
     const round: RoundState = {
       id: roundId,

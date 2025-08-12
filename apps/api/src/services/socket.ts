@@ -134,7 +134,7 @@ export class SocketService {
     }
   }
 
-  private handleRoundStart(socket: Socket, data: unknown) {
+  private async handleRoundStart(socket: Socket, data: unknown) {
     try {
       const { roomId } = data as { roomId?: string };
       
@@ -167,7 +167,7 @@ export class SocketService {
         return;
       }
 
-      const updatedRoom = roundService.startRound(roomId);
+      const updatedRoom = await roundService.startRound(roomId);
       const currentTurnPlayer = playerService.getCurrentTurnPlayer(roomId);
       
       this.logger.info(`Round started in room ${room.code} - Status: ${updatedRoom.roundStatus}, Current turn: ${currentTurnPlayer?.name || 'Unknown'} (${currentTurnPlayer?.id})`);

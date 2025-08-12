@@ -1,5 +1,7 @@
+import { generateSecretWord } from '@20q/llm';
+
 export class WordService {
-  private readonly words = [
+  private readonly fallbackWords = [
     'car',
 'apple',
 'banana',
@@ -35,10 +37,17 @@ export class WordService {
     'fish': ['is it alive'],
   };
 
-  generateRandomWord(): string {
-    const randomIndex = Math.floor(Math.random() * this.words.length);
+  async generateSecretWord(): Promise<string> {
+    const result = await generateSecretWord();
+    
+    if (!result.success) {
+      // Use fallback word if LLM generation fails
+      const randomIndex = Math.floor(Math.random() * this.fallbackWords.length);
 
-    return this.words[randomIndex]!;
+      return this.fallbackWords[randomIndex]!;
+    }
+    
+    return result.result.word;
   }
 
   private normalizeQuestion(question: string): string {
