@@ -167,24 +167,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Handle LLM response parsing and validation
 - [ ] Add error handling for LLM failures (timeout, API errors)
 
-### ✅ Iteration 21: Database Integration (Rooms & Users)
-**Goal**: Replace in-memory storage with persistent database via Prisma
-**Acceptance Criteria**: Rooms and users persist across server restarts
-- [ ] Initialize Prisma client in API service
-- [ ] Create user records for players joining rooms
-- [ ] Store room data in database instead of memory
-- [ ] Add room persistence across server restarts
-- [ ] Implement basic user management (name, join history)
-
-### ✅ Iteration 22: Database Integration (Rounds & Words)  
-**Goal**: Store round history and word data in database
-**Acceptance Criteria**: Complete game history persisted, words loaded from DB
-- [ ] Store round data in database with full game history
-- [ ] Migrate word list from hardcoded to database Word table
-- [ ] Store question/answer logs for each round
-- [ ] Add winner tracking and basic statistics
-
-### ✅ Iteration 23: LLM Question Validation System
+### ✅ Iteration 21: LLM Question Validation System
 **Goal**: Use LLM to validate questions before processing
 **Acceptance Criteria**: Invalid questions caught by LLM, clear feedback to users  
 - [x] Add LLM-based validation for question length and format
@@ -193,16 +176,16 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] Return appropriate error responses for invalid questions
 - [x] Add client-side validation hints based on LLM feedback
 
-## Phase 3: Content & UI (Iterations 24-29)
+## Phase 3: Content & UI (Iterations 22-30)
 
-### ✅ Iteration 24: Static Word List
+### ✅ Iteration 22: Static Word List
 **Goal**: Server logs "Selected word: apple" when round starts
 **Acceptance Criteria**: Hardcoded word list, random selection logged, replaces hardcoded "apple"
 - [x] Create packages/content with static word arrays (implemented in WordService)
 - [x] Implement random word selection for rounds
 - [x] Update win condition to use selected word instead of hardcoded "apple"
 
-### ✅ Iteration 25: Question Limit & Lose Condition
+### ✅ Iteration 23: Question Limit & Lose Condition
 **Goal**: Round ends with "You lost" message when 20 questions are asked
 **Acceptance Criteria**: Question counter enforced, lose condition displays modal
 - [x] Enforce 20-question limit per round
@@ -210,7 +193,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] Show correct answer on lose screen
 - [x] Return all players to lobby after lose condition
 
-### ✅ Iteration 26: Landing Page & Navigation
+### ✅ Iteration 24: Landing Page & Navigation
 **Goal**: Navigate to "/" shows game title, rules, and "Create Room" button
 **Acceptance Criteria**: Dedicated landing page with clear call-to-action
 - [ ] Create landing page route with game title and description
@@ -218,7 +201,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Add large "Create Room" button
 - [ ] Add language switcher placeholder (corner)
 
-### ✅ Iteration 27: Enhanced Lobby UI
+### ✅ Iteration 25: Enhanced Lobby UI
 **Goal**: Improve lobby with player avatars, invite links, and better host/player distinction  
 **Acceptance Criteria**: Professional lobby interface matching design spec
 - [ ] Add player avatar placeholders in left sidebar
@@ -226,7 +209,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Add player dropdown menu (top right) with quit option
 - [ ] Style host vs. non-host waiting states
 
-### ✅ Iteration 28: Enhanced Game UI Layout
+### ✅ Iteration 26: Enhanced Game UI Layout
 **Goal**: Implement target game UI with avatars, turn indicators, and improved layout
 **Acceptance Criteria**: Match design spec for active round interface
 - [ ] Add left sidebar with player avatars and turn highlighting
@@ -234,7 +217,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Improve question history styling (center, scrollable)
 - [ ] Move question input to bottom with multi-line text area
 
-### ✅ Iteration 29: Win/Lose Modal System
+### ✅ Iteration 27: Win/Lose Modal System
 **Goal**: Replace simple messages with animated modal popups for win/lose scenarios
 **Acceptance Criteria**: Professional game ending experience with modals
 - [ ] Create win modal component: "Correct answer: [word]. You won!"
@@ -242,88 +225,129 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Add "Continue" button that returns to lobby
 - [ ] Add modal animations and proper z-index layering
 
-## Phase 4: Polish & Features (Iterations 30-36)
+### ✅ Iteration 28: MCP Agent Framework
+**Goal**: Create MCP (Model Context Protocol) adapter to allow LLM agents to join and play 20Q games
+**Acceptance Criteria**: LLM agents can connect via MCP and participate in games as players
+- [ ] Create packages/mcp with MCP protocol implementation
+- [ ] Implement MCP server with game interaction tools
+- [ ] Add agent authentication and room joining capabilities
+- [ ] Create game state observation tools for LLM agents
 
-### ✅ Iteration 30: Answer Animation
+### ✅ Iteration 29: LLM Player Agent
+**Goal**: Implement intelligent LLM player that can ask strategic questions and make guesses
+**Acceptance Criteria**: LLM player agent demonstrates human-like gameplay behavior
+- [ ] Create LLM agent that can analyze game state and ask strategic questions
+- [ ] Implement guess detection logic for LLM player decisions
+- [ ] Add agent personality traits and playing styles (aggressive, conservative, etc.)
+- [ ] Connect LLM player to MCP interface for real-time gameplay
+
+### ✅ Iteration 30: Mixed Human-AI Games
+**Goal**: Enable games with both human players and LLM agents in the same room
+**Acceptance Criteria**: Seamless gameplay experience mixing human and AI participants
+- [ ] Add room settings to allow/configure AI players
+- [ ] Implement turn management for mixed human/AI games
+- [ ] Add UI indicators to distinguish human vs AI players
+- [ ] Balance game difficulty and pacing for mixed gameplay
+
+## Phase 4: Database & Polish (Iterations 31-39)
+
+### ✅ Iteration 31: Database Integration (Rooms & Users)
+**Goal**: Replace in-memory storage with persistent database via Prisma
+**Acceptance Criteria**: Rooms and users persist across server restarts
+- [ ] Initialize Prisma client in API service
+- [ ] Create user records for players joining rooms
+- [ ] Store room data in database instead of memory
+- [ ] Add room persistence across server restarts
+- [ ] Implement basic user management (name, join history)
+
+### ✅ Iteration 32: Database Integration (Rounds & Words)  
+**Goal**: Store round history and word data in database
+**Acceptance Criteria**: Complete game history persisted, words loaded from DB
+- [ ] Store round data in database with full game history
+- [ ] Migrate word list from hardcoded to database Word table
+- [ ] Store question/answer logs for each round
+- [ ] Add winner tracking and basic statistics
+
+### ✅ Iteration 33: Answer Animation
 **Goal**: Answer appears with fade-in animation, takes 300ms to fully appear
 **Acceptance Criteria**: CSS animation on answer display, smooth visual feedback
 - [ ] Add CSS animations to answer cards
 - [ ] Implement answer timing display
 - [ ] Add loading states
 
-### ✅ Iteration 27: Room Settings UI
+### ✅ Iteration 34: Room Settings UI
 **Goal**: Host sees game settings options and can configure room preferences
 **Acceptance Criteria**: Settings form functional, room configuration works
 - [ ] Add room settings form
 - [ ] Implement game configuration options
 - [ ] Connect settings to game mechanics
 
-### ✅ Iteration 28: Basic Scoring
+### ✅ Iteration 35: Basic Scoring
 **Goal**: Win shows "Score: 85 points (15 questions used)" message
 **Acceptance Criteria**: Score calculated based on questions, displayed at round end
 - [ ] Implement basic scoring algorithm
 - [ ] Display score on win/loss
 - [ ] Track questions used
 
-### ✅ Iteration 29: Error Handling
+### ✅ Iteration 36: Error Handling
 **Goal**: Disconnect shows "Connection lost" message, reconnect restores game state
 **Acceptance Criteria**: Graceful handling of connection issues
 - [ ] Add connection status indicators
 - [ ] Implement reconnection logic
 - [ ] Preserve game state on reconnect
 
-### ✅ Iteration 30: Basic Chat
+### ✅ Iteration 37: Basic Chat
 **Goal**: Send "Good guess!" message, appears with timestamp in sidebar
 **Acceptance Criteria**: Room chat functional with message history
 - [ ] Add chat input and display
 - [ ] Implement message broadcasting
 - [ ] Add timestamps to messages
 
-### ✅ Iteration 31: Performance Monitoring
+### ✅ Iteration 38: Performance Monitoring
 **Goal**: Server logs "Answer latency: 250ms" for each LLM response
 **Acceptance Criteria**: Response time tracking, logged for each answer
 - [ ] Add response time tracking
 - [ ] Log performance metrics
 - [ ] Add basic health monitoring
 
-### ✅ Iteration 32: Testing Framework
+### ✅ Iteration 39: Testing Framework
 **Goal**: `npm test` runs and passes 5+ basic unit tests
 **Acceptance Criteria**: Test framework set up, basic tests passing
 - [ ] Add Jest/Vitest to packages
 - [ ] Write basic unit tests
 - [ ] Set up test scripts
 
-## Phase 5: Production Readiness (Iterations 33-37)
+## Phase 5: Production Readiness (Iterations 40-44)
 
-### ✅ Iteration 33: Redis Integration
+### ✅ Iteration 40: Redis Integration
 **Goal**: Server logs "Redis connected" on startup, room state persists between restarts
 **Acceptance Criteria**: Redis caching working, game state persistence
 - [ ] Add Redis to API dependencies
 - [ ] Implement room state caching
 - [ ] Add Redis connection logging
 
-### ✅ Iteration 34: Input Validation
+### ✅ Iteration 41: Input Validation
 **Goal**: Send malicious input, server logs "Invalid input blocked" and sanitizes
 **Acceptance Criteria**: All inputs validated, XSS attempts blocked
 - [ ] Add input sanitization
 - [ ] Implement rate limiting
 - [ ] Add validation logging
 
-### ✅ Iteration 35: Docker Setup
+### ✅ Iteration 42: Docker Setup
 **Goal**: `docker-compose up` starts API, web, and database successfully
 **Acceptance Criteria**: Full stack runs in containers, services communicate
 - [ ] Create Dockerfiles for API and web
 - [ ] Add docker-compose.yml
 - [ ] Test container deployment
 
-### ✅ Iteration 36: Structured Logging
+### ✅ Iteration 43: Structured Logging
 **Goal**: All logs show as JSON with correlation IDs in console
 **Acceptance Criteria**: Pino logging integrated, structured log format
 - [ ] Replace console.log with pino
 - [ ] Add correlation IDs
 - [ ] Implement structured logging
 
-### ✅ Iteration 37: CI/CD Pipeline
+### ✅ Iteration 44: CI/CD Pipeline
 **Goal**: Push to GitHub triggers build, tests pass, deployment succeeds
 **Acceptance Criteria**: GitHub Actions workflow runs successfully
 - [ ] Create GitHub Actions workflow

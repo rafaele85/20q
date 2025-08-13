@@ -28,85 +28,45 @@ const Home = () => {
   } | null>(null);
 
   useEffect(() => {
-    const socket = socketService.connect();
-
-    socket.on('connect', () => {
-      setConnected(true);
-      console.log('Connected to server');
-    });
-
-    socket.on('disconnect', () => {
-      setConnected(false);
-      console.log('Disconnected from server');
-    });
-
-    socket.on('player:joined', (data) => {
-      console.log('Player joined:', data.player.name);
-      setCurrentRoom(data.room);
-    });
-
-    socket.on('player:left', (data) => {
-      console.log('Player left');
-      setCurrentRoom(data.room);
-    });
-
-    socket.on('round:started', (data) => {
-      if (data.success) {
-        console.log('Round started');
-        setCurrentRoom(data.room);
-      }
-    });
-
-    socket.on('room:status_changed', (data) => {
-      console.log('🔄 FRONTEND: Room status changed to:', data.status, 'Room:', data.room.code);
-      setCurrentRoom(data.room);
-    });
-
-    socket.on('turn:advanced', (data) => {
-      console.log('Turn advanced to:', data.currentTurnPlayer.name);
-      setCurrentRoom(data.room);
-    });
-
-    socket.on('question:answered', (data) => {
-      console.log('📡 FRONTEND RECEIVED: question:answered event');
-      console.log('Question answered:', data.questionEntry.question, '→', data.questionEntry.answer);
-      setCurrentRoom(data.room);
-      setValidationError(null);
-      console.log('📡 FRONTEND UPDATED: Room state updated in UI');
-    });
-
-    socket.on('question:validation_error', (data) => {
-      console.log('Question validation failed:', data.error, data.issues);
-      setValidationError({
-        error: data.error,
-        issues: data.issues,
-      });
-    });
-
-    socket.on('question:error', (data) => {
-      console.error('Question submission error:', data.error);
-      setValidationError({
-        error: data.error,
-        issues: [],
-      });
-    });
-
-    socket.on('round:ended', (data) => {
-      console.log('Round ended:', data.result, 'Secret word:', data.secretWord);
-      setCurrentRoom(data.room);
-      
-      if (data.result === 'win') {
-        setGameResult({
-          type: 'win',
-          winner: data.winnerName,
-          secretWord: data.secretWord,
+    socketService.connect({
+      onConnect: () => {
+        setConnected(true);
+      },
+      onDisconnect: () => {
+        setConnected(false);
+      },
+      onRoomUpdate: (room) => {
+        setCurrentRoom(room);
+      },
+      onQuestionAnswered: () => {
+        setValidationError(null);
+      },
+      onQuestionValidationError: (data) => {
+        setValidationError({
+          error: data.error,
+          issues: data.issues,
         });
-      } else {
-        setGameResult({
-          type: 'lose',
-          secretWord: data.secretWord,
+      },
+      onQuestionError: (data) => {
+        setValidationError({
+          error: data.error,
+          issues: [],
         });
-      }
+      },
+      onRoundEnded: (data) => {
+        if (data.result === 'win') {
+          setGameResult({
+            type: 'win',
+            winner: data.winnerName || 'Unknown',
+            secretWord: data.secretWord,
+          });
+        } else {
+          setGameResult({
+            type: 'lose',
+            secretWord: data.secretWord,
+          });
+        }
+      },
     });
 
     return () => {

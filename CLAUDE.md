@@ -160,8 +160,8 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 19 - LLM Secret Word Generation
-**Next Iteration**: 20 - Database Integration (Rooms & Users)
+**Completed**: Iteration 20 - UI Refactoring & Synchronized Loading States
+**Next Iteration**: 21 - Database Integration (Rooms & Users)
 **Blockers**: None
 
 ### Recent Changes
@@ -184,3 +184,4 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 - **Iteration 17**: Implemented complete win/lose conditions with hardcoded "apple" secret word, pattern-based win detection for "Is it apple?" variations, animated modal system displaying win/lose results with emojis, and real-time round completion broadcasting
 - **Iteration 18**: Replaced exhaustive question lists with efficient binary search tree, reduced from 60+ questions to 10 strategic questions, implemented question normalization (auto-removes question marks), each word now has unique "fingerprint" of YES answers allowing identification in maximum 5 questions
 - **Iteration 19**: Created packages/llm with comprehensive LLM integration including OpenAI adapter, question validation system, and secret word generation. Implemented modular LLM architecture supporting both OpenAI and future Claude APIs, with unified prompt loading system and proper error handling
+- **Iteration 20**: Refactored UI components and implemented synchronized loading states. Extracted Header, ActionButtons, and GameResultModal components from Home.tsx with enforced named exports. Replaced dual boolean flags with single processingStatus enum and implemented server-side status broadcasting to all players. Added synchronized loading animations for word generation and question processing, fixing UI display issues where loading states weren't visible to all players

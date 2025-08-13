@@ -1,25 +1,108 @@
 import { io, Socket } from 'socket.io-client';
 import type { ExtendedRoomState } from '@20q/types';
 
+type EventCallbacks = {
+  onConnect?: () => void;
+  onDisconnect?: () => void;
+  onRoomUpdate?: (room: ExtendedRoomState) => void;
+  onQuestionAnswered?: (data: { questionEntry: { question: string; answer: string }; room: ExtendedRoomState }) => void;
+  onQuestionValidationError?: (data: { error: string; issues: string[] }) => void;
+  onQuestionError?: (data: { error: string }) => void;
+  onRoundEnded?: (data: { result: string; winnerName?: string; secretWord: string; room: ExtendedRoomState }) => void;
+};
+
 class SocketService {
   private socket: Socket | null = null;
+  private callbacks: EventCallbacks = {};
 
-  connect() {
+  connect(callbacks?: EventCallbacks) {
     if (this.socket?.connected) {
       return this.socket;
     }
 
     this.socket = io('http://localhost:3000');
 
+    // Store callbacks
+    this.callbacks = callbacks || {};
+
+    // Set up event listeners
+    this.setupEventListeners();
+
+    return this.socket;
+  }
+
+  private setupEventListeners() {
+    if (!this.socket) {
+return;
+}
+
     this.socket.on('connect', () => {
       console.log('Connected to server', this.socket?.id);
+      this.callbacks.onConnect?.();
     });
 
     this.socket.on('disconnect', () => {
       console.log('Disconnected from server');
+      this.callbacks.onDisconnect?.();
     });
 
-    return this.socket;
+    this.socket.on('player:joined', (data) => {
+      console.log('Player joined:', data.player.name);
+      this.callbacks.onRoomUpdate?.(data.room);
+    });
+
+    this.socket.on('player:left', (data) => {
+      console.log('Player left');
+      this.callbacks.onRoomUpdate?.(data.room);
+    });
+
+    this.socket.on('round:started', (data) => {
+      if (data.success) {
+        console.log('Round started');
+        this.callbacks.onRoomUpdate?.(data.room);
+      }
+    });
+
+    this.socket.on('room:status_changed', (data) => {
+      console.log('🔄 FRONTEND: Room status changed to:', data.status, 'Room:', data.room.code);
+      this.callbacks.onRoomUpdate?.(data.room);
+    });
+
+    this.socket.on('turn:advanced', (data) => {
+      console.log('Turn advanced to:', data.currentTurnPlayer.name);
+      this.callbacks.onRoomUpdate?.(data.room);
+    });
+
+    this.socket.on('question:answered', (data) => {
+      console.log('📡 FRONTEND RECEIVED: question:answered event');
+      console.log('Question answered:', data.questionEntry.question, '→', data.questionEntry.answer);
+      this.callbacks.onRoomUpdate?.(data.room);
+      this.callbacks.onQuestionAnswered?.(data);
+      console.log('📡 FRONTEND UPDATED: Room state updated in UI');
+    });
+
+    this.socket.on('question:validation_error', (data) => {
+      console.log('Question validation failed:', data.error, data.issues);
+      this.callbacks.onQuestionValidationError?.(data);
+    });
+
+    this.socket.on('question:error', (data) => {
+      console.error('Question submission error:', data.error);
+      this.callbacks.onQuestionError?.(data);
+    });
+
+    this.socket.on('round:ended', (data) => {
+      console.log('Round ended:', data.result, 'Secret word:', data.secretWord);
+      this.callbacks.onRoomUpdate?.(data.room);
+      this.callbacks.onRoundEnded?.(data);
+    });
+  }
+
+  updateCallbacks(callbacks: EventCallbacks) {
+    this.callbacks = {
+ ...this.callbacks,
+...callbacks, 
+};
   }
 
   disconnect() {
