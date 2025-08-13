@@ -7,3 +7,9 @@ export {
   type WordGenerationError, 
   type WordGenerationSuccess, 
 } from './wordGeneration.js';
+
+export { 
+  answerQuestion, 
+  type GameMasterResponse, 
+  type AnswerQuestionResult, 
+} from './gamemaster.js';

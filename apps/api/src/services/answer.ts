@@ -1,5 +1,6 @@
 import { roomService } from './room.js';
 import { wordService } from './word.js';
+import { answerQuestion } from '@20q/llm';
 
 export class AnswerService {
   checkForWinCondition(roomId: string, question: string) {
@@ -21,11 +22,21 @@ export class AnswerService {
     };
   }
 
-  generateAnswer(secretWord: string, question: string): 'yes' | 'no' | 'unknown' | 'irrelevant' {
-    return wordService.validateQuestion(secretWord, question);
+  async generateAnswer(secretWord: string, question: string): Promise<'yes' | 'no' | 'unknown' | 'irrelevant'> {
+    const result = await answerQuestion(secretWord, question);
+    
+    if (!result.success) {
+      // eslint-disable-next-line no-console, no-undef
+      console.error('LLM answer generation failed:', result.error);
+
+      // Return 'unknown' if LLM fails
+      return 'unknown';
+    }
+    
+    return result.result!.answer;
   }
 
-  processAnswerForQuestion({
+  async processAnswerForQuestion({
     roomId,
     question,
   }: {
@@ -45,7 +56,7 @@ export class AnswerService {
     }
 
     // Generate regular answer for non-winning questions
-    const answer = this.generateAnswer(secretWord!, question);
+    const answer = await this.generateAnswer(secretWord!, question);
     
     return {
       answer,

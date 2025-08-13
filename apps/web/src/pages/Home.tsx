@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import type {
-  RoomState,
   ExtendedRoomState,
   Player,
 } from '@20q/types';
@@ -146,22 +145,6 @@ const Home = () => {
       console.error('Failed to start round:', error);
     }
   };
-
-  const mockRoom: RoomState = {
-    id: 'test-room',
-    code: 'ABC123', 
-    isPublic: true,
-    hostId: 'host-1',
-    players: [],
-    spectators: [],
-    settings: {
-      maxPlayers: 8,
-      questionsLimit: 20,
-    },
-    createdAt: new Date().toISOString(),
-  };
-
-  console.log('Shared types test:', mockRoom);
 
   const getCurrentTurnPlayerName = () => {
     if (!currentRoom || !currentRoom.currentRound) {

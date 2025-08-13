@@ -9,7 +9,7 @@ type QuestionResult =
   | { type: 'lose'; answer: 'yes' | 'no' | 'unknown' | 'irrelevant'; secretWord: string; room: ReturnType<typeof roundService.endRound> };
 
 export class GameService {
-  processQuestion({
+  async processQuestion({
     roomId,
     question,
     playerId,
@@ -17,7 +17,7 @@ export class GameService {
     roomId: string;
     question: string;
     playerId: string;
-  }): QuestionResult {
+  }): Promise<QuestionResult> {
     // Validate it's the player's turn
     questionService.validateQuestionTurn(roomId, playerId);
 
@@ -26,7 +26,7 @@ export class GameService {
       answer,
       isWin,
       secretWord,
-    } = answerService.processAnswerForQuestion({
+    } = await answerService.processAnswerForQuestion({
       roomId,
       question,
       playerId,

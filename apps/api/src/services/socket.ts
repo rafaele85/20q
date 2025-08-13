@@ -225,7 +225,7 @@ export class SocketService {
         return;
       }
 
-      const result = gameService.processQuestion({
+      const result = await gameService.processQuestion({
         roomId,
         question,
         playerId: socket.id,
@@ -301,7 +301,7 @@ export class SocketService {
           currentTurnPlayer,
         });
 
-        this.logger.info(`Mock answer generated: "${result.answer}" for question: "${question}"`);
+        this.logger.info(`LLM answer generated: "${result.answer}" for question: "${question}"`);
       }
     } catch (error) {
       this.logger.error(`Error handling question submission: ${String(error)}`);

@@ -158,7 +158,16 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] Implement basic GM prompting
 - [x] Add error handling and timeouts
 
-### ✅ Iteration 20: Database Integration (Rooms & Users)
+### 🎯 Iteration 20: Query LLM for Answering Questions (CURRENT)
+**Goal**: Replace mock "yes" responses with real LLM-powered Game Master that answers questions about the secret word
+**Acceptance Criteria**: LLM analyzes questions and provides proper yes/no/unknown/irrelevant answers
+- [ ] Integrate LLM service with question answering system
+- [ ] Replace mock answer system with LLM calls 
+- [ ] Implement proper Game Master prompting with secret word context
+- [ ] Handle LLM response parsing and validation
+- [ ] Add error handling for LLM failures (timeout, API errors)
+
+### ✅ Iteration 21: Database Integration (Rooms & Users)
 **Goal**: Replace in-memory storage with persistent database via Prisma
 **Acceptance Criteria**: Rooms and users persist across server restarts
 - [ ] Initialize Prisma client in API service
@@ -167,7 +176,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Add room persistence across server restarts
 - [ ] Implement basic user management (name, join history)
 
-### ✅ Iteration 21: Database Integration (Rounds & Words)  
+### ✅ Iteration 22: Database Integration (Rounds & Words)  
 **Goal**: Store round history and word data in database
 **Acceptance Criteria**: Complete game history persisted, words loaded from DB
 - [ ] Store round data in database with full game history
@@ -175,7 +184,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Store question/answer logs for each round
 - [ ] Add winner tracking and basic statistics
 
-### ✅ Iteration 22: LLM Question Validation System
+### ✅ Iteration 23: LLM Question Validation System
 **Goal**: Use LLM to validate questions before processing
 **Acceptance Criteria**: Invalid questions caught by LLM, clear feedback to users  
 - [x] Add LLM-based validation for question length and format
@@ -184,17 +193,16 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] Return appropriate error responses for invalid questions
 - [x] Add client-side validation hints based on LLM feedback
 
-## Phase 3: Content & UI (Iterations 23-28)
+## Phase 3: Content & UI (Iterations 24-29)
 
-### ✅ Iteration 23: Static Word List
+### ✅ Iteration 24: Static Word List
 **Goal**: Server logs "Selected word: apple" when round starts
 **Acceptance Criteria**: Hardcoded word list, random selection logged, replaces hardcoded "apple"
 - [x] Create packages/content with static word arrays (implemented in WordService)
- 
 - [x] Implement random word selection for rounds
 - [x] Update win condition to use selected word instead of hardcoded "apple"
 
-### ✅ Iteration 24: Question Limit & Lose Condition
+### ✅ Iteration 25: Question Limit & Lose Condition
 **Goal**: Round ends with "You lost" message when 20 questions are asked
 **Acceptance Criteria**: Question counter enforced, lose condition displays modal
 - [x] Enforce 20-question limit per round
@@ -202,7 +210,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] Show correct answer on lose screen
 - [x] Return all players to lobby after lose condition
 
-### ✅ Iteration 22: Landing Page & Navigation
+### ✅ Iteration 26: Landing Page & Navigation
 **Goal**: Navigate to "/" shows game title, rules, and "Create Room" button
 **Acceptance Criteria**: Dedicated landing page with clear call-to-action
 - [ ] Create landing page route with game title and description
@@ -210,7 +218,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Add large "Create Room" button
 - [ ] Add language switcher placeholder (corner)
 
-### ✅ Iteration 23: Enhanced Lobby UI
+### ✅ Iteration 27: Enhanced Lobby UI
 **Goal**: Improve lobby with player avatars, invite links, and better host/player distinction  
 **Acceptance Criteria**: Professional lobby interface matching design spec
 - [ ] Add player avatar placeholders in left sidebar
@@ -218,7 +226,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Add player dropdown menu (top right) with quit option
 - [ ] Style host vs. non-host waiting states
 
-### ✅ Iteration 24: Enhanced Game UI Layout
+### ✅ Iteration 28: Enhanced Game UI Layout
 **Goal**: Implement target game UI with avatars, turn indicators, and improved layout
 **Acceptance Criteria**: Match design spec for active round interface
 - [ ] Add left sidebar with player avatars and turn highlighting
@@ -226,7 +234,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Improve question history styling (center, scrollable)
 - [ ] Move question input to bottom with multi-line text area
 
-### ✅ Iteration 25: Win/Lose Modal System
+### ✅ Iteration 29: Win/Lose Modal System
 **Goal**: Replace simple messages with animated modal popups for win/lose scenarios
 **Acceptance Criteria**: Professional game ending experience with modals
 - [ ] Create win modal component: "Correct answer: [word]. You won!"
@@ -234,9 +242,9 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Add "Continue" button that returns to lobby
 - [ ] Add modal animations and proper z-index layering
 
-## Phase 4: Polish & Features (Iterations 26-32)
+## Phase 4: Polish & Features (Iterations 30-36)
 
-### ✅ Iteration 26: Answer Animation
+### ✅ Iteration 30: Answer Animation
 **Goal**: Answer appears with fade-in animation, takes 300ms to fully appear
 **Acceptance Criteria**: CSS animation on answer display, smooth visual feedback
 - [ ] Add CSS animations to answer cards
@@ -360,7 +368,7 @@ Before building advanced UI, need to implement basic game completion logic.
 ## Current Status
 **Phase**: Core Game Logic  
 **Completed**: Iteration 19 - LLM Secret Word Generation 
-**Next Iteration**: 20 - Database Integration (Rooms & Users)
+**Next Iteration**: 20 - Query LLM for Answering Questions
 **Blockers**: None
 
 ### Recent Progress
@@ -371,9 +379,10 @@ Before building advanced UI, need to implement basic game completion logic.
 - ✅ **Secret Word Generation**: Dynamic word generation via LLM with proper error handling and fallbacks
 
 ### Next Steps Priority
-1. **Iteration 20**: Database integration to replace in-memory storage with Prisma
-2. **Iteration 21**: Enhanced UI matching the design specifications 
-3. **LLM Optimization**: Combine question validation and game master response into single request
+1. **Iteration 20**: Query LLM for answering questions - replace mock responses with real Game Master
+2. **Iteration 21**: Database integration to replace in-memory storage with Prisma
+3. **Iteration 22**: Enhanced UI matching the design specifications 
+4. **LLM Optimization**: Combine question validation and game master response into single request
 
 ## Game Difficulty Implementation
 - [ ] **Implement game difficulty selection (easy-medium-hard)** which would define how difficult to guess the secret word should be
