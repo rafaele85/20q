@@ -129,6 +129,78 @@ The LLM Game Master responds with one of four answer types:
 
 
 
+## Development Setup
+
+### Starting Development Environment
+
+**Option 1: Start Both Frontend & Backend Together**
+```bash
+cd /path/to/20q
+npm run dev
+```
+This runs both the API server (port 3000) and web frontend (port 5173+) simultaneously.
+
+**Option 2: Start Individually**
+```bash
+# Terminal 1 - API Server
+cd apps/api
+npm run dev
+# Server starts on http://localhost:3000
+
+# Terminal 2 - Web Frontend  
+cd apps/web
+npm run dev
+# Frontend starts on http://localhost:5173 (or next available port)
+```
+
+### Stopping/Restarting Development Servers
+
+**If you get "port already in use" errors, terminate existing processes:**
+
+1. **Find exact PIDs using the ports:**
+   ```bash
+   # Find which PID is using port 3000 (API)
+   netstat -ano | findstr :3000
+   
+   # Find which PID is using port 5173 (Frontend)  
+   netstat -ano | findstr :5173
+   ```
+
+2. **Kill only the specific PIDs blocking the ports:**
+   ```bash
+   # Kill specific process by PID (replace XXXX with actual PID from step 1)
+   # Windows Git Bash syntax:
+   taskkill //PID XXXX //F
+   
+   # Example: If PID 11640 is using port 3000:
+   taskkill //PID 11640 //F
+   ```
+
+3. **Verify ports are freed:**
+   ```bash
+   # Should return no results if ports are free
+   netstat -ano | findstr :3000
+   netstat -ano | findstr :5173
+   ```
+
+4. **Alternative: Use Ctrl+C in the terminal where servers are running**
+
+### Development URLs
+- **API Server**: http://localhost:3000
+- **API Health Check**: http://localhost:3000/health
+- **Frontend**: http://localhost:5173
+- **Socket.IO Connection**: Frontend connects to API via WebSocket on port 3000
+
+### Verifying Setup
+```bash
+# Test API health endpoint
+curl http://localhost:3000/health
+# Should return: {"status":"ok","timestamp":"..."}
+
+# Check all services pass linting and type checking
+npm run check-all
+```
+
 ## Development Approach
 - Iterative development with small changes (max 3 files, max 50 lines per iteration)
 - Each iteration must produce 100% working code
