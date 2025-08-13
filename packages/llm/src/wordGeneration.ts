@@ -26,8 +26,6 @@ export const generateSecretWord = async (): Promise<WordGenerationResponse> => {
     const result = await openAIAdaptor.generateCompletion({
       prompt: promptTemplate,
       model: openAIAdaptor.getDefaultModel(),
-      temperature: 0.8, // Higher temperature for more variety in word selection
-      maxTokens: 150,
     });
 
     if (!result.success) {

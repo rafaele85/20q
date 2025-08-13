@@ -5,7 +5,8 @@
   "type": "module",
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "__tests__"
   ],
   "scripts": {
     "build": "npm run -ws build",

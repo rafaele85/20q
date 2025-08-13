@@ -1,0 +1,19 @@
+{
+  "name": "@20q/tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:llm": "tsx llm-validation-test.ts",
+    "test": "npm run test:llm"
+  },
+  "dependencies": {
+    "@20q/llm": "*",
+    "dotenv": "^17.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.7.0",
+    "typescript": "^5.7.2"
+  }
+}

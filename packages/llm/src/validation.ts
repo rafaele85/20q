@@ -42,8 +42,6 @@ export const validateQuestion = async (question: string): Promise<QuestionValida
     const result = await openAIAdaptor.generateCompletion({
       prompt,
       model: openAIAdaptor.getDefaultModel(),
-      temperature: 0.1,
-      maxTokens: 200,
     });
 
     if (!result.success) {

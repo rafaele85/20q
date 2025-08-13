@@ -1,0 +1,189 @@
+{
+  "testCases": [
+    {
+      "secretWord": "key",
+      "description": "Test cases for 'key' from BUGS.txt - questions that were incorrectly answered",
+      "cases": [
+        {
+          "question": "Is it a fruit?",
+          "expectedAnswer": "no",
+          "currentIssue": "marked as open-ended question",
+          "category": "validation_error"
+        },
+        {
+          "question": "is it human-made?",
+          "expectedAnswer": "yes",
+          "currentIssue": "marked as open-ended question", 
+          "category": "validation_error"
+        },
+        {
+          "question": "Does it grow",
+          "expectedAnswer": "no",
+          "currentIssue": "marked as open-ended question",
+          "category": "validation_error"
+        },
+        {
+          "question": "Is it sweet?",
+          "expectedAnswer": "no",
+          "currentIssue": "marked as open-ended question",
+          "category": "validation_error"
+        },
+        {
+          "question": "Does it consist of several parts?",
+          "expectedAnswer": "yes",
+          "currentIssue": "marked as open-ended question",
+          "category": "validation_error"
+        },
+        {
+          "question": "Is it consumed raw?",
+          "expectedAnswer": "no",
+          "currentIssue": "marked as open-ended question",
+          "category": "validation_error"
+        },
+        {
+          "question": "Is it wet inside?",
+          "expectedAnswer": "no",
+          "currentIssue": "marked as open-ended question",
+          "category": "validation_error"
+        },
+        {
+          "question": "Is it powder?",
+          "expectedAnswer": "no",
+          "currentIssue": "marked as open-ended question",
+          "category": "validation_error"
+        },
+        {
+          "question": "is it edible",
+          "expectedAnswer": "no",
+          "currentIssue": "answered yes",
+          "category": "incorrect_answer"
+        },
+        {
+          "question": "Can a single unit of it be crushed with two fingers",
+          "expectedAnswer": "no",
+          "currentIssue": "answered yes",
+          "category": "incorrect_answer"
+        },
+        {
+          "question": "Is it green?",
+          "expectedAnswer": "irrelevant",
+          "currentIssue": "answered no",
+          "category": "incorrect_answer_type"
+        },
+        {
+          "question": "Is it put on a piece of bread before consumption?",
+          "expectedAnswer": "no",
+          "currentIssue": "answered yes",
+          "category": "incorrect_answer"
+        },
+        {
+          "question": "does it sell by packs",
+          "expectedAnswer": "irrelevant",
+          "currentIssue": "answered unknown",
+          "category": "incorrect_answer_type"
+        },
+        {
+          "question": "Does its price set by pounds/kilograms?",
+          "expectedAnswer": "no",
+          "currentIssue": "answered yes",
+          "category": "incorrect_answer"
+        }
+      ]
+    },
+    {
+      "secretWord": "key",
+      "description": "Test cases for 'key' from BUGS.txt - questions that were correctly answered",
+      "cases": [
+        {
+          "question": "is it alive",
+          "expectedAnswer": "no",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        },
+        {
+          "question": "is it apple",
+          "expectedAnswer": "no",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        },
+        {
+          "question": "is it round",
+          "expectedAnswer": "no",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        },
+        {
+          "question": "can it be held",
+          "expectedAnswer": "yes",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        },
+        {
+          "question": "can it be purchased in stores",
+          "expectedAnswer": "yes",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        },
+        {
+          "question": "Is it ham?",
+          "expectedAnswer": "no",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        },
+        {
+          "question": "Is it cooked",
+          "expectedAnswer": "no",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        },
+        {
+          "question": "Does a single unit of it fit in a matchbox",
+          "expectedAnswer": "yes",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        },
+        {
+          "question": "is it round shaped or square shaped?",
+          "expectedAnswer": "no",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        },
+        {
+          "question": "Is it more expensive than $10 a piece?",
+          "expectedAnswer": "no",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        },
+        {
+          "question": "is it red?",
+          "expectedAnswer": "irrelevant",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        },
+        {
+          "question": "Is it meat?",
+          "expectedAnswer": "no",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        },
+        {
+          "question": "Is it vegetable?",
+          "expectedAnswer": "no",
+          "currentIssue": "none",
+          "category": "correct_answer"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "BUGS.txt",
+    "dateCreated": "2025-01-13",
+    "totalTestCases": 27,
+    "categories": {
+      "validation_error": 8,
+      "incorrect_answer": 6,
+      "incorrect_answer_type": 2,
+      "correct_answer": 13
+    }
+  }
+}

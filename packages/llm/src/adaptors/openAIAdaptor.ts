@@ -3,17 +3,24 @@ import type {
  LLMAdaptor, LLMRequest, LLMResult, LLMResponse, 
 } from '../contracts/LLMAdaptor.js';
 
-// Initialize OpenAI client
-// eslint-disable-next-line no-process-env, no-undef, dot-notation
-const client = new OpenAI({ apiKey: process.env['OPENAI_API_KEY'] });
+// Lazy initialize OpenAI client
+let client: OpenAI | null = null;
+
+const getClient = (): OpenAI => {
+  if (!client) {
+    // eslint-disable-next-line no-process-env, no-undef, dot-notation
+    client = new OpenAI({ apiKey: process.env['OPENAI_API_KEY'] });
+  }
+  return client;
+};
 
 // Get model from environment or use default
-// eslint-disable-next-line no-process-env, no-undef, dot-notation
-const defaultModel = process.env['OPENAI_MODEL'] || 'gpt-3.5-turbo';
+const getModel = (): string => {
+  // eslint-disable-next-line no-process-env, no-undef, dot-notation
+  return process.env['OPENAI_MODEL'] || 'gpt-5';
+};
 
-// Default LLM settings
-const DEFAULT_TEMPERATURE = 0.7;
-const DEFAULT_MAX_TOKENS = 500;
+// GPT-5 uses default settings only - no custom temperature or token limits supported
 
 const generateCompletion = async (request: LLMRequest): Promise<LLMResult> => {
   try {
@@ -33,11 +40,9 @@ const generateCompletion = async (request: LLMRequest): Promise<LLMResult> => {
       content: request.prompt,
     });
 
-    const response = await client.chat.completions.create({
+    const response = await getClient().chat.completions.create({
       model: request.model,
       messages,
-      temperature: request.temperature ?? DEFAULT_TEMPERATURE,
-      max_tokens: request.maxTokens ?? DEFAULT_MAX_TOKENS,
     });
 
     const content = response.choices[0]?.message?.content;
@@ -72,7 +77,7 @@ const generateCompletion = async (request: LLMRequest): Promise<LLMResult> => {
   }
 };
 
-const getDefaultModel = (): string => defaultModel;
+const getDefaultModel = (): string => getModel();
 
 const isConfigured = (): boolean => {
   // eslint-disable-next-line no-process-env, no-undef, dot-notation
