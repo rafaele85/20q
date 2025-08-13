@@ -5,7 +5,8 @@ import { QuestionForm } from './QuestionForm';
 import { QuestionHistory } from './QuestionHistory';
 
 type RoomPanelProps = {
-  room: ExtendedRoomState;
+  show: boolean;
+  room: ExtendedRoomState | null;
   question: string;
   onQuestionChange: (value: string) => void;
   onQuestionSubmit: () => void;
@@ -17,6 +18,7 @@ type RoomPanelProps = {
 };
 
 export const RoomPanel = ({ 
+  show,
   room, 
   question,
   onQuestionChange, 
@@ -27,6 +29,10 @@ export const RoomPanel = ({
   validationError,
   roomStatus,
 }: RoomPanelProps) => {
+  if (!show || !room) {
+    return null;
+  }
+
   const isHost = room.hostId === socketService.getSocket()?.id;
   const isRoundActive = room.currentRound !== null;
   const canStartRound = isHost && !isRoundActive && room.players.length > 0;
@@ -78,15 +84,24 @@ export const RoomPanel = ({
   const lobbyView = !isRoundActive && (
     <>
       <PlayerList players={room.players} />
-      {canStartRound && (
+      {canStartRound ? (
         <button
           onClick={onStartRound}
           disabled={roomStatus === 'generating-word'}
-          className="w-full bg-orange-600 hover:bg-orange-700 disabled:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors mt-3"
+          className="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition-colors mt-4 shadow-lg"
         >
-          Start Round
+          🎯 Start Round
         </button>
-      )}
+      ) : !isHost && !isRoundActive ? (
+        <div className="mt-4 p-4 bg-blue-500/20 border border-blue-400/30 rounded-lg text-center">
+          <div className="text-blue-200 text-sm font-medium mb-2">
+            ⏳ Waiting for host to start the game
+          </div>
+          <div className="text-blue-300/60 text-xs">
+            {room.players.find((p) => p.id === room.hostId)?.name || 'Host'} will start the round when ready
+          </div>
+        </div>
+      ) : null}
     </>
   );
 

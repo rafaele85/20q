@@ -20,9 +20,15 @@ export const JoinGame = () => {
       const room = await socketService.joinRoom(roomCode.trim(), nickname.trim());
       
       // Navigate to the game with the room
-      navigate('/game', { state: { room, nickname, avatar: selectedAvatar } });
+      navigate('/game', {
+        state: {
+          room,
+          nickname,
+          avatar: selectedAvatar, 
+        }, 
+      });
     } catch (error) {
-      console.error('Failed to join game:', error);
+      console.error('❌ Failed to join game:', error);
     } finally {
       setIsLoading(false);
     }

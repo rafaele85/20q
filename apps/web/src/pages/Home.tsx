@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import type {
   ExtendedRoomState,
   Player,
@@ -6,12 +7,15 @@ import type {
 import { socketService } from '../lib/socket';
 import { ConnectionStatus } from '../components/ConnectionStatus';
 import { RoomPanel } from '../components/RoomPanel';
-import { JoinRoomForm } from '../components/JoinRoomForm';
 import { Header } from '../components/Header';
-import { ActionButtons } from '../components/ActionButtons';
 import { GameResultModal } from '../components/GameResultModal';
+import { MainContent } from '../components/MainContent';
+import { LeftSidebar } from '../components/LeftSidebar';
+import { TopRightDropdown } from '../components/TopRightDropdown';
+import { LobbyView } from '../components/LobbyView';
 
 const Home = () => {
+  const location = useLocation();
   const [connected, setConnected] = useState(false);
   const [currentRoom, setCurrentRoom] = useState<ExtendedRoomState | null>(null);
   const [joinCode, setJoinCode] = useState('');
@@ -69,10 +73,12 @@ const Home = () => {
       },
     });
 
-    return () => {
-      socketService.disconnect();
-    };
-  }, []);
+    const state = location.state as { room?: ExtendedRoomState; nickname?: string; avatar?: string };
+
+    if (state?.room) {
+      setCurrentRoom(state.room);
+    }
+  }, [location.state]);
 
   const handlePing = () => {
     socketService.ping();
@@ -128,7 +134,6 @@ const Home = () => {
 
   const handleQuestionChange = (value: string) => {
     setQuestion(value);
-    // Clear validation errors when user starts typing
     if (validationError) {
       setValidationError(null);
     }
@@ -143,7 +148,6 @@ const Home = () => {
       await socketService.submitQuestion(currentRoom.id, question.trim());
 
       setQuestion('');
-      setValidationError(null);
     } catch (error) {
       console.error('Failed to submit question:', error);
     }
@@ -163,50 +167,58 @@ const Home = () => {
     setGameResult(null);
   };
 
+  const handleQuitGame = () => {
+    setCurrentRoom(null);
+    window.location.href = '/';
+  };
+
   const statusSection = (
     <div className="mb-8 space-y-4">
       <ConnectionStatus connected={connected} />
-      {currentRoom && (
-        <RoomPanel
-          room={currentRoom}
-          question={question}
-          onQuestionChange={handleQuestionChange}
-          onQuestionSubmit={handleQuestionSubmit}
-          onStartRound={handleStartRound}
-          getCurrentTurnPlayerName={getCurrentTurnPlayerName}
-          isMyTurn={isMyTurn}
-          validationError={validationError}
-          roomStatus={currentRoom.processingStatus}
-        />
-      )}
-    </div>
-  );
-
-  const lobbyView = !currentRoom && (
-    <div className="space-y-6">
-      <ActionButtons 
-        connected={connected}
-        onCreateRoom={handleCreateRoom}
-        onPing={handlePing}
-      />
-      <JoinRoomForm
-        playerName={playerName}
-        joinCode={joinCode}
-        connected={connected}
-        onPlayerNameChange={setPlayerName}
-        onJoinCodeChange={setJoinCode}
-        onSubmit={handleJoinRoom}
+      <RoomPanel
+        show={currentRoom !== null}
+        room={currentRoom}
+        question={question}
+        onQuestionChange={handleQuestionChange}
+        onQuestionSubmit={handleQuestionSubmit}
+        onStartRound={handleStartRound}
+        getCurrentTurnPlayerName={getCurrentTurnPlayerName}
+        isMyTurn={isMyTurn}
+        validationError={validationError}
+        roomStatus={currentRoom?.processingStatus || 'idle'}
       />
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
-      <div className="text-center">
-        <Header />
-        {statusSection}
-        {lobbyView}
+    <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900">
+      <div className="flex h-screen">
+        <LeftSidebar show={currentRoom !== null} room={currentRoom} />
+
+        <div className="flex-1 flex flex-col">
+          <TopRightDropdown 
+            show={currentRoom !== null} 
+            onQuit={handleQuitGame}
+          />
+
+          <MainContent>
+            <Header />
+            {statusSection}
+            <LobbyView
+              show={currentRoom === null}
+              connected={connected}
+              playerName={playerName}
+              joinCode={joinCode}
+              onPlayerNameChange={setPlayerName}
+              onJoinCodeChange={setJoinCode}
+              onCreateRoom={handleCreateRoom}
+              onJoinRoom={handleJoinRoom}
+              onPing={handlePing}
+            />
+          </MainContent>
+        </div>
       </div>
+
       <GameResultModal 
         gameResult={gameResult}
         onClose={handleCloseGameResult}

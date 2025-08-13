@@ -39,6 +39,15 @@ The following coding style rules are **NOT automatically enforced** by ESLint or
 2. Is it safe? (Does runtime data actually match the asserted type?)
 3. Could runtime validation be added for safety?
 
+### No Conditions in Template Strings  
+**Rule**: Avoid conditional expressions within template strings for CSS classes
+- ❌ `className={\`base-class ${condition ? 'active' : 'inactive'}\`}`
+- ❌ `className={\`flex ${isVisible && 'block'}\`}`
+- ✅ `const classes = condition ? 'base-class active' : 'base-class inactive'; className={classes}`
+- ✅ Use utility functions like `clsx()` or `classnames()` for complex conditional styling
+
+**Rationale**: Keeps template strings simple and readable, makes conditional logic more explicit and easier to test.
+
 ---
 
 **Note**: Automatically enforced coding rules (function parameters, type vs interface, comma delimiters, magic numbers, TODO comments, etc.) are configured in `.eslintrc.json` and do not need manual review.

@@ -21,7 +21,13 @@ export const NewGame = () => {
       const room = await socketService.createRoom();
       
       // Navigate to the game with the room
-      navigate('/game', { state: { room, nickname, avatar: selectedAvatar } });
+      navigate('/game', {
+ state: {
+ room,
+nickname,
+avatar: selectedAvatar, 
+}, 
+});
     } catch (error) {
       console.error('Failed to create game:', error);
     } finally {

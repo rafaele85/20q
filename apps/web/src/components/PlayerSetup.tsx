@@ -1,4 +1,4 @@
-interface PlayerSetupProps {
+type PlayerSetupProps = {
   nickname: string;
   selectedAvatar: string;
   onNicknameChange: (nickname: string) => void;
@@ -6,8 +6,22 @@ interface PlayerSetupProps {
 }
 
 const avatarOptions = [
-  '👤', '😊', '🎭', '🤖', '🦸', '🧙', '👑', '🎨',
-  '🌟', '🔥', '⚡', '🌈', '🎯', '🎪', '🎲', '🎸'
+  '👤',
+'😊',
+'🎭',
+'🤖',
+'🦸',
+'🧙',
+'👑',
+'🎨',
+  '🌟',
+'🔥',
+'⚡',
+'🌈',
+'🎯',
+'🎪',
+'🎲',
+'🎸',
 ];
 
 export const PlayerSetup = ({
