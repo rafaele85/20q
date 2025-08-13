@@ -209,5 +209,9 @@ export const getSocket = () => {
   return socket;
 };
 
+export const isConnected = () => {
+  return socket ? socket.connected : false;
+};
+
 // Initialize socket connection immediately when module loads
 connect();

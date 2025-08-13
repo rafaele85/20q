@@ -16,7 +16,7 @@ import { LobbyView } from '../components/LobbyView';
 
 const Home = () => {
   const location = useLocation();
-  const [connected, setConnected] = useState(false);
+  const [connected, setConnected] = useState(() => socketService.isConnected());
   const [currentRoom, setCurrentRoom] = useState<ExtendedRoomState | null>(null);
   const [joinCode, setJoinCode] = useState('');
   const [playerName, setPlayerName] = useState('');
@@ -32,6 +32,9 @@ const Home = () => {
   } | null>(null);
 
   useEffect(() => {
+    // Initialize connection state based on current socket status
+    setConnected(socketService.isConnected());
+
     socketService.connect({
       onConnect: () => {
         setConnected(true);
