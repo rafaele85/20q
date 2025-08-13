@@ -196,10 +196,10 @@ Before building advanced UI, need to implement basic game completion logic.
 ### ✅ Iteration 24: Landing Page & Navigation
 **Goal**: Navigate to "/" shows game title, rules, and "Create Room" button
 **Acceptance Criteria**: Dedicated landing page with clear call-to-action
-- [ ] Create landing page route with game title and description
-- [ ] Add basic rules explanation
-- [ ] Add large "Create Room" button
-- [ ] Add language switcher placeholder (corner)
+- [x] Create landing page route with game title and description
+- [x] Add basic rules explanation
+- [x] Add large "Create Room" button
+- [x] Add language switcher placeholder (corner)
 
 ### ✅ Iteration 25: Enhanced Lobby UI
 **Goal**: Improve lobby with player avatars, invite links, and better host/player distinction  
