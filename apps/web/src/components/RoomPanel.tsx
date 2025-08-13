@@ -1,5 +1,5 @@
 import type { ExtendedRoomState } from '@20q/types';
-import { socketService } from '../lib/socket';
+import * as socketService from '../lib/socket';
 import { PlayerList } from './PlayerList';
 import { QuestionForm } from './QuestionForm';
 import { QuestionHistory } from './QuestionHistory';

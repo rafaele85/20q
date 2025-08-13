@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { socketService } from '../lib/socket';
+import * as socketService from '../lib/socket';
 import { PlayerSetup } from '../components/PlayerSetup';
 
 export const JoinGame = () => {

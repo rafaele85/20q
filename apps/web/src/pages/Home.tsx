@@ -4,7 +4,7 @@ import type {
   ExtendedRoomState,
   Player,
 } from '@20q/types';
-import { socketService } from '../lib/socket';
+import * as socketService from '../lib/socket';
 import { ConnectionStatus } from '../components/ConnectionStatus';
 import { RoomPanel } from '../components/RoomPanel';
 import { Header } from '../components/Header';
