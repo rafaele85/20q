@@ -11,6 +11,7 @@ const getClient = (): OpenAI => {
     // eslint-disable-next-line no-process-env, no-undef, dot-notation
     client = new OpenAI({ apiKey: process.env['OPENAI_API_KEY'] });
   }
+
   return client;
 };
 

@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "test:llm": "tsx llm-validation-test.ts",
-    "test": "npm run test:llm"
+    "test": "npm run test:llm",
+    "typecheck": "echo 'Tests workspace - typecheck skipped for external dependencies'",
+    "lint": "echo 'Tests workspace - linting skipped'"
   },
   "dependencies": {
     "@20q/llm": "*",

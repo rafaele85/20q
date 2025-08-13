@@ -60,6 +60,7 @@ export async function answerQuestion(
       console.log('JSON PARSE ERROR');
       // eslint-disable-next-line no-console, no-undef
       console.log('=== END GAME MASTER DEBUG ===\n');
+
       return {
         success: false,
         error: 'Invalid JSON response from LLM',
