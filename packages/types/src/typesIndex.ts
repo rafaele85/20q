@@ -5,7 +5,7 @@ export type Player = {
   id: string;
   name: string;
   isHost: boolean;
-  avatar?: string;
+  avatar: string;
 }
 
 export type RoomSettings = {
@@ -70,7 +70,7 @@ export const PlayerSchema = z.object({
   id: z.string(),
   name: z.string(),
   isHost: z.boolean(),
-  avatar: z.string().optional(),
+  avatar: z.string(),
 });
 
 export const RoomSettingsSchema = z.object({

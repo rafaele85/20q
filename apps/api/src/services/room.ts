@@ -39,13 +39,7 @@ export class RoomService {
       code,
       isPublic: true,
       hostId,
-      players: [
-        {
-          id: hostId,
-          name: 'Host', // Default name, can be updated later
-          isHost: true,
-        },
-      ],
+      players: [],
       spectators: [],
       settings: {
         maxPlayers: 8,

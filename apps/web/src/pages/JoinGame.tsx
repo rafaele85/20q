@@ -7,26 +7,20 @@ export const JoinGame = () => {
   const navigate = useNavigate();
   const [nickname, setNickname] = useState('');
   const [roomCode, setRoomCode] = useState('');
-  const [selectedAvatar, setSelectedAvatar] = useState('👤');
+  const [selectedAvatar, setSelectedAvatar] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleJoinGame = async () => {
-    if (!nickname.trim() || !roomCode.trim()) {
+    if (!nickname.trim() || !roomCode.trim() || !selectedAvatar.trim()) {
       return;
     }
 
     setIsLoading(true);
     try {
-      const room = await socketService.joinRoom(roomCode.trim(), nickname.trim());
+      const room = await socketService.joinRoom(roomCode.trim(), nickname.trim(), selectedAvatar);
       
-      // Navigate to the game with the room
-      navigate('/game', {
-        state: {
-          room,
-          nickname,
-          avatar: selectedAvatar, 
-        }, 
-      });
+      // Navigate to the game with the room (player info now in room.players)
+      navigate('/game', { state: { room } });
     } catch (error) {
       console.error('❌ Failed to join game:', error);
     } finally {
@@ -78,7 +72,7 @@ export const JoinGame = () => {
             </button>
             <button
               onClick={handleJoinGame}
-              disabled={!nickname.trim() || !roomCode.trim() || isLoading}
+              disabled={!nickname.trim() || !roomCode.trim() || !selectedAvatar.trim() || isLoading}
               className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-bold py-3 px-8 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
             >
               {isLoading ? 'Joining...' : 'Join Game'}

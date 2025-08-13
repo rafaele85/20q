@@ -6,6 +6,10 @@
       "Bash(npm run dev:*)"
     ],
     "deny": [],
-    "ask": []
+    "ask": [],
+    "defaultMode": "acceptEdits",
+    "additionalDirectories": [
+      "J:\\J\\work\\projects\\2025"
+    ]
   }
 }

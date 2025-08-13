@@ -12,15 +12,12 @@ import { GameResultModal } from '../components/GameResultModal';
 import { MainContent } from '../components/MainContent';
 import { LeftSidebar } from '../components/LeftSidebar';
 import { TopRightDropdown } from '../components/TopRightDropdown';
-import { LobbyView } from '../components/LobbyView';
 import * as userService from '../services/userService';
 
 const Home = () => {
   const location = useLocation();
   const [connected, setConnected] = useState(() => socketService.isConnected());
   const [currentRoom, setCurrentRoom] = useState<ExtendedRoomState | null>(null);
-  const [joinCode, setJoinCode] = useState('');
-  const [playerName, setPlayerName] = useState('');
   const [question, setQuestion] = useState('');
   const [validationError, setValidationError] = useState<{ 
     error: string; 
@@ -84,33 +81,7 @@ const Home = () => {
     }
   }, [location.state]);
 
-  const handlePing = () => {
-    socketService.ping();
-  };
 
-  const handleCreateRoom = async (hostNickname: string, avatar: string) => {
-    try {
-      const room = await socketService.createRoom(hostNickname, avatar);
-
-      setCurrentRoom(room);
-    } catch (error) {
-      console.error('Failed to create room:', error);
-    }
-  };
-
-  const handleJoinRoom = async (avatar: string) => {
-    if (!joinCode.trim() || !playerName.trim()) {
-      return;
-    }
-
-    try {
-      const room = await socketService.joinRoom(joinCode.trim(), playerName.trim(), avatar);
-
-      setCurrentRoom(room);
-    } catch (error) {
-      console.error('Failed to join room:', error);
-    }
-  };
 
   const handleStartRound = async () => {
     if (!currentRoom) {
@@ -179,18 +150,20 @@ const Home = () => {
   const statusSection = (
     <div className="mb-8 space-y-4">
       <ConnectionStatus connected={connected} />
-      <RoomPanel
-        show={currentRoom !== null}
-        room={currentRoom}
-        question={question}
-        onQuestionChange={handleQuestionChange}
-        onQuestionSubmit={handleQuestionSubmit}
-        onStartRound={handleStartRound}
-        getCurrentTurnPlayerName={getCurrentTurnPlayerName}
-        isMyTurn={isMyTurn}
-        validationError={validationError}
-        roomStatus={currentRoom?.processingStatus || 'idle'}
-      />
+      {currentRoom && (
+        <RoomPanel
+          show={true}
+          room={currentRoom}
+          question={question}
+          onQuestionChange={handleQuestionChange}
+          onQuestionSubmit={handleQuestionSubmit}
+          onStartRound={handleStartRound}
+          getCurrentTurnPlayerName={getCurrentTurnPlayerName}
+          isMyTurn={isMyTurn}
+          validationError={validationError}
+          roomStatus={currentRoom.processingStatus}
+        />
+      )}
     </div>
   );
 
@@ -200,26 +173,17 @@ const Home = () => {
         <LeftSidebar show={currentRoom !== null} room={currentRoom} />
 
         <div className="flex-1 flex flex-col">
-          <TopRightDropdown 
-            show={currentRoom !== null} 
-            onQuit={handleQuitGame}
-            userAvatar={userService.getCurrentUserAvatar(currentRoom)}
-          />
+          {currentRoom && userService.getCurrentUserAvatar(currentRoom) && (
+            <TopRightDropdown 
+              show={true} 
+              onQuit={handleQuitGame}
+              userAvatar={userService.getCurrentUserAvatar(currentRoom)!}
+            />
+          )}
 
           <MainContent>
             <Header />
             {statusSection}
-            <LobbyView
-              show={currentRoom === null}
-              connected={connected}
-              playerName={playerName}
-              joinCode={joinCode}
-              onPlayerNameChange={setPlayerName}
-              onJoinCodeChange={setJoinCode}
-              onCreateRoom={handleCreateRoom}
-              onJoinRoom={handleJoinRoom}
-              onPing={handlePing}
-            />
           </MainContent>
         </div>
       </div>

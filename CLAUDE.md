@@ -239,6 +239,17 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 **Rationale**: Named exports provide better IDE support, clearer imports, and make refactoring easier.
 
+### No Defaults or Fallbacks for Business Properties
+**Rule**: Never use fallback values, default parameters, or placeholder values for business-critical properties like avatars, names, or game state.
+- ❌ `userAvatar={getUserAvatar() || '👤'}`
+- ❌ `const [avatar, setAvatar] = useState('👤')`
+- ❌ `function createPlayer(name = 'Player') { ... }`
+- ✅ `userAvatar={getUserAvatar()}` (let it be undefined if no avatar)
+- ✅ `const [avatar, setAvatar] = useState('')`
+- ✅ `function createPlayer(name: string) { ... }`
+
+**Rationale**: Defaults mask real issues, hide missing data validation, and create unpredictable behavior. Business properties should be explicitly provided or the code should handle the absence properly.
+
 ## Current Status
 **Phase**: Core Game Logic  
 **Completed**: Iteration 23 - Question Limit & Lose Condition

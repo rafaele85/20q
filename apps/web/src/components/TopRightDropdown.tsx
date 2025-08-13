@@ -1,10 +1,10 @@
 type TopRightDropdownProps = {
   show: boolean;
   onQuit: () => void;
-  userAvatar?: string;
+  userAvatar: string;
 };
 
-export const TopRightDropdown = ({ show, onQuit, userAvatar = '👤' }: TopRightDropdownProps) => {
+export const TopRightDropdown = ({ show, onQuit, userAvatar }: TopRightDropdownProps) => {
   if (!show) {
     return null;
   }

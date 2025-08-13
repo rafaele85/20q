@@ -92,7 +92,6 @@ export const RoomPanel = ({
       {canStartRound ? (
         <button
           onClick={onStartRound}
-          disabled={roomStatus === 'generating-word'}
           className="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition-colors mt-4 shadow-lg"
         >
           🎯 Start Round

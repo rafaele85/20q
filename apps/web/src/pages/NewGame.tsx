@@ -6,28 +6,20 @@ import { PlayerSetup } from '../components/PlayerSetup';
 export const NewGame = () => {
   const navigate = useNavigate();
   const [nickname, setNickname] = useState('');
-  const [selectedAvatar, setSelectedAvatar] = useState('👤');
+  const [selectedAvatar, setSelectedAvatar] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleCreateGame = async () => {
-    if (!nickname.trim()) {
+    if (!nickname.trim() || !selectedAvatar.trim()) {
       return;
     }
 
     setIsLoading(true);
     try {
-      // For now, we'll use the existing room creation logic
-      // Later this can be enhanced with avatar and settings
-      const room = await socketService.createRoom();
+      const room = await socketService.createRoom(nickname.trim(), selectedAvatar);
       
-      // Navigate to the game with the room
-      navigate('/game', {
- state: {
- room,
-nickname,
-avatar: selectedAvatar, 
-}, 
-});
+      // Navigate to the game with the room (player info now in room.players)
+      navigate('/game', { state: { room } });
     } catch (error) {
       console.error('Failed to create game:', error);
     } finally {
@@ -85,7 +77,7 @@ avatar: selectedAvatar,
             </button>
             <button
               onClick={handleCreateGame}
-              disabled={!nickname.trim() || isLoading}
+              disabled={!nickname.trim() || !selectedAvatar.trim() || isLoading}
               className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-bold py-3 px-8 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
             >
               {isLoading ? 'Creating...' : 'Create Game'}
