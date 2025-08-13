@@ -158,14 +158,14 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] Implement basic GM prompting
 - [x] Add error handling and timeouts
 
-### 🎯 Iteration 20: Query LLM for Answering Questions (CURRENT)
+### ✅ Iteration 20: Query LLM for Answering Questions
 **Goal**: Replace mock "yes" responses with real LLM-powered Game Master that answers questions about the secret word
 **Acceptance Criteria**: LLM analyzes questions and provides proper yes/no/unknown/irrelevant answers
-- [ ] Integrate LLM service with question answering system
-- [ ] Replace mock answer system with LLM calls 
-- [ ] Implement proper Game Master prompting with secret word context
-- [ ] Handle LLM response parsing and validation
-- [ ] Add error handling for LLM failures (timeout, API errors)
+- [x] Integrate LLM service with question answering system
+- [x] Replace mock answer system with LLM calls 
+- [x] Implement proper Game Master prompting with secret word context
+- [x] Handle LLM response parsing and validation
+- [x] Add error handling for LLM failures (timeout, API errors)
 
 ### ✅ Iteration 21: LLM Question Validation System
 **Goal**: Use LLM to validate questions before processing
@@ -391,8 +391,8 @@ Before building advanced UI, need to implement basic game completion logic.
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 19 - LLM Secret Word Generation 
-**Next Iteration**: 20 - Query LLM for Answering Questions
+**Completed**: Iteration 23 - Question Limit & Lose Condition
+**Next Iteration**: 24 - Landing Page & Navigation (UI tasks marked ✅ but incomplete)
 **Blockers**: None
 
 ### Recent Progress

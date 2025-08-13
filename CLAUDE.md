@@ -160,8 +160,8 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 20 - UI Refactoring & Synchronized Loading States
-**Next Iteration**: 21 - Database Integration (Rooms & Users)
+**Completed**: Iteration 23 - Question Limit & Lose Condition
+**Next Iteration**: 24 - Landing Page & Navigation (UI improvements)
 **Blockers**: None
 
 ### Recent Changes
