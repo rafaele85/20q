@@ -13,6 +13,7 @@ import { MainContent } from '../components/MainContent';
 import { LeftSidebar } from '../components/LeftSidebar';
 import { TopRightDropdown } from '../components/TopRightDropdown';
 import { LobbyView } from '../components/LobbyView';
+import * as userService from '../services/userService';
 
 const Home = () => {
   const location = useLocation();
@@ -87,9 +88,9 @@ const Home = () => {
     socketService.ping();
   };
 
-  const handleCreateRoom = async () => {
+  const handleCreateRoom = async (hostNickname: string, avatar: string) => {
     try {
-      const room = await socketService.createRoom();
+      const room = await socketService.createRoom(hostNickname, avatar);
 
       setCurrentRoom(room);
     } catch (error) {
@@ -97,13 +98,13 @@ const Home = () => {
     }
   };
 
-  const handleJoinRoom = async () => {
+  const handleJoinRoom = async (avatar: string) => {
     if (!joinCode.trim() || !playerName.trim()) {
       return;
     }
 
     try {
-      const room = await socketService.joinRoom(joinCode.trim(), playerName.trim());
+      const room = await socketService.joinRoom(joinCode.trim(), playerName.trim(), avatar);
 
       setCurrentRoom(room);
     } catch (error) {
@@ -202,6 +203,7 @@ const Home = () => {
           <TopRightDropdown 
             show={currentRoom !== null} 
             onQuit={handleQuitGame}
+            userAvatar={userService.getCurrentUserAvatar(currentRoom)}
           />
 
           <MainContent>

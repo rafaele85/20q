@@ -8,8 +8,8 @@ type LobbyViewProps = {
   joinCode: string;
   onPlayerNameChange: (name: string) => void;
   onJoinCodeChange: (code: string) => void;
-  onCreateRoom: () => void;
-  onJoinRoom: () => void;
+  onCreateRoom: (hostNickname: string, avatar: string) => void;
+  onJoinRoom: (avatar: string) => void;
   onPing: () => void;
 };
 

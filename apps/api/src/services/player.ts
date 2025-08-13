@@ -5,10 +5,12 @@ export class PlayerService {
     roomId,
     playerId,
     playerName,
+    avatar,
   }: {
     roomId: string;
     playerId: string;
     playerName: string;
+    avatar: string;
   }) {
     const room = roomService.getRoomById(roomId);
     
@@ -30,6 +32,7 @@ export class PlayerService {
       id: playerId,
       name: playerName,
       isHost: playerId === room.hostId,
+      avatar,
     };
 
     const updatedRoom = roomService.updateRoom(roomId, { players: [...room.players, player] });

@@ -128,7 +128,7 @@ export const ping = () => {
   }
 };
 
-export const createRoom = async (hostId?: string, hostNickname?: string) => {
+export const createRoom = async (hostNickname: string, avatar: string, hostId?: string) => {
   if (!socket) {
     throw new Error('Socket not connected');
   }
@@ -136,6 +136,7 @@ export const createRoom = async (hostId?: string, hostNickname?: string) => {
   socket.emit('room:create', { 
     hostId, 
     hostNickname,
+    avatar,
   });
   
   return new Promise<ExtendedRoomState>((resolve, reject) => {
@@ -151,14 +152,15 @@ export const createRoom = async (hostId?: string, hostNickname?: string) => {
   });
 };
 
-export const joinRoom = async (roomCode: string, playerName: string) => {
+export const joinRoom = async (roomCode: string, playerName: string, avatar: string) => {
   if (!socket) {
     throw new Error('Socket not connected');
   }
 
   socket.emit('room:join', {
     roomCode,
-    playerName, 
+    playerName,
+    avatar,
   });
   
   return new Promise<ExtendedRoomState>((resolve, reject) => {

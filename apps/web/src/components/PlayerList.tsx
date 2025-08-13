@@ -15,7 +15,7 @@ export const PlayerList = ({ players }: PlayerListProps) => {
               {index + 1}
             </span>
             <span className="text-xs">
-              {player.name} {player.isHost && '(Host)'}
+              {player.name} {player.isHost && <span className="text-yellow-400">(Host)</span>}
             </span>
           </div>
         ))}

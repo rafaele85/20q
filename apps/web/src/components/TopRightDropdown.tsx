@@ -1,9 +1,10 @@
 type TopRightDropdownProps = {
   show: boolean;
   onQuit: () => void;
+  userAvatar?: string;
 };
 
-export const TopRightDropdown = ({ show, onQuit }: TopRightDropdownProps) => {
+export const TopRightDropdown = ({ show, onQuit, userAvatar = '👤' }: TopRightDropdownProps) => {
   if (!show) {
     return null;
   }
@@ -16,7 +17,7 @@ export const TopRightDropdown = ({ show, onQuit }: TopRightDropdownProps) => {
           onClick={onQuit}
         >
           <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm">
-            👤
+            {userAvatar}
           </div>
           <span className="text-sm">Quit Game</span>
         </button>

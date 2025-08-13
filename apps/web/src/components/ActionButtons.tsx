@@ -1,6 +1,6 @@
 type ActionButtonsProps = {
   connected: boolean;
-  onCreateRoom: () => void;
+  onCreateRoom: (hostNickname: string, avatar: string) => void;
   onPing: () => void;
 };
 

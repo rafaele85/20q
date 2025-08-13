@@ -8,6 +8,8 @@ export const TurnIndicator = ({ show }: TurnIndicatorProps) => {
   }
 
   return (
-    <div className="w-2 h-2 bg-orange-400 rounded-full animate-pulse"></div>
+    <div className="text-orange-400 text-lg animate-pulse">
+      👈
+    </div>
   );
 };

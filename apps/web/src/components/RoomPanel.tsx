@@ -35,7 +35,7 @@ export const RoomPanel = ({
 
   const isHost = room.hostId === socketService.getSocket()?.id;
   const isRoundActive = room.currentRound !== null;
-  const canStartRound = isHost && !isRoundActive && room.players.length > 0;
+  const canStartRound = isHost && !isRoundActive && room.players.length > 0 && roomStatus === 'idle';
 
   // JSX variables for cleaner conditional rendering
   const roomInfo = (
@@ -48,33 +48,38 @@ export const RoomPanel = ({
     </p>
   );
 
-  const roundStatus = isRoundActive && (
-    <div className="mt-2 p-2 bg-blue-600 bg-opacity-50 rounded">
-      <p className="text-white text-sm font-semibold">Round Active</p>
+  const gameView = isRoundActive && (
+    <div className="mt-4 space-y-4">
       {room.currentRound?.turnPlayerId && (
-        <p className="text-white text-xs">
-          Current turn: {getCurrentTurnPlayerName()}
-        </p>
+        <div className="text-center p-3 bg-gradient-to-r from-purple-600/30 to-blue-600/30 border border-purple-400/20 rounded-lg">
+          <p className="text-purple-200 text-sm font-medium">
+            🎯 Current turn: {getCurrentTurnPlayerName()}
+          </p>
+        </div>
       )}
+      
       {roomStatus === 'processing-question' ? (
-        <div className="mt-3 p-3 bg-blue-600 bg-opacity-50 rounded text-center">
-          <div className="flex items-center justify-center text-white text-sm">
-            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+        <div className="p-4 bg-yellow-600/20 border border-yellow-400/30 rounded-lg text-center">
+          <div className="flex items-center justify-center text-yellow-200 text-sm font-medium">
+            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-yellow-400 mr-2"></div>
             Processing question...
           </div>
         </div>
       ) : (
         isMyTurn() && (
-          <QuestionForm
-            question={question}
-            onQuestionChange={onQuestionChange}
-            onSubmit={onQuestionSubmit}
-            disabled={!question.trim()}
-            validationError={validationError}
-            isProcessing={false}
-          />
+          <div className="p-4 bg-green-600/20 border border-green-400/30 rounded-lg">
+            <QuestionForm
+              question={question}
+              onQuestionChange={onQuestionChange}
+              onSubmit={onQuestionSubmit}
+              disabled={!question.trim()}
+              validationError={validationError}
+              isProcessing={false}
+            />
+          </div>
         )
       )}
+      
       {room.currentRound && (
         <QuestionHistory questionLog={room.currentRound.questionLog} />
       )}
@@ -110,15 +115,15 @@ export const RoomPanel = ({
       <div>
         {roomInfo}
         {playerCount}
-        {roundStatus}
         {roomStatus === 'generating-word' && (
-          <div className="mt-3 p-3 bg-orange-600 bg-opacity-50 rounded text-center">
-            <div className="flex items-center justify-center text-white text-sm">
-              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-              Generating secret word...
+          <div className="mt-4 p-4 bg-orange-600/20 border border-orange-400/30 rounded-lg text-center">
+            <div className="flex items-center justify-center text-orange-200 text-sm font-medium">
+              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-orange-400 mr-2"></div>
+              🎲 Generating secret word...
             </div>
           </div>
         )}
+        {gameView}
       </div>
       {lobbyView}
     </div>

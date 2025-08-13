@@ -66,16 +66,35 @@ export class SocketService {
 
   private handleRoomCreate(socket: Socket, data: unknown) {
     try {
-      const hostId = (data as { hostId?: string })?.hostId || socket.id;
-      const room = roomService.createRoom(hostId);
+      const { hostId, hostNickname, avatar } = data as { hostId?: string; hostNickname?: string; avatar?: string };
+      const actualHostId = hostId || socket.id;
       
-      void socket.join(room.id);
+      if (!hostNickname || !avatar) {
+        socket.emit('room:created', {
+          success: false,
+          error: 'Host nickname and avatar are required',
+        });
+        
+        return;
+      }
       
-      this.logger.info(`Room created: ${room.code} (ID: ${room.id})`);
+      const room = roomService.createRoom(actualHostId);
+      
+      // Add the host as the first player
+      const updatedRoom = playerService.addPlayerToRoom({
+        roomId: room.id,
+        playerId: actualHostId,
+        playerName: hostNickname,
+        avatar,
+      });
+      
+      void socket.join(updatedRoom.id);
+      
+      this.logger.info(`Room created: ${updatedRoom.code} (ID: ${updatedRoom.id}) by host ${hostNickname}`);
       
       socket.emit('room:created', {
         success: true,
-        room,
+        room: updatedRoom,
       });
     } catch (error) {
       this.logger.error(`Error creating room: ${String(error)}`);
@@ -88,13 +107,13 @@ export class SocketService {
 
   private handleRoomJoin(socket: Socket, data: unknown) {
     try {
-      const { roomCode, playerName } = data as { roomCode?: string; playerName?: string };
+      const { roomCode, playerName, avatar } = data as { roomCode?: string; playerName?: string; avatar?: string };
       const playerId = socket.id;
       
-      if (!roomCode || !playerName) {
+      if (!roomCode || !playerName || !avatar) {
         socket.emit('room:joined', {
           success: false,
-          error: 'Room code and player name are required',
+          error: 'Room code, player name, and avatar are required',
         });
         
         return;
@@ -114,7 +133,8 @@ export class SocketService {
       const updatedRoom = playerService.addPlayerToRoom({
         roomId: room.id,
         playerId,
-        playerName, 
+        playerName,
+        avatar,
       });
       
       void socket.join(room.id);

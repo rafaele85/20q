@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(git add:*)",
-      "Bash(npm run check-all:*)"
+      "Bash(npm run check-all:*)",
+      "Bash(npm run dev:*)"
     ],
     "deny": [],
     "ask": []
