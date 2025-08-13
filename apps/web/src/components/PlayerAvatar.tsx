@@ -1,5 +1,5 @@
 import type { Player } from '@20q/types';
-import { AvatarPlaceholder } from './AvatarPlaceholder';
+import { Avatar } from './Avatar';
 import { HostBadge } from './HostBadge';
 import { TurnIndicator } from './TurnIndicator';
 
@@ -17,7 +17,7 @@ export const PlayerAvatar = ({
 
   return (
     <div className={containerClasses}>
-      <AvatarPlaceholder avatar={player.avatar} />
+      <Avatar avatar={player.avatar} />
       <div className="flex-1 min-w-0">
         <div className="flex items-center space-x-2">
           <span className="text-white font-medium truncate">{player.name}</span>

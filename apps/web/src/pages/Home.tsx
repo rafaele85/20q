@@ -5,7 +5,6 @@ import type {
   Player,
 } from '@20q/types';
 import * as socketService from '../lib/socket';
-import { ConnectionStatus } from '../components/ConnectionStatus';
 import { RoomPanel } from '../components/RoomPanel';
 import { Header } from '../components/Header';
 import { GameResultModal } from '../components/GameResultModal';
@@ -81,8 +80,6 @@ const Home = () => {
     }
   }, [location.state]);
 
-
-
   const handleStartRound = async () => {
     if (!currentRoom) {
       return;
@@ -149,7 +146,6 @@ const Home = () => {
 
   const statusSection = (
     <div className="mb-8 space-y-4">
-      <ConnectionStatus connected={connected} />
       {currentRoom && (
         <RoomPanel
           show={true}
@@ -182,7 +178,7 @@ const Home = () => {
           )}
 
           <MainContent>
-            <Header />
+            <Header connected={connected} />
             {statusSection}
           </MainContent>
         </div>
