@@ -16,6 +16,12 @@ export class SocketService {
     this.logger = logger;
   }
 
+  private debugLog(message: string) {
+    const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+    
+    this.logger.debug(`[${timestamp}] ${message}`);
+  }
+
   handleConnection(socket: Socket) {
     this.logger.info(`Client connected: ${socket.id}`);
     
@@ -136,6 +142,7 @@ export class SocketService {
 
   private async handleRoundStart(socket: Socket, data: unknown) {
     try {
+      this.debugLog('🎯 EVENT: round:start received');
       const { roomId } = data as { roomId?: string };
       
       if (!roomId) {
@@ -167,7 +174,12 @@ export class SocketService {
         return;
       }
 
+      this.debugLog('🎯 CALLING: roundService.startRound()');
+      
       const updatedRoom = await roundService.startRound(roomId);
+      
+      this.debugLog('🎯 COMPLETED: roundService.startRound()');
+      
       const currentTurnPlayer = playerService.getCurrentTurnPlayer(roomId);
       
       this.logger.info(`Round started in room ${room.code} - Status: ${updatedRoom.roundStatus}, Current turn: ${currentTurnPlayer?.name || 'Unknown'} (${currentTurnPlayer?.id})`);
@@ -225,11 +237,15 @@ export class SocketService {
         return;
       }
 
+      this.debugLog('🎯 CALLING: gameService.processQuestion() - Starting LLM processing');
+      
       const result = await gameService.processQuestion({
         roomId,
         question,
         playerId: socket.id,
       });
+      
+      this.debugLog('🎯 COMPLETED: gameService.processQuestion() - LLM processing done');
 
       if (result.type === 'win') {
         const questionEntry = questionService.addQuestionToRound(roomId, {
@@ -239,6 +255,7 @@ export class SocketService {
           timestamp: new Date().toISOString(),
         });
 
+        this.debugLog('📡 BROADCASTING: question:answered event (WIN case)');
         this.io.to(roomId).emit('question:answered', {
           questionEntry,
           room: roomService.getRoomById(roomId),
@@ -263,6 +280,7 @@ export class SocketService {
           timestamp: new Date().toISOString(),
         });
 
+        this.debugLog('📡 BROADCASTING: question:answered event (LOSE case)');
         this.io.to(roomId).emit('question:answered', {
           questionEntry,
           room: roomService.getRoomById(roomId),
@@ -289,9 +307,10 @@ export class SocketService {
           playerId: socket.id,
         });
 
+        this.debugLog('📡 BROADCASTING: question:answered event (CONTINUE case)');
         this.io.to(roomId).emit('question:answered', {
           questionEntry,
-          room: roomService.getRoomById(roomId),
+          room: updatedRoom, // Use the updated room from addQuestionAndAdvanceTurn
         });
         
         this.logger.info(`Turn advanced to: ${currentTurnPlayer.name} (${currentTurnPlayer.id}) in room ${room.code}`);

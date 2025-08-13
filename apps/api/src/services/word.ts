@@ -1,5 +1,12 @@
 import { generateSecretWord } from '@20q/llm';
 
+const debugLog = (message: string) => {
+  const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+  
+  // eslint-disable-next-line no-console, no-undef
+  console.log(`[${timestamp}] ${message}`);
+};
+
 export class WordService {
   private readonly fallbackWords = [
     'car',
@@ -16,7 +23,11 @@ export class WordService {
   ];
 
   async generateSecretWord(): Promise<string> {
+    debugLog('🎯 CALLING: LLM word generation service');
+    
     const result = await generateSecretWord();
+    
+    debugLog('🎯 COMPLETED: LLM word generation service');
     
     if (!result.success) {
       // Use fallback word if LLM generation fails

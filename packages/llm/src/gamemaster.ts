@@ -12,11 +12,20 @@ export type AnswerQuestionResult = {
   error?: string;
 }
 
+const debugLog = (message: string) => {
+  const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+  
+  // eslint-disable-next-line no-console, no-undef
+  console.log(`[${timestamp}] ${message}`);
+};
+
 export async function answerQuestion(
   secretWord: string,
   question: string,
 ): Promise<AnswerQuestionResult> {
   try {
+    debugLog('🧠 LLM START: Question answering request');
+    
     const promptTemplate = loadPrompt('answerQuestion.prompt.txt');
     
     // Replace placeholders in the prompt
@@ -29,7 +38,11 @@ export async function answerQuestion(
       model: openAIAdaptor.getDefaultModel(),
     });
 
+    debugLog('🧠 LLM COMPLETE: Question answering response received');
+
     if (!response.success) {
+      debugLog('🧠 LLM ERROR: Question answering failed');
+      
       return {
         success: false,
         error: response.error,
@@ -37,29 +50,21 @@ export async function answerQuestion(
     }
 
     // Debug: Log the raw LLM response
-    // eslint-disable-next-line no-console, no-undef
-    console.log('\n=== GAME MASTER DEBUG ===');
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`Secret Word: "${secretWord}"`);
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`Question: "${question}"`);
-    // eslint-disable-next-line no-console, no-undef
-    console.log('Raw LLM Response:', response.response.content);
+    debugLog('\n=== GAME MASTER DEBUG ===');
+    debugLog(`Secret Word: "${secretWord}"`);
+    debugLog(`Question: "${question}"`);
+    debugLog(`Raw LLM Response: ${response.response.content}`);
 
     // Parse the JSON response
     let parsedResponse: GameMasterResponse;
 
     try {
       parsedResponse = JSON.parse(response.response.content.trim());
-      // eslint-disable-next-line no-console, no-undef
-      console.log('Parsed JSON:', parsedResponse);
-      // eslint-disable-next-line no-console, no-undef
-      console.log('=== END GAME MASTER DEBUG ===\n');
+      debugLog(`Parsed JSON: ${JSON.stringify(parsedResponse)}`);
+      debugLog('=== END GAME MASTER DEBUG ===\n');
     } catch {
-      // eslint-disable-next-line no-console, no-undef
-      console.log('JSON PARSE ERROR');
-      // eslint-disable-next-line no-console, no-undef
-      console.log('=== END GAME MASTER DEBUG ===\n');
+      debugLog('JSON PARSE ERROR');
+      debugLog('=== END GAME MASTER DEBUG ===\n');
 
       return {
         success: false,

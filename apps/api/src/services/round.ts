@@ -3,6 +3,13 @@ import type { RoundState } from '@20q/types';
 import { roomService } from './room.js';
 import { wordService } from './word.js';
 
+const debugLog = (message: string) => {
+  const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+  
+  // eslint-disable-next-line no-console, no-undef
+  console.log(`[${timestamp}] ${message}`);
+};
+
 export class RoundService {
   async startRound(roomId: string) {
     const room = roomService.getRoomById(roomId);
@@ -17,7 +24,12 @@ export class RoundService {
 
     // Create a new round
     const roundId = randomUUID();
+    
+    debugLog('🎯 CALLING: wordService.generateSecretWord()');
+    
     const secretWord = await wordService.generateSecretWord();
+    
+    debugLog('🎯 COMPLETED: wordService.generateSecretWord() - Secret word generated');
 
     const round: RoundState = {
       id: roundId,
@@ -41,8 +53,7 @@ export class RoundService {
       roundStatus: 'active',
     });
     
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`Round started for room ${roomId}: Secret word is "${secretWord}"`);
+    debugLog(`Round started for room ${roomId}: Secret word is "${secretWord}"`);
     
     return updatedRoom;
   }

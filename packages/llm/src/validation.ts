@@ -7,8 +7,17 @@ export type QuestionValidationResult = {
   issues?: string[];
 }
 
+const debugLog = (message: string) => {
+  const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+  
+  // eslint-disable-next-line no-console, no-undef
+  console.log(`[${timestamp}] ${message}`);
+};
+
 export const validateQuestion = async (question: string): Promise<QuestionValidationResult> => {
   try {
+    debugLog('🧠 LLM START: Question validation request');
+    
     // Normalize question by removing trailing question marks
     const normalizedQuestion = question.trim().replace(/\?+$/, '');
 
@@ -44,26 +53,25 @@ export const validateQuestion = async (question: string): Promise<QuestionValida
       model: openAIAdaptor.getDefaultModel(),
     });
 
+    debugLog('🧠 LLM COMPLETE: Question validation response received');
+
     if (!result.success) {
+      debugLog('🧠 LLM ERROR: Question validation failed');
+      
       throw new Error(result.error);
     }
 
     const { content } = result.response;
 
     // Debug: Log the raw LLM response
-    // eslint-disable-next-line no-console, no-undef
-    console.log('\n=== LLM VALIDATION DEBUG ===');
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`Question: "${normalizedQuestion}"`);
-    // eslint-disable-next-line no-console, no-undef
-    console.log('Raw LLM Response:', content);
+    debugLog('\n=== LLM VALIDATION DEBUG ===');
+    debugLog(`Question: "${normalizedQuestion}"`);
+    debugLog(`Raw LLM Response: ${content}`);
 
     const validation = JSON.parse(content);
     
-    // eslint-disable-next-line no-console, no-undef
-    console.log('Parsed JSON:', validation);
-    // eslint-disable-next-line no-console, no-undef
-    console.log('=== END DEBUG ===\n');
+    debugLog(`Parsed JSON: ${JSON.stringify(validation)}`);
+    debugLog('=== END DEBUG ===\n');
     
     if (!validation.isValid) {
       return {
@@ -76,8 +84,7 @@ export const validateQuestion = async (question: string): Promise<QuestionValida
     return { isValid: true };
   } catch (error) {
     // If LLM validation fails, fall back to basic validation
-    // eslint-disable-next-line no-console, no-undef
-    console.error('LLM validation failed:', error);
+    debugLog(`LLM validation failed: ${error instanceof Error ? error.message : error}`);
     
     // Basic fallback validation
     const lowerQuestion = question.toLowerCase().trim();

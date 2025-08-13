@@ -18,8 +18,17 @@ export type WordGenerationSuccess = {
 
 export type WordGenerationResponse = WordGenerationSuccess | WordGenerationError;
 
+const debugLog = (message: string) => {
+  const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+  
+  // eslint-disable-next-line no-console, no-undef
+  console.log(`[${timestamp}] ${message}`);
+};
+
 export const generateSecretWord = async (): Promise<WordGenerationResponse> => {
   try {
+    debugLog('🧠 LLM START: Secret word generation request');
+    
     // Load prompt template from file
     const promptTemplate = loadPrompt('secretWordGenerator.prompt.txt');
 
@@ -28,7 +37,11 @@ export const generateSecretWord = async (): Promise<WordGenerationResponse> => {
       model: openAIAdaptor.getDefaultModel(),
     });
 
+    debugLog('🧠 LLM COMPLETE: Secret word generation response received');
+
     if (!result.success) {
+      debugLog('🧠 LLM ERROR: Secret word generation failed');
+      
       return {
         success: false,
         error: `LLM generation failed: ${result.error}`,
@@ -38,17 +51,13 @@ export const generateSecretWord = async (): Promise<WordGenerationResponse> => {
     const { content } = result.response;
 
     // Debug: Log the raw LLM response
-    // eslint-disable-next-line no-console, no-undef
-    console.log('\n=== SECRET WORD GENERATION DEBUG ===');
-    // eslint-disable-next-line no-console, no-undef
-    console.log('Raw LLM Response:', content);
+    debugLog('\n=== SECRET WORD GENERATION DEBUG ===');
+    debugLog(`Raw LLM Response: ${content}`);
 
     const wordResult = JSON.parse(content) as SecretWordResult;
 
-    // eslint-disable-next-line no-console, no-undef
-    console.log('Parsed Result:', wordResult);
-    // eslint-disable-next-line no-console, no-undef
-    console.log('=== END DEBUG ===\n');
+    debugLog(`Parsed Result: ${JSON.stringify(wordResult)}`);
+    debugLog('=== END DEBUG ===\n');
 
     // Basic validation of the result
     if (!wordResult.word || !wordResult.reasoning) {
@@ -73,8 +82,7 @@ export const generateSecretWord = async (): Promise<WordGenerationResponse> => {
       result: wordResult,
     };
   } catch (error) {
-    // eslint-disable-next-line no-console, no-undef
-    console.error('Secret word generation failed:', error);
+    debugLog(`Secret word generation failed: ${error instanceof Error ? error.message : String(error)}`);
 
     return {
       success: false,

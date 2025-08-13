@@ -8,6 +8,13 @@ type QuestionResult =
   | { type: 'win'; secretWord: string; room: ReturnType<typeof roundService.endRound> }
   | { type: 'lose'; answer: 'yes' | 'no' | 'unknown' | 'irrelevant'; secretWord: string; room: ReturnType<typeof roundService.endRound> };
 
+const debugLog = (message: string) => {
+  const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+  
+  // eslint-disable-next-line no-console, no-undef
+  console.log(`[${timestamp}] ${message}`);
+};
+
 export class GameService {
   async processQuestion({
     roomId,
@@ -18,10 +25,19 @@ export class GameService {
     question: string;
     playerId: string;
   }): Promise<QuestionResult> {
+    debugLog('🎯 GAME STEP 1: Starting processQuestion - Validating player turn');
+    
     // Validate it's the player's turn
+    const startValidation = Date.now();
+    
     questionService.validateQuestionTurn(roomId, playerId);
+    
+    debugLog(`🎯 GAME STEP 1 COMPLETED: Player turn validation (${Date.now() - startValidation}ms)`);
 
+    debugLog('🎯 GAME STEP 2: Starting answerService.processAnswerForQuestion');
+    
     // Process the answer
+    const startAnswerProcessing = Date.now();
     const {
       answer,
       isWin,
@@ -31,10 +47,17 @@ export class GameService {
       question,
       playerId,
     });
+    
+    debugLog(`🎯 GAME STEP 2 COMPLETED: answerService processing (${Date.now() - startAnswerProcessing}ms) - Answer: ${answer}, IsWin: ${isWin}`);
 
     // Handle win condition
     if (isWin) {
+      debugLog('🎯 GAME STEP 3: Win condition detected - ending round');
+      
+      const startWinProcessing = Date.now();
       const updatedRoom = roundService.endRound(roomId, playerId);
+      
+      debugLog(`🎯 GAME STEP 3 COMPLETED: Win processing (${Date.now() - startWinProcessing}ms)`);
       
       return {
         type: 'win',
@@ -44,10 +67,20 @@ export class GameService {
     }
 
     // Check if this would be the last question (question limit reached)
+    debugLog('🎯 GAME STEP 3: Checking question limit');
+    
+    const startLimitCheck = Date.now();
     const isLastQuestion = questionService.checkQuestionLimit(roomId);
+    
+    debugLog(`🎯 GAME STEP 3 COMPLETED: Question limit check (${Date.now() - startLimitCheck}ms) - IsLastQuestion: ${isLastQuestion}`);
 
     if (isLastQuestion) {
+      debugLog('🎯 GAME STEP 4: Question limit reached - ending round');
+      
+      const startLoseProcessing = Date.now();
       const updatedRoom = roundService.endRound(roomId);
+      
+      debugLog(`🎯 GAME STEP 4 COMPLETED: Lose processing (${Date.now() - startLoseProcessing}ms)`);
       
       return {
         type: 'lose',
@@ -58,6 +91,8 @@ export class GameService {
     }
 
     // Normal question - continue game
+    debugLog('🎯 GAME COMPLETED: Returning continue result');
+    
     return {
       type: 'continue',
       answer,

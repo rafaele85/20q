@@ -26,8 +26,10 @@ export class AnswerService {
     const result = await answerQuestion(secretWord, question);
     
     if (!result.success) {
+      const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+      
       // eslint-disable-next-line no-console, no-undef
-      console.error('LLM answer generation failed:', result.error);
+      console.log(`[${timestamp}] LLM answer generation failed: ${result.error}`);
 
       // Return 'unknown' if LLM fails
       return 'unknown';

@@ -60,9 +60,11 @@ const Home = () => {
     });
 
     socket.on('question:answered', (data) => {
+      console.log('📡 FRONTEND RECEIVED: question:answered event');
       console.log('Question answered:', data.questionEntry.question, '→', data.questionEntry.answer);
       setCurrentRoom(data.room);
       setValidationError(null); // Clear any previous validation errors
+      console.log('📡 FRONTEND UPDATED: Room state updated in UI');
     });
 
     socket.on('question:validation_error', (data) => {
