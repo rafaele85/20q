@@ -1,8 +1,8 @@
 import type { ExtendedRoomState } from '@20q/types';
 import { socketService } from '../lib/socket';
-import PlayerList from './PlayerList';
-import QuestionForm from './QuestionForm';
-import QuestionHistory from './QuestionHistory';
+import { PlayerList } from './PlayerList';
+import { QuestionForm } from './QuestionForm';
+import { QuestionHistory } from './QuestionHistory';
 
 type RoomPanelProps = {
   room: ExtendedRoomState;
@@ -13,9 +13,10 @@ type RoomPanelProps = {
   getCurrentTurnPlayerName: () => string;
   isMyTurn: () => boolean;
   validationError: { error: string; issues: string[] } | null;
+  roomStatus: 'idle' | 'generating-word' | 'processing-question';
 };
 
-const RoomPanel = ({ 
+export const RoomPanel = ({ 
   room, 
   question,
   onQuestionChange, 
@@ -24,6 +25,7 @@ const RoomPanel = ({
   getCurrentTurnPlayerName, 
   isMyTurn,
   validationError,
+  roomStatus,
 }: RoomPanelProps) => {
   const isHost = room.hostId === socketService.getSocket()?.id;
   const isRoundActive = room.currentRound !== null;
@@ -48,14 +50,24 @@ const RoomPanel = ({
           Current turn: {getCurrentTurnPlayerName()}
         </p>
       )}
-      {isMyTurn() && (
-        <QuestionForm
-          question={question}
-          onQuestionChange={onQuestionChange}
-          onSubmit={onQuestionSubmit}
-          disabled={!question.trim()}
-          validationError={validationError}
-        />
+      {roomStatus === 'processing-question' ? (
+        <div className="mt-3 p-3 bg-blue-600 bg-opacity-50 rounded text-center">
+          <div className="flex items-center justify-center text-white text-sm">
+            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+            Processing question...
+          </div>
+        </div>
+      ) : (
+        isMyTurn() && (
+          <QuestionForm
+            question={question}
+            onQuestionChange={onQuestionChange}
+            onSubmit={onQuestionSubmit}
+            disabled={!question.trim()}
+            validationError={validationError}
+            isProcessing={false}
+          />
+        )
       )}
       {room.currentRound && (
         <QuestionHistory questionLog={room.currentRound.questionLog} />
@@ -69,6 +81,7 @@ const RoomPanel = ({
       {canStartRound && (
         <button
           onClick={onStartRound}
+          disabled={roomStatus === 'generating-word'}
           className="w-full bg-orange-600 hover:bg-orange-700 disabled:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors mt-3"
         >
           Start Round
@@ -83,10 +96,16 @@ const RoomPanel = ({
         {roomInfo}
         {playerCount}
         {roundStatus}
+        {roomStatus === 'generating-word' && (
+          <div className="mt-3 p-3 bg-orange-600 bg-opacity-50 rounded text-center">
+            <div className="flex items-center justify-center text-white text-sm">
+              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+              Generating secret word...
+            </div>
+          </div>
+        )}
       </div>
       {lobbyView}
     </div>
   );
 };
-
-export default RoomPanel;

@@ -151,6 +151,13 @@ At the end of each iteration, automatically perform these steps without asking f
 ## Code Style Guidelines
 Most coding standards are automatically enforced by ESLint/TypeScript (see .eslintrc.json). Additional manual review rules that cannot be automatically enforced are documented in MANUAL_REVIEW.md.
 
+### Named Exports Only
+**Rule**: Use named exports for all React components and modules. Only use default exports when required by the framework (e.g., Next.js pages).
+- ❌ `export default MyComponent;`
+- ✅ `export { MyComponent };` or `export const MyComponent = () => { ... };`
+
+**Rationale**: Named exports provide better IDE support, clearer imports, and make refactoring easier.
+
 ## Current Status
 **Phase**: Core Game Logic  
 **Completed**: Iteration 19 - LLM Secret Word Generation

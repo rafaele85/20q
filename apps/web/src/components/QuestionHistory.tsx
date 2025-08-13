@@ -4,7 +4,7 @@ type QuestionHistoryProps = {
   questionLog: QuestionAnswer[];
 };
 
-const QuestionHistory = ({ questionLog }: QuestionHistoryProps) => {
+export const QuestionHistory = ({ questionLog }: QuestionHistoryProps) => {
   if (questionLog.length === 0) {
     return null;
   }
@@ -24,5 +24,3 @@ const QuestionHistory = ({ questionLog }: QuestionHistoryProps) => {
     </div>
   );
 };
-
-export default QuestionHistory;

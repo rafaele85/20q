@@ -4,7 +4,7 @@ type PlayerListProps = {
   players: Player[];
 };
 
-const PlayerList = ({ players }: PlayerListProps) => {
+export const PlayerList = ({ players }: PlayerListProps) => {
   return (
     <div className="text-white text-sm">
       <p className="font-semibold mb-1">Turn Order:</p>
@@ -23,5 +23,3 @@ const PlayerList = ({ players }: PlayerListProps) => {
     </div>
   );
 };
-
-export default PlayerList;

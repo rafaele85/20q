@@ -4,9 +4,12 @@ import type {
   Player,
 } from '@20q/types';
 import { socketService } from '../lib/socket';
-import ConnectionStatus from '../components/ConnectionStatus';
-import RoomPanel from '../components/RoomPanel';
-import JoinRoomForm from '../components/JoinRoomForm';
+import { ConnectionStatus } from '../components/ConnectionStatus';
+import { RoomPanel } from '../components/RoomPanel';
+import { JoinRoomForm } from '../components/JoinRoomForm';
+import { Header } from '../components/Header';
+import { ActionButtons } from '../components/ActionButtons';
+import { GameResultModal } from '../components/GameResultModal';
 
 const Home = () => {
   const [connected, setConnected] = useState(false);
@@ -54,6 +57,11 @@ const Home = () => {
       }
     });
 
+    socket.on('room:status_changed', (data) => {
+      console.log('🔄 FRONTEND: Room status changed to:', data.status, 'Room:', data.room.code);
+      setCurrentRoom(data.room);
+    });
+
     socket.on('turn:advanced', (data) => {
       console.log('Turn advanced to:', data.currentTurnPlayer.name);
       setCurrentRoom(data.room);
@@ -63,7 +71,7 @@ const Home = () => {
       console.log('📡 FRONTEND RECEIVED: question:answered event');
       console.log('Question answered:', data.questionEntry.question, '→', data.questionEntry.answer);
       setCurrentRoom(data.room);
-      setValidationError(null); // Clear any previous validation errors
+      setValidationError(null);
       console.log('📡 FRONTEND UPDATED: Room state updated in UI');
     });
 
@@ -195,18 +203,6 @@ const Home = () => {
     setGameResult(null);
   };
 
-  // JSX variables for cleaner conditional rendering
-  const header = (
-    <>
-      <h1 className="text-6xl font-bold text-white mb-8">
-        20Q Game
-      </h1>
-      <p className="text-xl text-gray-200 mb-8">
-        Challenge the AI Game Master with yes/no questions
-      </p>
-    </>
-  );
-
   const statusSection = (
     <div className="mb-8 space-y-4">
       <ConnectionStatus connected={connected} />
@@ -220,33 +216,19 @@ const Home = () => {
           getCurrentTurnPlayerName={getCurrentTurnPlayerName}
           isMyTurn={isMyTurn}
           validationError={validationError}
+          roomStatus={currentRoom.processingStatus}
         />
       )}
     </div>
   );
 
-  const actionButtons = (
-    <div className="space-x-4">
-      <button 
-        onClick={handleCreateRoom}
-        disabled={!connected}
-        className="bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors"
-      >
-        Create Room
-      </button>
-      <button 
-        onClick={handlePing}
-        disabled={!connected}
-        className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors"
-      >
-        Test Ping
-      </button>
-    </div>
-  );
-
   const lobbyView = !currentRoom && (
     <div className="space-y-6">
-      {actionButtons}
+      <ActionButtons 
+        connected={connected}
+        onCreateRoom={handleCreateRoom}
+        onPing={handlePing}
+      />
       <JoinRoomForm
         playerName={playerName}
         joinCode={joinCode}
@@ -258,48 +240,17 @@ const Home = () => {
     </div>
   );
 
-  const gameResultModal = gameResult && (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg p-8 max-w-md w-full mx-4">
-        <div className="text-center">
-          {gameResult.type === 'win' ? (
-            <>
-              <div className="text-6xl mb-4">🎉</div>
-              <h2 className="text-2xl font-bold text-green-600 mb-2">You Won!</h2>
-              <p className="text-gray-700 mb-4">
-                <span className="font-semibold">{gameResult.winner}</span> correctly guessed: 
-                <span className="font-bold text-blue-600"> {gameResult.secretWord}</span>
-              </p>
-            </>
-          ) : (
-            <>
-              <div className="text-6xl mb-4">😔</div>
-              <h2 className="text-2xl font-bold text-red-600 mb-2">You Lost!</h2>
-              <p className="text-gray-700 mb-4">
-                You ran out of questions. The answer was: 
-                <span className="font-bold text-blue-600"> {gameResult.secretWord}</span>
-              </p>
-            </>
-          )}
-          <button
-            onClick={handleCloseGameResult}
-            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-colors"
-          >
-            Continue
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
       <div className="text-center">
-        {header}
+        <Header />
         {statusSection}
         {lobbyView}
       </div>
-      {gameResultModal}
+      <GameResultModal 
+        gameResult={gameResult}
+        onClose={handleCloseGameResult}
+      />
     </div>
   );
 };

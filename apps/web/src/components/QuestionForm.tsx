@@ -6,14 +6,16 @@ type QuestionFormProps = {
   onSubmit: () => void;
   disabled: boolean;
   validationError?: { error: string; issues: string[] } | null;
+  isProcessing?: boolean;
 };
 
-const QuestionForm = ({
+export const QuestionForm = ({
   question,
   onQuestionChange,
   onSubmit,
   disabled,
   validationError,
+  isProcessing = false,
 }: QuestionFormProps) => {
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
@@ -57,12 +59,17 @@ const QuestionForm = ({
       <button
         onClick={onSubmit}
         disabled={disabled}
-        className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-bold py-2 px-4 rounded text-sm transition-colors"
+        className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-bold py-2 px-4 rounded text-sm transition-colors flex items-center justify-center"
       >
-        Ask Question
+        {isProcessing ? (
+          <>
+            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+            Processing...
+          </>
+        ) : (
+          'Ask Question'
+        )}
       </button>
     </div>
   );
 };
-
-export default QuestionForm;

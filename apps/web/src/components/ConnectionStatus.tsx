@@ -2,7 +2,7 @@ type ConnectionStatusProps = {
   connected: boolean;
 };
 
-const ConnectionStatus = ({ connected }: ConnectionStatusProps) => {
+export const ConnectionStatus = ({ connected }: ConnectionStatusProps) => {
   return (
     <div className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-medium ${
       connected 
@@ -16,5 +16,3 @@ const ConnectionStatus = ({ connected }: ConnectionStatusProps) => {
     </div>
   );
 };
-
-export default ConnectionStatus;

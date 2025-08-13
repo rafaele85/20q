@@ -7,7 +7,7 @@ type JoinRoomFormProps = {
   onSubmit: () => void;
 };
 
-const JoinRoomForm = ({ 
+export const JoinRoomForm = ({ 
   playerName, 
   joinCode, 
   connected, 
@@ -47,5 +47,3 @@ const JoinRoomForm = ({
     </div>
   );
 };
-
-export default JoinRoomForm;

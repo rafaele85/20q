@@ -26,6 +26,7 @@ export type RoomState = {
 export type ExtendedRoomState = RoomState & {
   currentRound: RoundState | null;
   roundStatus: 'idle' | 'active' | 'concluded';
+  processingStatus: 'idle' | 'generating-word' | 'processing-question';
 }
 
 export type QuestionAnswer = {

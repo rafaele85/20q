@@ -6,6 +6,7 @@ type RoundStatus = 'idle' | 'active' | 'concluded';
 export type InMemoryRoom = {
   currentRound: RoundState | null;
   roundStatus: RoundStatus;
+  processingStatus: 'idle' | 'generating-word' | 'processing-question';
 } & RoomState
 
 export class RoomService {
@@ -53,6 +54,7 @@ export class RoomService {
       createdAt: new Date().toISOString(),
       currentRound: null,
       roundStatus: 'idle',
+      processingStatus: 'idle',
     };
 
     this.rooms.set(roomId, room);
@@ -103,6 +105,7 @@ export class RoomService {
 
     room.currentRound = null;
     room.roundStatus = 'idle';
+    room.processingStatus = 'idle';
     
     return room;
   }

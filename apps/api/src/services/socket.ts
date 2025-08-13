@@ -174,11 +174,35 @@ export class SocketService {
         return;
       }
 
+      // Set processing status to generating-word and broadcast to all players
+      roomService.updateRoom(roomId, { processingStatus: 'generating-word' });
+      const roomWithGeneratingStatus = roomService.getRoomById(roomId);
+      const socketsInRoom = await this.io.in(roomId).fetchSockets();
+
+      this.logger.info(`🔄 Broadcasting status 'generating-word' to room ${room.code} (${socketsInRoom.length} sockets)`);
+      for (const roomSocket of socketsInRoom) {
+        this.logger.info(`  - Sending to socket ${roomSocket.id}`);
+      }
+      this.io.to(roomId).emit('room:status_changed', {
+        room: roomWithGeneratingStatus,
+        status: 'generating-word',
+      });
+      
       this.debugLog('🎯 CALLING: roundService.startRound()');
       
       const updatedRoom = await roundService.startRound(roomId);
       
       this.debugLog('🎯 COMPLETED: roundService.startRound()');
+      
+      // Clear processing status and broadcast to all players
+      roomService.updateRoom(roomId, { processingStatus: 'idle' });
+      const roomWithIdleStatus = roomService.getRoomById(roomId);
+
+      this.logger.info(`🔄 Broadcasting status 'idle' to room ${room.code}`);
+      this.io.to(roomId).emit('room:status_changed', {
+        room: roomWithIdleStatus,
+        status: 'idle',
+      });
       
       const currentTurnPlayer = playerService.getCurrentTurnPlayer(roomId);
       
@@ -224,11 +248,30 @@ export class SocketService {
 
       this.logger.info(`Question received: "${question}" from player ${socket.id} in room ${room.code}`);
 
+      // Set processing status to processing-question and broadcast to all players
+      roomService.updateRoom(roomId, { processingStatus: 'processing-question' });
+      const roomWithProcessingStatus = roomService.getRoomById(roomId);
+
+      this.logger.info(`🔄 Broadcasting status 'processing-question' to room ${room.code}`);
+      this.io.to(roomId).emit('room:status_changed', {
+        room: roomWithProcessingStatus,
+        status: 'processing-question',
+      });
+      
       // Validate the question using LLM
       const validation = await validateQuestion(question);
       
       if (!validation.isValid) {
         this.logger.info(`Question validation failed: ${validation.error} - Issues: ${validation.issues?.join(', ')}`);
+        // Clear processing status on validation error
+        roomService.updateRoom(roomId, { processingStatus: 'idle' });
+        const roomWithIdleStatus = roomService.getRoomById(roomId);
+
+        this.io.to(roomId).emit('room:status_changed', {
+          room: roomWithIdleStatus,
+          status: 'idle',
+        });
+        
         socket.emit('question:validation_error', {
           error: validation.error || 'Invalid question',
           issues: validation.issues || [],
@@ -255,10 +298,19 @@ export class SocketService {
           timestamp: new Date().toISOString(),
         });
 
+        // Clear processing status
+        roomService.updateRoom(roomId, { processingStatus: 'idle' });
+        const finalRoom = roomService.getRoomById(roomId);
+        
         this.debugLog('📡 BROADCASTING: question:answered event (WIN case)');
         this.io.to(roomId).emit('question:answered', {
           questionEntry,
-          room: roomService.getRoomById(roomId),
+          room: finalRoom,
+        });
+        
+        this.io.to(roomId).emit('room:status_changed', {
+          room: finalRoom,
+          status: 'idle',
         });
 
         this.io.to(roomId).emit('round:ended', {
@@ -280,10 +332,19 @@ export class SocketService {
           timestamp: new Date().toISOString(),
         });
 
+        // Clear processing status
+        roomService.updateRoom(roomId, { processingStatus: 'idle' });
+        const finalRoom = roomService.getRoomById(roomId);
+
         this.debugLog('📡 BROADCASTING: question:answered event (LOSE case)');
         this.io.to(roomId).emit('question:answered', {
           questionEntry,
-          room: roomService.getRoomById(roomId),
+          room: finalRoom,
+        });
+        
+        this.io.to(roomId).emit('room:status_changed', {
+          room: finalRoom,
+          status: 'idle',
         });
 
         this.io.to(roomId).emit('round:ended', {
@@ -298,7 +359,6 @@ export class SocketService {
       if (result.type === 'continue') {
         const {
           questionEntry,
-          room: updatedRoom,
           currentTurnPlayer,
         } = gameService.addQuestionAndAdvanceTurn({
           roomId,
@@ -307,22 +367,45 @@ export class SocketService {
           playerId: socket.id,
         });
 
+        // Clear processing status
+        roomService.updateRoom(roomId, { processingStatus: 'idle' });
+        const finalRoom = roomService.getRoomById(roomId);
+
         this.debugLog('📡 BROADCASTING: question:answered event (CONTINUE case)');
         this.io.to(roomId).emit('question:answered', {
           questionEntry,
-          room: updatedRoom, // Use the updated room from addQuestionAndAdvanceTurn
+          room: finalRoom,
+        });
+        
+        this.logger.info(`🔄 Broadcasting status 'idle' to room ${room.code}`);
+        this.io.to(roomId).emit('room:status_changed', {
+          room: finalRoom,
+          status: 'idle',
         });
         
         this.logger.info(`Turn advanced to: ${currentTurnPlayer.name} (${currentTurnPlayer.id}) in room ${room.code}`);
 
         this.io.to(roomId).emit('turn:advanced', {
-          room: updatedRoom,
+          room: finalRoom,
           currentTurnPlayer,
         });
 
         this.logger.info(`LLM answer generated: "${result.answer}" for question: "${question}"`);
       }
     } catch (error) {
+      // Clear processing status on error
+      const room = roomService.getRoomById((data as { roomId?: string })?.roomId || '');
+
+      if (room) {
+        roomService.updateRoom(room.id, { processingStatus: 'idle' });
+        const finalRoom = roomService.getRoomById(room.id);
+
+        this.io.to(room.id).emit('room:status_changed', {
+          room: finalRoom,
+          status: 'idle',
+        });
+      }
+      
       this.logger.error(`Error handling question submission: ${String(error)}`);
     }
   }
