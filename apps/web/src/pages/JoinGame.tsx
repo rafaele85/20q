@@ -1,0 +1,85 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { socketService } from '../lib/socket';
+import { PlayerSetup } from '../components/PlayerSetup';
+
+export const JoinGame = () => {
+  const navigate = useNavigate();
+  const [nickname, setNickname] = useState('');
+  const [roomCode, setRoomCode] = useState('');
+  const [selectedAvatar, setSelectedAvatar] = useState('👤');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleJoinGame = async () => {
+    if (!nickname.trim() || !roomCode.trim()) {
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const room = await socketService.joinRoom(roomCode.trim(), nickname.trim());
+      
+      // Navigate to the game with the room
+      navigate('/game', { state: { room, nickname, avatar: selectedAvatar } });
+    } catch (error) {
+      console.error('Failed to join game:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleBack = () => {
+    navigate('/');
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
+      <div className="text-center max-w-md mx-auto px-6">
+        <div className="bg-white/5 backdrop-blur-sm border border-white/20 rounded-xl p-8 shadow-lg">
+          {/* Header */}
+          <h1 className="text-4xl font-bold text-white mb-2">Join Game</h1>
+          <p className="text-white/70 mb-8">Enter a room code to join the fun</p>
+
+          {/* Room Code Input */}
+          <div className="mb-6 p-4 bg-blue-500/10 border border-blue-400/30 rounded-lg">
+            <label className="block text-blue-200 text-sm font-medium mb-2">
+              Room Code
+            </label>
+            <input
+              type="text"
+              value={roomCode}
+              onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
+              className="w-full px-4 py-3 bg-blue-900/30 border-2 border-blue-400/50 rounded-lg text-white placeholder-blue-300/60 focus:outline-none focus:border-blue-300 text-center text-lg font-mono tracking-widest"
+              placeholder="ABCDEF"
+              maxLength={6}
+            />
+          </div>
+
+          <PlayerSetup
+            nickname={nickname}
+            selectedAvatar={selectedAvatar}
+            onNicknameChange={setNickname}
+            onAvatarChange={setSelectedAvatar}
+          />
+
+          {/* Action Buttons */}
+          <div className="flex gap-3">
+            <button
+              onClick={handleBack}
+              className="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+            >
+              Back
+            </button>
+            <button
+              onClick={handleJoinGame}
+              disabled={!nickname.trim() || !roomCode.trim() || isLoading}
+              className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-bold py-3 px-8 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
+            >
+              {isLoading ? 'Joining...' : 'Join Game'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -201,9 +201,13 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] Add large "Create Room" button
 - [x] Add language switcher placeholder (corner)
 
-### ✅ Iteration 25: Enhanced Lobby UI
-**Goal**: Improve lobby with player avatars, invite links, and better host/player distinction  
-**Acceptance Criteria**: Professional lobby interface matching design spec
+### ✅ Iteration 25: Enhanced Lobby UI & Navigation Flow
+**Goal**: Improve lobby with player avatars, invite links, better host/player distinction, and enhanced navigation flow
+**Acceptance Criteria**: Professional lobby interface with complete navigation flow from landing page
+- [ ] Update landing page: Replace "Create Room" with "New Game" and "Join Game" buttons
+- [ ] Create New Game page with nickname input, avatar selection, game settings, and "Create Game" button
+- [ ] Create Join Game page with nickname input, avatar selection, room code input, and "Join" button  
+- [ ] Add pre-defined avatar images selection component
 - [ ] Add player avatar placeholders in left sidebar
 - [ ] Add "Invite friends" link that copies room URL (top left)
 - [ ] Add player dropdown menu (top right) with quit option
@@ -391,8 +395,8 @@ Before building advanced UI, need to implement basic game completion logic.
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 23 - Question Limit & Lose Condition
-**Next Iteration**: 24 - Landing Page & Navigation (UI tasks marked ✅ but incomplete)
+**Completed**: Iteration 24 - Landing Page & Navigation
+**Next Iteration**: 25 - Enhanced Lobby UI
 **Blockers**: None
 
 ### Recent Progress

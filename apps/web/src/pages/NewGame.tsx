@@ -1,0 +1,92 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { socketService } from '../lib/socket';
+import { PlayerSetup } from '../components/PlayerSetup';
+
+export const NewGame = () => {
+  const navigate = useNavigate();
+  const [nickname, setNickname] = useState('');
+  const [selectedAvatar, setSelectedAvatar] = useState('👤');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleCreateGame = async () => {
+    if (!nickname.trim()) {
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      // For now, we'll use the existing room creation logic
+      // Later this can be enhanced with avatar and settings
+      const room = await socketService.createRoom();
+      
+      // Navigate to the game with the room
+      navigate('/game', { state: { room, nickname, avatar: selectedAvatar } });
+    } catch (error) {
+      console.error('Failed to create game:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleBack = () => {
+    navigate('/');
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
+      <div className="text-center max-w-md mx-auto px-6">
+        <div className="bg-white/5 backdrop-blur-sm border border-white/20 rounded-xl p-8 shadow-lg">
+          {/* Header */}
+          <h1 className="text-4xl font-bold text-white mb-2">New Game</h1>
+          <p className="text-white/70 mb-8">Create a room and invite your friends</p>
+
+          {/* Game Settings */}
+          <div className="mb-6">
+            <label className="block text-white/80 text-sm font-medium mb-4">
+              Game Settings
+            </label>
+            <div className="bg-white/5 border border-white/10 rounded-lg p-4">
+              <div className="flex justify-between items-center mb-2">
+                <span className="text-white/70">Question Limit</span>
+                <span className="text-white">20</span>
+              </div>
+              <div className="flex justify-between items-center mb-2">
+                <span className="text-white/70">Difficulty</span>
+                <span className="text-white">Medium</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-white/70">Room Type</span>
+                <span className="text-white">Private</span>
+              </div>
+            </div>
+          </div>
+
+          <PlayerSetup
+            nickname={nickname}
+            selectedAvatar={selectedAvatar}
+            onNicknameChange={setNickname}
+            onAvatarChange={setSelectedAvatar}
+          />
+
+          {/* Action Buttons */}
+          <div className="flex gap-3">
+            <button
+              onClick={handleBack}
+              className="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+            >
+              Back
+            </button>
+            <button
+              onClick={handleCreateGame}
+              disabled={!nickname.trim() || isLoading}
+              className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-bold py-3 px-8 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
+            >
+              {isLoading ? 'Creating...' : 'Create Game'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -16,13 +16,22 @@ A fast, low-latency, multiplayer web game where an LLM Game Master (GM) thinks o
 ### 1. Landing Page
 - **Game title** and description with basic rules
 - **Language switcher** in the corner
-- Large **"Create Room"** button for easy access
+- **"New Game"** button to create a new game
+- **"Join Game"** button to join an existing game
 
-### 2. Create Room Page  
+### 2. New Game Page  
 - **Name input** for the host player
-- **"Create Room"** button to generate room and code
+- **Avatar selection** from pre-defined avatar images
+- **Game settings** adjustment options
+- **"Create Game"** button to generate room and code
 
-### 3. Room Lobby (Round Not Started)
+### 3. Join Game Page
+- **Name input** for the joining player
+- **Avatar selection** from pre-defined avatar images  
+- **Room code input** to join existing game
+- **"Join"** button to enter the game
+
+### 4. Room Lobby (Round Not Started)
 - **Top right**: Player avatar with dropdown menu (Quit game)
 - **Top left**: "Invite friends" link (copies room URL to clipboard)
 - **Center**: 

@@ -3,8 +3,12 @@ import { useNavigate } from 'react-router-dom';
 export const Landing = () => {
   const navigate = useNavigate();
 
-  const handleCreateRoom = () => {
-    navigate('/game');
+  const handleNewGame = () => {
+    navigate('/new-game');
+  };
+
+  const handleJoinGame = () => {
+    navigate('/join-game');
   };
 
   return (
@@ -55,13 +59,21 @@ export const Landing = () => {
           </ul>
         </div>
 
-          {/* Create Room Button */}
-          <button
-            onClick={handleCreateRoom}
-            className="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-12 rounded-lg text-xl shadow-lg transform hover:scale-105 transition-all duration-200"
-          >
-            Create Room
-          </button>
+          {/* Action Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button
+              onClick={handleNewGame}
+              className="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-12 rounded-lg text-xl shadow-lg transform hover:scale-105 transition-all duration-200"
+            >
+              New Game
+            </button>
+            <button
+              onClick={handleJoinGame}
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-lg text-xl shadow-lg transform hover:scale-105 transition-all duration-200"
+            >
+              Join Game
+            </button>
+          </div>
         </div>
       </div>
     </div>
