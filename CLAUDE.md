@@ -252,8 +252,8 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 23 - Question Limit & Lose Condition
-**Next Iteration**: 24 - Landing Page & Navigation (UI improvements)
+**Completed**: Iteration 25 - Enhanced Lobby UI & Navigation Flow
+**Current Iteration**: 26 - Enhanced Game UI Layout (3 remaining tasks)
 **Blockers**: None
 
 ### Recent Changes
@@ -277,3 +277,8 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 - **Iteration 18**: Replaced exhaustive question lists with efficient binary search tree, reduced from 60+ questions to 10 strategic questions, implemented question normalization (auto-removes question marks), each word now has unique "fingerprint" of YES answers allowing identification in maximum 5 questions
 - **Iteration 19**: Created packages/llm with comprehensive LLM integration including OpenAI adapter, question validation system, and secret word generation. Implemented modular LLM architecture supporting both OpenAI and future Claude APIs, with unified prompt loading system and proper error handling
 - **Iteration 20**: Refactored UI components and implemented synchronized loading states. Extracted Header, ActionButtons, and GameResultModal components from Home.tsx with enforced named exports. Replaced dual boolean flags with single processingStatus enum and implemented server-side status broadcasting to all players. Added synchronized loading animations for word generation and question processing, fixing UI display issues where loading states weren't visible to all players
+- **Iteration 21-23**: Implemented LLM question validation system, static word list with random selection, and question limit with lose condition. Added comprehensive error handling for invalid questions and proper round completion mechanics
+- **Iteration 24**: Created dedicated landing page with game title, description, and navigation to New Game/Join Game pages
+- **Iteration 25**: Enhanced lobby UI with complete navigation flow - New Game and Join Game pages with nickname input, avatar selection, player management, invite links, and dropdown menus. Established "no defaults/fallbacks" coding rule and cleaned up duplicate state management
+- **Iteration 26** (In Progress): Enhanced game UI layout with left sidebar player avatars and turn highlighting, moved current turn indicator to top, improved question history styling. Remaining: redesign question input as multi-line text area, reverse chronological order (newest first), immediate question display with loading spinners
+- **Recent UI improvements**: Replaced ConnectionStatus component with small flashing green/red status dots next to game title, renamed AvatarPlaceholder to Avatar component

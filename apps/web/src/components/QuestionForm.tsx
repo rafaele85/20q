@@ -17,8 +17,9 @@ export const QuestionForm = ({
   validationError,
   isProcessing = false,
 }: QuestionFormProps) => {
-  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
       onSubmit();
     }
   };
@@ -29,14 +30,14 @@ export const QuestionForm = ({
     : 'border-white border-opacity-30 focus:ring-blue-400';
 
   return (
-    <div className="mt-3 space-y-2">
-      <input
-        type="text"
+    <div className="mt-3 space-y-3">
+      <textarea
+        rows={2}
         placeholder="Ask your question (e.g., Is it alive? Is it apple?)"
         value={question}
         onChange={(e) => onQuestionChange(e.target.value)}
         onKeyPress={handleKeyPress}
-        className={`w-full px-3 py-2 rounded bg-white bg-opacity-20 border text-white placeholder-gray-300 focus:outline-none focus:ring-2 text-sm ${inputBorderColor}`}
+        className={`w-full px-3 py-2 rounded bg-white bg-opacity-20 border text-white placeholder-gray-300 focus:outline-none focus:ring-2 text-sm resize-none ${inputBorderColor}`}
         maxLength={200}
       />
       

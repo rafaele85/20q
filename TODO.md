@@ -204,22 +204,25 @@ Before building advanced UI, need to implement basic game completion logic.
 ### ✅ Iteration 25: Enhanced Lobby UI & Navigation Flow
 **Goal**: Improve lobby with player avatars, invite links, better host/player distinction, and enhanced navigation flow
 **Acceptance Criteria**: Professional lobby interface with complete navigation flow from landing page
-- [ ] Update landing page: Replace "Create Room" with "New Game" and "Join Game" buttons
-- [ ] Create New Game page with nickname input, avatar selection, game settings, and "Create Game" button
-- [ ] Create Join Game page with nickname input, avatar selection, room code input, and "Join" button  
-- [ ] Add pre-defined avatar images selection component
-- [ ] Add player avatar placeholders in left sidebar
-- [ ] Add "Invite friends" link that copies room URL (top left)
-- [ ] Add player dropdown menu (top right) with quit option
-- [ ] Style host vs. non-host waiting states
+- [x] Update landing page: Replace "Create Room" with "New Game" and "Join Game" buttons
+- [x] Create New Game page with nickname input, avatar selection, game settings, and "Create Game" button
+- [x] Create Join Game page with nickname input, avatar selection, room code input, and "Join" button  
+- [x] Add pre-defined avatar images selection component
+- [x] Add player avatar placeholders in left sidebar
+- [x] Add "Invite friends" link that copies room URL (top left)
+- [x] Add player dropdown menu (top right) with quit option
+- [x] Style host vs. non-host waiting states
 
-### ✅ Iteration 26: Enhanced Game UI Layout
+### 🚧 Iteration 26: Enhanced Game UI Layout
 **Goal**: Implement target game UI with avatars, turn indicators, and improved layout
 **Acceptance Criteria**: Match design spec for active round interface
-- [ ] Add left sidebar with player avatars and turn highlighting
-- [ ] Move current turn indicator to top
-- [ ] Improve question history styling (center, scrollable)
-- [ ] Move question input to bottom with multi-line text area
+- [x] Add left sidebar with player avatars and turn highlighting
+- [x] Move current turn indicator to top
+- [x] Improve question history styling (center, scrollable)
+- [x] Move question input to bottom with multi-line text area
+- [ ] Better style of question input box (make multiline, more pronounced and distinguishable)
+- [ ] Make question history in reverse order (newest at the top)
+- [ ] Show questions immediately upon submission with spinner until answered (frontend and backend changes)
 
 ### ✅ Iteration 27: Win/Lose Modal System
 **Goal**: Replace simple messages with animated modal popups for win/lose scenarios
@@ -395,8 +398,8 @@ Before building advanced UI, need to implement basic game completion logic.
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 24 - Landing Page & Navigation
-**Next Iteration**: 25 - Enhanced Lobby UI
+**Completed**: Iteration 25 - Enhanced Lobby UI & Navigation Flow
+**Current Iteration**: 26 - Enhanced Game UI Layout (3 remaining tasks)
 **Blockers**: None
 
 ### Recent Progress
