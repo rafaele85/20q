@@ -222,12 +222,29 @@ export const updateAgentState = (roomState: ExtendedRoomState) => {
   if (currentAgentState.isMyTurn) {
     console.log(`[Agent ${agentName}] It's my turn!`);
     
-    // Auto-play the turn (in a real implementation, this might be triggered differently)
+    // Add natural delay before AI takes turn, adjusted by personality
+    const personality = currentAgentState.personality;
+    let baseDelay = 2000; // 2 seconds default
+    
+    // Adjust delay based on personality style
+    if (personality.style === 'aggressive') {
+      baseDelay = 1500; // Faster for aggressive agents
+    } else if (personality.style === 'conservative') {
+      baseDelay = 3000; // Slower for conservative agents
+    } else if (personality.style === 'analytical') {
+      baseDelay = 2500; // Moderate for analytical agents
+    }
+    
+    const randomDelay = Math.random() * 1500; // 0-1.5 seconds additional randomness
+    const totalDelay = baseDelay + randomDelay;
+    
+    console.log(`[Agent ${agentName}] Thinking for ${(totalDelay / 1000).toFixed(1)} seconds...`);
+    
     setTimeout(() => {
       takeTurn().catch((error) => {
         console.error(`[Agent ${agentName}] Error taking turn:`, error);
       });
-    }, 2000); // Wait 2 seconds before taking turn
+    }, totalDelay);
   }
 };
 
