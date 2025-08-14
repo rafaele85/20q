@@ -58,26 +58,17 @@ export const RoomPanel = ({
         </div>
       )}
       
-      {roomStatus === 'processing-question' ? (
-        <div className="p-4 bg-yellow-600/20 border border-yellow-400/30 rounded-lg text-center">
-          <div className="flex items-center justify-center text-yellow-200 text-sm font-medium">
-            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-yellow-400 mr-2"></div>
-            Processing question...
-          </div>
+      {isMyTurn() && roomStatus !== 'processing-question' && (
+        <div className="p-4 bg-green-600/20 border border-green-400/30 rounded-lg">
+          <QuestionForm
+            question={question}
+            onQuestionChange={onQuestionChange}
+            onSubmit={onQuestionSubmit}
+            disabled={!question.trim()}
+            validationError={validationError}
+            isProcessing={false}
+          />
         </div>
-      ) : (
-        isMyTurn() && (
-          <div className="p-4 bg-green-600/20 border border-green-400/30 rounded-lg">
-            <QuestionForm
-              question={question}
-              onQuestionChange={onQuestionChange}
-              onSubmit={onQuestionSubmit}
-              disabled={!question.trim()}
-              validationError={validationError}
-              isProcessing={false}
-            />
-          </div>
-        )
       )}
       
       {room.currentRound && (

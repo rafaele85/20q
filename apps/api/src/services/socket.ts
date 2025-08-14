@@ -277,12 +277,39 @@ export class SocketService {
         room: roomWithProcessingStatus,
         status: 'processing-question',
       });
+
+      // Add question immediately to question log with empty answer (pending state) - BEFORE validation
+      const pendingQuestionEntry = questionService.addQuestionToRound(roomId, {
+        question,
+        answer: '', // Empty answer indicates pending
+        playerId: socket.id,
+        timestamp: new Date().toISOString(),
+      });
+
+      // Broadcast updated room with pending question immediately
+      const roomWithPendingQuestion = roomService.getRoomById(roomId);
+      this.logger.info(`📤 Broadcasting pending question to room ${room.code}`);
+      this.io.to(roomId).emit('room:updated', roomWithPendingQuestion);
       
       // Validate the question using LLM
       const validation = await validateQuestion(question);
       
       if (!validation.isValid) {
         this.logger.info(`Question validation failed: ${validation.error} - Issues: ${validation.issues?.join(', ')}`);
+        
+        // Remove the invalid question from the log
+        const currentRoom = roomService.getRoomById(roomId);
+        if (currentRoom && currentRoom.currentRound) {
+          const filteredQuestionLog = currentRoom.currentRound.questionLog.filter(q => q.id !== pendingQuestionEntry.id);
+          const updatedRound = {
+            ...currentRoom.currentRound,
+            questionLog: filteredQuestionLog,
+            questionsUsed: currentRoom.currentRound.questionsUsed - 1,
+            questionsRemaining: currentRoom.currentRound.questionsRemaining + 1,
+          };
+          roomService.updateRoom(roomId, { currentRound: updatedRound });
+        }
+        
         // Clear processing status on validation error
         roomService.updateRoom(roomId, { processingStatus: 'idle' });
         const roomWithIdleStatus = roomService.getRoomById(roomId);
@@ -291,6 +318,9 @@ export class SocketService {
           room: roomWithIdleStatus,
           status: 'idle',
         });
+
+        // Broadcast room update to remove the invalid question
+        this.io.to(roomId).emit('room:updated', roomWithIdleStatus);
         
         socket.emit('question:validation_error', {
           error: validation.error || 'Invalid question',
@@ -299,19 +329,6 @@ export class SocketService {
 
         return;
       }
-
-      // Add question immediately to question log with empty answer (pending state)
-      const pendingQuestionEntry = questionService.addQuestionToRound(roomId, {
-        question,
-        answer: '', // Empty answer indicates pending
-        playerId: socket.id,
-        timestamp: new Date().toISOString(),
-      });
-
-      // Broadcast updated room with pending question
-      const roomWithPendingQuestion = roomService.getRoomById(roomId);
-      this.logger.info(`📤 Broadcasting pending question to room ${room.code}`);
-      this.io.to(roomId).emit('room:updated', roomWithPendingQuestion);
 
       this.debugLog('🎯 CALLING: gameService.processQuestion() - Starting LLM processing');
       
