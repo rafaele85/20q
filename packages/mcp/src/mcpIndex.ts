@@ -27,5 +27,12 @@ export {
   isConnected,
 } from './connection.js';
 
+// Export tool functions
+export {
+  joinRoom,
+  askQuestion,
+  getGameState,
+} from './tools.js';
+
 // Package version
 export const MCP_VERSION = '0.1.0';

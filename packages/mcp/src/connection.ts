@@ -1,5 +1,6 @@
 import { io, type Socket } from 'socket.io-client';
 import type { MCPAgentConfig } from './types.js';
+import { updateRoomState } from './tools.js';
 
 // Module state - private to this module
 let currentSocket: Socket | null = null;
@@ -55,11 +56,16 @@ export const setupEventHandlers = (socket: Socket) => {
   socket.on('room:joined', (data) => {
     // eslint-disable-next-line no-console, no-undef
     console.log(`[MCP Agent ${currentConfig?.name}] Joined room:`, data.room?.code);
+    
+    if (data.room) {
+      updateRoomState(data.room);
+    }
   });
 
   socket.on('room:updated', (room) => {
     // eslint-disable-next-line no-console, no-undef
     console.log(`[MCP Agent ${currentConfig?.name}] Room updated:`, room.code);
+    updateRoomState(room);
   });
 
   // Question events
