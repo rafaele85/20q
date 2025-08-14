@@ -48,6 +48,15 @@ The following coding style rules are **NOT automatically enforced** by ESLint or
 
 **Rationale**: Keeps template strings simple and readable, makes conditional logic more explicit and easier to test.
 
+### No Dynamic Imports
+**Rule**: Avoid dynamic import() expressions - use static imports at the top level
+- ❌ `const module = await import('./module.js');`
+- ❌ `import('./tools.js').then(({ getCurrentRoomState }) => { ... });`
+- ✅ `import { getCurrentRoomState } from './tools.js';` (at top level)
+- ✅ Static imports provide better performance, bundling, and type checking
+
+**Rationale**: Dynamic imports complicate bundling, reduce performance, and make dependencies harder to track. Static imports are analyzed at build time and provide better optimization.
+
 ---
 
 **Note**: Automatically enforced coding rules (function parameters, type vs interface, comma delimiters, magic numbers, TODO comments, etc.) are configured in `.eslintrc.json` and do not need manual review.

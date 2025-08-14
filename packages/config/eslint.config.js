@@ -157,6 +157,10 @@ export const baseConfig = [
         {
           'selector': 'TSTypeReference[typeName.type="TSQualifiedName"][typeName.left.type="ImportExpression"]',
           'message': 'Do not use import() expressions in type annotations. Import the type at the top level instead.'
+        },
+        {
+          'selector': 'ImportExpression',
+          'message': 'Dynamic imports are not allowed. Use static imports at the top level instead.'
         }
       ]
     }

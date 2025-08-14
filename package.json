@@ -18,7 +18,9 @@
     "e2e": "npm run -ws e2e",
     "check-unused": "cd apps/api && npx ts-prune && cd ../web && npx ts-prune && cd ../../packages/types && npx ts-prune",
     "check-circular": "madge --circular --extensions ts,tsx apps packages",
-    "check-all": "npm run typecheck && npm run lint && npm run check-unused && npm run check-circular"
+    "check-all": "npm run typecheck && npm run lint && npm run check-unused && npm run check-circular",
+    "agent": "npm run agent:kill && npx tsx agentLaunch.ts",
+    "agent:kill": "powershell -Command \"Get-Process | Where-Object { $_.ProcessName -eq 'node' -and $_.CommandLine -like '*agentLaunch*' } | Stop-Process -Force; if ($?) { Write-Host 'Killed existing agents' } else { Write-Host 'No agent processes found' }\""
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

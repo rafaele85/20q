@@ -1,6 +1,6 @@
 import { io, type Socket } from 'socket.io-client';
 import type { MCPAgentConfig } from './types.js';
-import { updateRoomState } from './tools.js';
+import { updateRoomState, getCurrentRoomState } from './tools.js';
 import { updateAgentState, isAgentInitialized } from './agentPlayer.js';
 
 // Module state - private to this module
@@ -66,6 +66,8 @@ export const setupEventHandlers = (socket: Socket) => {
   socket.on('room:updated', (room) => {
     // eslint-disable-next-line no-console, no-undef
     console.log(`[MCP Agent ${currentConfig?.name}] Room updated:`, room.code);
+    // eslint-disable-next-line no-console, no-undef
+    console.log(`[MCP Agent ${currentConfig?.name}] Room:updated has currentRound:`, !!room.currentRound);
     updateRoomState(room);
     
     // Update agent player state if agent is initialized
@@ -78,12 +80,45 @@ export const setupEventHandlers = (socket: Socket) => {
   socket.on('question:answered', (data) => {
     // eslint-disable-next-line no-console, no-undef
     console.log(`[MCP Agent ${currentConfig?.name}] Question answered:`, data.questionEntry?.answer);
+    
+    // Update room state from question:answered event (this has the complete room state with question log)
+    if (data.room) {
+      // eslint-disable-next-line no-console, no-undef
+      console.log(`[MCP Agent ${currentConfig?.name}] Updating room state from question:answered event`);
+      updateRoomState(data.room);
+    }
   });
 
   // Turn events
   socket.on('turn:advanced', (data) => {
     // eslint-disable-next-line no-console, no-undef
     console.log(`[MCP Agent ${currentConfig?.name}] Turn advanced to:`, data.currentTurnPlayer?.name);
+    // eslint-disable-next-line no-console, no-undef
+    console.log(`[MCP Agent ${currentConfig?.name}] Turn:advanced room data available:`, !!data.room);
+    // eslint-disable-next-line no-console, no-undef
+    console.log(`[MCP Agent ${currentConfig?.name}] Turn:advanced has currentRound:`, !!data.room?.currentRound);
+    // eslint-disable-next-line no-console, no-undef
+    console.log(`[MCP Agent ${currentConfig?.name}] Agent initialized:`, isAgentInitialized());
+    
+    // Use turn:advanced as a trigger to check if it's agent's turn
+    // But use the stored room state (updated from question:answered events) instead of data.room
+    if (isAgentInitialized()) {
+      // eslint-disable-next-line no-console, no-undef
+      console.log(`[MCP Agent ${currentConfig?.name}] Turn advanced - checking agent turn using stored room state`);
+      
+      // Get the complete room state from storage and check if it's agent's turn
+      const storedRoomState = getCurrentRoomState();
+      
+      if (storedRoomState) {
+        // eslint-disable-next-line no-console, no-undef
+        console.log(`[MCP Agent ${currentConfig?.name}] Using stored room state with complete data`);
+        updateAgentState(storedRoomState);
+      } else {
+        // eslint-disable-next-line no-console, no-undef
+        console.log(`[MCP Agent ${currentConfig?.name}] No stored room state available, using event data`);
+        updateAgentState(data.room);
+      }
+    }
   });
 
   // Round events

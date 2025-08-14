@@ -124,6 +124,11 @@ export const updateRoomState = (roomState: ExtendedRoomState) => {
   currentRoomState = roomState;
 };
 
+// Get current room state (for AI agent to access complete room data)
+export const getCurrentRoomState = () => {
+  return currentRoomState;
+};
+
 // Get current game state
 export const getGameState = async (args: GetGameStateArgs): Promise<GameStateResult> => {
   const socket = getSocket();

@@ -27,6 +27,7 @@ export type AgentPlayerState = {
   playerId?: string;
   isMyTurn: boolean;
   gameState?: GameStateAnalysis;
+  isProcessingTurn?: boolean; // Prevent duplicate turn processing
 };
 
 // Module state
@@ -53,6 +54,7 @@ export const initializeAgentPlayer = (config: AgentPlayerConfig) => {
     config: updatedConfig,
     personality,
     isMyTurn: false,
+    isProcessingTurn: false,
   };
   
   console.log(`[Agent ${aiName}] Initialized with ${personality.name} personality`);
@@ -63,9 +65,18 @@ export const initializeAgentPlayer = (config: AgentPlayerConfig) => {
 const convertRoomToGameState = (roomState: ExtendedRoomState): GameStateAnalysis => {
   const questionsAsked: QuestionHistoryEntry[] = [];
   
+  // Debug: Log the room state structure
+  console.log(`[Agent] Room state structure:`, {
+    hasCurrentRound: !!roomState.currentRound,
+    hasQuestionLog: !!roomState.currentRound?.questionLog,
+    questionLogLength: roomState.currentRound?.questionLog?.length || 0,
+    questionLogEntries: roomState.currentRound?.questionLog || 'undefined'
+  });
+  
   // Extract question history from room state
   if (roomState.currentRound?.questionLog) {
     for (const entry of roomState.currentRound.questionLog) {
+      console.log(`[Agent] Processing question log entry:`, entry);
       if (entry.answer === 'yes' || entry.answer === 'no' || 
           entry.answer === 'unknown' || entry.answer === 'irrelevant') {
         questionsAsked.push({
@@ -75,6 +86,8 @@ const convertRoomToGameState = (roomState: ExtendedRoomState): GameStateAnalysis
         });
       }
     }
+  } else {
+    console.log(`[Agent] No question log found in room state`);
   }
   
   // Find current turn player name
@@ -99,24 +112,31 @@ export const joinGameAsAgent = async () => {
   
   const { config } = currentAgentState;
   
-  console.log(`[Agent ${config.agentName}] Joining room ${config.roomCode}...`);
-  
-  const result = await joinRoom({
-    roomCode: config.roomCode,
-    agentName: config.agentName,
-    avatar: config.avatar,
-  });
-  
-  if (!result.success) {
-    throw new Error(`Failed to join room: ${result.error}`);
+  try {
+    console.log(`[Agent ${config.agentName}] Joining room ${config.roomCode}...`);
+    
+    const result = await joinRoom({
+      roomCode: config.roomCode,
+      agentName: config.agentName,
+      avatar: config.avatar,
+    });
+    
+    if (!result.success) {
+      throw new Error(`Failed to join room: ${result.error}`);
+    }
+    
+    if (result.playerId) {
+      currentAgentState.playerId = result.playerId;
+    }
+    console.log(`[Agent ${config.agentName}] Successfully joined room`);
+    
+    return result;
+    
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown connection error';
+    console.error(`[Agent ${config.agentName}] Failed to join room:`, errorMessage);
+    throw new Error(`Agent connection failed: ${errorMessage}`);
   }
-  
-  if (result.playerId) {
-    currentAgentState.playerId = result.playerId;
-  }
-  console.log(`[Agent ${config.agentName}] Successfully joined room`);
-  
-  return result;
 };
 
 // Take a turn - decide whether to ask question or make guess
@@ -172,9 +192,12 @@ export const takeTurn = async () => {
   
   // Pick next question based on what hasn't been asked
   const askedQuestions = gameState.questionsAsked.map((q) => q.question.toLowerCase());
+  console.log(`[Agent ${currentAgentState.config.agentName}] Asked questions:`, askedQuestions);
+  
   const availableQuestions = simpleQuestions.filter(
     (q) => !askedQuestions.includes(q.toLowerCase()),
   );
+  console.log(`[Agent ${currentAgentState.config.agentName}] Available questions:`, availableQuestions);
   
   if (availableQuestions.length === 0) {
     throw new Error('No more questions available');
@@ -205,8 +228,11 @@ export const takeTurn = async () => {
 // Update agent state when room state changes
 export const updateAgentState = (roomState: ExtendedRoomState) => {
   if (!currentAgentState) {
+    console.warn('[Agent] Cannot update state: Agent not initialized');
     return;
   }
+  
+  try {
   
   // Update room ID
   currentAgentState.roomId = roomState.id;
@@ -219,8 +245,11 @@ export const updateAgentState = (roomState: ExtendedRoomState) => {
     : undefined;
   currentAgentState.isMyTurn = currentTurnPlayer === agentName;
   
-  if (currentAgentState.isMyTurn) {
+  if (currentAgentState.isMyTurn && !currentAgentState.isProcessingTurn) {
     console.log(`[Agent ${agentName}] It's my turn!`);
+    
+    // Mark as processing to prevent duplicate turns
+    currentAgentState.isProcessingTurn = true;
     
     // Add natural delay before AI takes turn, adjusted by personality
     const personality = currentAgentState.personality;
@@ -240,11 +269,25 @@ export const updateAgentState = (roomState: ExtendedRoomState) => {
     
     console.log(`[Agent ${agentName}] Thinking for ${(totalDelay / 1000).toFixed(1)} seconds...`);
     
-    setTimeout(() => {
-      takeTurn().catch((error) => {
-        console.error(`[Agent ${agentName}] Error taking turn:`, error);
-      });
+    setTimeout(async () => {
+      try {
+        await takeTurn();
+      } catch (error) {
+        console.error(`[Agent ${agentName}] Error taking turn:`, error instanceof Error ? error.message : 'Unknown error');
+      } finally {
+        // Reset processing flag after turn attempt
+        if (currentAgentState) {
+          currentAgentState.isProcessingTurn = false;
+        }
+      }
     }, totalDelay);
+  } else if (currentAgentState.isMyTurn && currentAgentState.isProcessingTurn) {
+    console.log(`[Agent ${agentName}] Already processing my turn, skipping duplicate`);
+  }
+  
+  } catch (error) {
+    console.error('[Agent] Error updating agent state:', error instanceof Error ? error.message : 'Unknown error');
+    // Continue execution - don't let state update errors break the agent
   }
 };
 

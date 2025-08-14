@@ -24,15 +24,15 @@ const start = async () => {
     
     fastify.log.info('Socket.IO server initialized');
     
+    // Initialize socket service and handle connections BEFORE starting server
+    const socketService = new SocketService(io, fastify.log);
+    io.on('connection', (socket) => socketService.handleConnection(socket));
+    
+    fastify.log.info('Socket service initialized');
+    
     await fastify.listen({ port: 3000 });
     fastify.log.info('Server listening on http://localhost:3000');
-    
     fastify.log.info('Socket.IO server started');
-    
-    // Initialize socket service and handle connections
-    const socketService = new SocketService(io, fastify.log);
-    
-    io.on('connection', (socket) => socketService.handleConnection(socket));
   } catch (err) {
     fastify.log.error(err);
 
