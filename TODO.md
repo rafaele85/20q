@@ -213,16 +213,16 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] Add player dropdown menu (top right) with quit option
 - [x] Style host vs. non-host waiting states
 
-### 🚧 Iteration 26: Enhanced Game UI Layout
+### ✅ Iteration 26: Enhanced Game UI Layout
 **Goal**: Implement target game UI with avatars, turn indicators, and improved layout
 **Acceptance Criteria**: Match design spec for active round interface
 - [x] Add left sidebar with player avatars and turn highlighting
 - [x] Move current turn indicator to top
 - [x] Improve question history styling (center, scrollable)
 - [x] Move question input to bottom with multi-line text area
-- [ ] Better style of question input box (make multiline, more pronounced and distinguishable)
-- [ ] Make question history in reverse order (newest at the top)
-- [ ] Show questions immediately upon submission with spinner until answered (frontend and backend changes)
+- [x] Better style of question input box (make multiline, more pronounced and distinguishable)
+- [x] Make question history in reverse order (newest at the top)
+- [x] Show questions immediately upon submission with spinner until answered (frontend and backend changes)
 
 ### ✅ Iteration 27: Win/Lose Modal System
 **Goal**: Replace simple messages with animated modal popups for win/lose scenarios

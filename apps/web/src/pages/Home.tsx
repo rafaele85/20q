@@ -7,7 +7,8 @@ import type {
 import * as socketService from '../lib/socket';
 import { RoomPanel } from '../components/RoomPanel';
 import { Header } from '../components/Header';
-import { GameResultModal } from '../components/GameResultModal';
+import { WinModal } from '../components/WinModal';
+import { LoseModal } from '../components/LoseModal';
 import { MainContent } from '../components/MainContent';
 import { LeftSidebar } from '../components/LeftSidebar';
 import { TopRightDropdown } from '../components/TopRightDropdown';
@@ -184,9 +185,18 @@ const Home = () => {
         </div>
       </div>
 
-      <GameResultModal 
-        gameResult={gameResult}
-        onClose={handleCloseGameResult}
+      <WinModal
+        isOpen={gameResult?.type === 'win'}
+        secretWord={gameResult?.secretWord || ''}
+        winnerName={gameResult?.winner || ''}
+        isCurrentPlayerWinner={gameResult?.winner === userService.getCurrentUserName(currentRoom)}
+        onContinue={handleCloseGameResult}
+      />
+      
+      <LoseModal
+        isOpen={gameResult?.type === 'lose'}
+        secretWord={gameResult?.secretWord || ''}
+        onContinue={handleCloseGameResult}
       />
     </div>
   );

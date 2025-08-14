@@ -25,3 +25,8 @@ export const isCurrentUser = (playerId: string) => {
   const mySocketId = socketService.getSocket()?.id;
   return playerId === mySocketId;
 };
+
+export const getCurrentUserName = (room: ExtendedRoomState | null) => {
+  const currentUser = getCurrentUser(room);
+  return currentUser?.name || '';
+};
