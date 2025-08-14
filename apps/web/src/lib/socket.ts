@@ -47,6 +47,11 @@ const setupEventListeners = () => {
     }
   });
 
+  socket.on('room:updated', (room) => {
+    console.log('🔄 FRONTEND: Room updated:', room.code);
+    callbacks.onRoomUpdate?.(room);
+  });
+
   socket.on('room:status_changed', (data) => {
     console.log('🔄 FRONTEND: Room status changed to:', data.status, 'Room:', data.room.code);
     callbacks.onRoomUpdate?.(data.room);

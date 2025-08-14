@@ -127,6 +127,28 @@ export class GameService {
       currentTurnPlayer,
     };
   }
+
+  updateQuestionAndAdvanceTurn({
+    roomId,
+    questionId,
+    answer,
+  }: {
+    roomId: string;
+    questionId: string;
+    answer: 'yes' | 'no' | 'unknown' | 'irrelevant';
+  }) {
+    // Update the existing question with the answer
+    const questionEntry = questionService.updateQuestionAnswer(roomId, questionId, answer);
+
+    // Advance to next player's turn
+    const { room: updatedRoom, currentTurnPlayer } = playerService.advanceTurn(roomId);
+
+    return {
+      questionEntry,
+      room: updatedRoom,
+      currentTurnPlayer,
+    };
+  }
 }
 
 export const gameService = new GameService();

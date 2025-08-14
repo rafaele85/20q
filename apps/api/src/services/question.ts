@@ -4,7 +4,7 @@ import { roomService } from './room.js';
 export class QuestionService {
   addQuestionToRound(roomId: string, questionData: {
     question: string;
-    answer: 'yes' | 'no' | 'unknown' | 'irrelevant';
+    answer: 'yes' | 'no' | 'unknown' | 'irrelevant' | '';
     playerId: string;
     timestamp: string;
   }) {
@@ -36,6 +36,42 @@ export class QuestionService {
     roomService.updateRoom(roomId, { currentRound: updatedRound });
     
     return questionEntry;
+  }
+
+  updateQuestionAnswer(roomId: string, questionId: string, answer: 'yes' | 'no' | 'unknown' | 'irrelevant') {
+    const room = roomService.getRoomById(roomId);
+    
+    if (!room || !room.currentRound) {
+      throw new Error('No active round to update question in');
+    }
+
+    const questionIndex = room.currentRound.questionLog.findIndex(q => q.id === questionId);
+    if (questionIndex === -1) {
+      throw new Error('Question not found');
+    }
+
+    const updatedQuestionLog = [...room.currentRound.questionLog];
+    const existingQuestion = updatedQuestionLog[questionIndex];
+    
+    if (!existingQuestion) {
+      throw new Error('Question not found in log');
+    }
+
+    const updatedQuestion = {
+      ...existingQuestion,
+      answer,
+    };
+    
+    updatedQuestionLog[questionIndex] = updatedQuestion;
+
+    const updatedRound = {
+      ...room.currentRound,
+      questionLog: updatedQuestionLog,
+    };
+
+    roomService.updateRoom(roomId, { currentRound: updatedRound });
+    
+    return updatedQuestionLog[questionIndex];
   }
 
   getQuestionHistory(roomId: string) {

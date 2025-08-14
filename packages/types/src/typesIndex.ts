@@ -33,7 +33,7 @@ export type ExtendedRoomState = RoomState & {
 export type QuestionAnswer = {
   id: string;
   question: string;
-  answer: 'yes' | 'no' | 'unknown' | 'irrelevant';
+  answer: 'yes' | 'no' | 'unknown' | 'irrelevant' | '';
   note?: string;
   playerId: string;
   playerName: string;
@@ -97,6 +97,7 @@ export const QuestionAnswerSchema = z.object({
     'no',
     'unknown',
     'irrelevant',
+    '',
   ]),
   note: z.string().optional(),
   playerId: z.string(),

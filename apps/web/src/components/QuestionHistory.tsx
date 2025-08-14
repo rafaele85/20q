@@ -18,7 +18,11 @@ export const QuestionHistory = ({ questionLog }: QuestionHistoryProps) => {
           <div key={entry.id} className="text-xs text-gray-200">
             <span className="font-medium">{entry.playerName}:</span>{' '}
             <span className="text-blue-200">{entry.question}</span>{' '}
-            <span className="text-green-200 font-semibold">→ {entry.answer}</span>
+            {entry.answer === '' ? (
+              <PendingQuestionSpinner />
+            ) : (
+              <span className="text-green-200 font-semibold">→ {entry.answer}</span>
+            )}
           </div>
         ))}
       </div>

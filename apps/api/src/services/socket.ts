@@ -300,6 +300,19 @@ export class SocketService {
         return;
       }
 
+      // Add question immediately to question log with empty answer (pending state)
+      const pendingQuestionEntry = questionService.addQuestionToRound(roomId, {
+        question,
+        answer: '', // Empty answer indicates pending
+        playerId: socket.id,
+        timestamp: new Date().toISOString(),
+      });
+
+      // Broadcast updated room with pending question
+      const roomWithPendingQuestion = roomService.getRoomById(roomId);
+      this.logger.info(`📤 Broadcasting pending question to room ${room.code}`);
+      this.io.to(roomId).emit('room:updated', roomWithPendingQuestion);
+
       this.debugLog('🎯 CALLING: gameService.processQuestion() - Starting LLM processing');
       
       const result = await gameService.processQuestion({
@@ -311,12 +324,8 @@ export class SocketService {
       this.debugLog('🎯 COMPLETED: gameService.processQuestion() - LLM processing done');
 
       if (result.type === 'win') {
-        const questionEntry = questionService.addQuestionToRound(roomId, {
-          question,
-          answer: 'yes',
-          playerId: socket.id,
-          timestamp: new Date().toISOString(),
-        });
+        // Update the pending question with the final answer
+        const updatedQuestionEntry = questionService.updateQuestionAnswer(roomId, pendingQuestionEntry.id, 'yes');
 
         // Clear processing status
         roomService.updateRoom(roomId, { processingStatus: 'idle' });
@@ -324,7 +333,7 @@ export class SocketService {
         
         this.debugLog('📡 BROADCASTING: question:answered event (WIN case)');
         this.io.to(roomId).emit('question:answered', {
-          questionEntry,
+          questionEntry: updatedQuestionEntry,
           room: finalRoom,
         });
         
@@ -345,12 +354,8 @@ export class SocketService {
       } 
       
       if (result.type === 'lose') {
-        const questionEntry = questionService.addQuestionToRound(roomId, {
-          question,
-          answer: result.answer,
-          playerId: socket.id,
-          timestamp: new Date().toISOString(),
-        });
+        // Update the pending question with the final answer
+        const updatedQuestionEntry = questionService.updateQuestionAnswer(roomId, pendingQuestionEntry.id, result.answer);
 
         // Clear processing status
         roomService.updateRoom(roomId, { processingStatus: 'idle' });
@@ -358,7 +363,7 @@ export class SocketService {
 
         this.debugLog('📡 BROADCASTING: question:answered event (LOSE case)');
         this.io.to(roomId).emit('question:answered', {
-          questionEntry,
+          questionEntry: updatedQuestionEntry,
           room: finalRoom,
         });
         
@@ -380,11 +385,10 @@ export class SocketService {
         const {
           questionEntry,
           currentTurnPlayer,
-        } = gameService.addQuestionAndAdvanceTurn({
+        } = gameService.updateQuestionAndAdvanceTurn({
           roomId,
-          question,
+          questionId: pendingQuestionEntry.id,
           answer: result.answer,
-          playerId: socket.id,
         });
 
         // Clear processing status
