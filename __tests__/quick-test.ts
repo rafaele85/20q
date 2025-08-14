@@ -1,7 +1,7 @@
 import { config } from 'dotenv';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { validateQuestion, answerQuestion } from '../packages/llm/src/llmIndex.js';
+import { validateQuestion, answerQuestion } from '@20q/llm';
 
 // Get current directory for ES modules
 const __filename = fileURLToPath(import.meta.url);

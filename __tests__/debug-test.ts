@@ -17,7 +17,7 @@ console.log('Model:', process.env.OPENAI_MODEL);
 // Try importing the LLM module
 try {
   console.log('📦 Importing LLM module...');
-  const { validateQuestion } = await import('../packages/llm/src/llmIndex.js');
+  const { validateQuestion } = await import('@20q/llm');
   console.log('✅ LLM module imported successfully');
   
   console.log('🧪 Testing simple validation...');

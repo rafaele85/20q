@@ -34,5 +34,17 @@ export {
   getGameState,
 } from './tools.js';
 
+// Export MCP server functions
+export {
+  createMCPServer,
+  startMCPServer,
+} from './server.js';
+
+// Export services
+export {
+  handleToolsList,
+  handleToolsCall,
+} from './services.js';
+
 // Package version
 export const MCP_VERSION = '0.1.0';
