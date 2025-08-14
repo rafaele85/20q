@@ -1,5 +1,22 @@
 // MCP Agent Framework for 20Q Game
 // Allows LLM agents to join and play 20Q games via Model Context Protocol
 
-// Placeholder for future exports
+// Export types and schemas
+export type {
+  MCPAgentConfig,
+  JoinRoomArgs,
+  AskQuestionArgs,
+  GetGameStateArgs,
+  JoinRoomResult,
+  AskQuestionResult,
+  GameStateResult,
+} from './types.js';
+
+export {
+  JoinRoomArgsSchema,
+  AskQuestionArgsSchema,
+  GetGameStateArgsSchema,
+} from './types.js';
+
+// Package version
 export const MCP_VERSION = '0.1.0';
