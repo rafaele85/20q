@@ -310,10 +310,31 @@ Before building advanced UI, need to implement basic game completion logic.
 ### ✅ Iteration 30: Mixed Human-AI Games
 **Goal**: Enable games with both human players and LLM agents in the same room
 **Acceptance Criteria**: Seamless gameplay experience mixing human and AI participants
-- [ ] Add room settings to allow/configure AI players
-- [ ] Implement turn management for mixed human/AI games
-- [ ] Add UI indicators to distinguish human vs AI players
-- [ ] Balance game difficulty and pacing for mixed gameplay
+
+#### Step 1: AI Naming Convention
+- [ ] Update agent player to use AI-xxx naming format (AI-Sherlock, AI-Maverick, AI-Sage)
+- [ ] Test that AI agents can join rooms with these names
+- [ ] Verify names appear correctly in player lists
+
+#### Step 2: Basic Mixed Room Testing
+- [ ] Create test scenario with 1 human + 1 AI player
+- [ ] Verify turn rotation works between human and AI
+- [ ] Test that AI automatically takes turns when it's their turn
+
+#### Step 3: AI Turn Timing
+- [ ] Add natural delay (2-3 seconds) before AI takes turns
+- [ ] Ensure AI doesn't take turns instantly (feels more natural)
+- [ ] Test turn flow feels smooth for human players
+
+#### Step 4: Multi-AI Testing
+- [ ] Test room with multiple AI players (2-3 AI agents)
+- [ ] Verify turn rotation works with multiple AI personalities
+- [ ] Test mixed scenarios (2 humans + 2 AI, etc.)
+
+#### Step 5: Error Handling & Edge Cases
+- [ ] Handle AI player connection/disconnection gracefully
+- [ ] Test what happens if AI fails to take turn
+- [ ] Ensure game continues properly if AI encounters errors
 
 ## Phase 4: Database & Polish (Iterations 31-39)
 

@@ -32,18 +32,31 @@ export type AgentPlayerState = {
 // Module state
 let currentAgentState: AgentPlayerState | null = null;
 
+// Generate AI name using convention: AI-PersonalityName-UniqueId
+const generateAIName = (personality: AgentPersonality): string => {
+  const uniqueId = Math.random().toString(36).substring(2, 6).toUpperCase();
+  return `AI-${personality.name}-${uniqueId}`;
+};
+
 // Initialize agent player with configuration
 export const initializeAgentPlayer = (config: AgentPlayerConfig) => {
   const personality = getAgentPersonality(config.personality);
   
+  // Override agentName to use AI-xxx format with unique suffix
+  const aiName = generateAIName(personality);
+  const updatedConfig = {
+    ...config,
+    agentName: aiName,
+  };
+  
   currentAgentState = {
-    config,
+    config: updatedConfig,
     personality,
     isMyTurn: false,
   };
   
-  console.log(`[Agent ${config.agentName}] Initialized with ${personality.name} personality`);
-  console.log(`[Agent ${config.agentName}] Style: ${personality.style}, Risk: ${personality.riskTolerance}`);
+  console.log(`[Agent ${aiName}] Initialized with ${personality.name} personality`);
+  console.log(`[Agent ${aiName}] Style: ${personality.style}, Risk: ${personality.riskTolerance}`);
 };
 
 // Convert room state to game state analysis format
