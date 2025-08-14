@@ -30,6 +30,7 @@ export class SocketService {
     socket.on('room:create', (data) => this.handleRoomCreate(socket, data));
     socket.on('room:join', (data) => this.handleRoomJoin(socket, data));
     socket.on('round:start', (data) => this.handleRoundStart(socket, data));
+    socket.on('round:reset', (data) => this.handleRoundReset(socket, data));
     socket.on('question:submit', (data) => this.handleQuestionSubmit(socket, data));
   }
 
@@ -242,6 +243,49 @@ export class SocketService {
       socket.emit('round:started', {
         success: false,
         error: error instanceof Error ? error.message : 'Failed to start round',
+      });
+    }
+  }
+
+  private handleRoundReset(socket: Socket, data: unknown) {
+    try {
+      const { roomId } = data as { roomId?: string };
+      
+      if (!roomId) {
+        socket.emit('round:reset', {
+          success: false,
+          error: 'Room ID is required',
+        });
+        
+        return;
+      }
+
+      const room = roomService.getRoomById(roomId);
+      
+      if (!room) {
+        socket.emit('round:reset', {
+          success: false,
+          error: 'Room not found',
+        });
+        
+        return;
+      }
+
+      // Reset room to lobby state
+      const resetRoom = roomService.resetRoom(roomId);
+      
+      this.logger.info(`Room ${room.code} reset to lobby by ${socket.id}`);
+      
+      // Broadcast to all players in the room
+      this.io.to(roomId).emit('round:reset', {
+        success: true,
+        room: resetRoom,
+      });
+    } catch (error) {
+      this.logger.error(`Error resetting round: ${String(error)}`);
+      socket.emit('round:reset', {
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to reset round',
       });
     }
   }

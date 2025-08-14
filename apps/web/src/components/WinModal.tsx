@@ -18,8 +18,8 @@ export const WinModal = ({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 animate-pulse">
-      <div className="bg-gradient-to-br from-green-600 to-emerald-700 p-8 rounded-2xl shadow-2xl border border-green-400/30 max-w-md w-full mx-4 animate-bounce">
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
+      <div className="bg-gradient-to-br from-green-600 to-emerald-700 p-8 rounded-2xl shadow-2xl border border-green-400/30 max-w-md w-full mx-4">
         <div className="text-center space-y-6">
           <div className="text-6xl mb-4">🎉</div>
           

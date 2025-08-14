@@ -85,6 +85,13 @@ const setupEventListeners = () => {
     callbacks.onRoomUpdate?.(data.room);
     callbacks.onRoundEnded?.(data);
   });
+
+  socket.on('round:reset', (data) => {
+    if (data.success) {
+      console.log('Round reset to lobby');
+      callbacks.onRoomUpdate?.(data.room);
+    }
+  });
 };
 
 export const connect = (newCallbacks?: EventCallbacks) => {
@@ -195,6 +202,26 @@ export const startRound = async (roomId: string) => {
         resolve(response.room);
       } else {
         console.error('Failed to start round:', response.error);
+        reject(new Error(response.error));
+      }
+    });
+  });
+};
+
+export const resetRound = async (roomId: string) => {
+  if (!socket) {
+    throw new Error('Socket not connected');
+  }
+
+  socket.emit('round:reset', { roomId });
+  
+  return new Promise<ExtendedRoomState>((resolve, reject) => {
+    socket?.once('round:reset', (response) => {
+      if (response.success && response.room) {
+        console.log('Round reset to lobby in room:', response.room.code);
+        resolve(response.room);
+      } else {
+        console.error('Failed to reset round:', response.error);
         reject(new Error(response.error));
       }
     });

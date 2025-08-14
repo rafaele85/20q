@@ -136,9 +136,24 @@ const Home = () => {
     return currentRoom.currentRound.turnPlayerId === mySocketId;
   };
 
-  const handleCloseGameResult = () => {
-    setGameResult(null);
+  const handleCloseGameResult = async () => {
+    if (!currentRoom) {
+      setGameResult(null);
+      return;
+    }
+
+    try {
+      // Reset round to lobby state
+      const resetRoom = await socketService.resetRound(currentRoom.id);
+      setCurrentRoom(resetRoom);
+      setGameResult(null);
+    } catch (error) {
+      console.error('Failed to reset round:', error);
+      // Still close the modal even if reset fails
+      setGameResult(null);
+    }
   };
+
 
   const handleQuitGame = () => {
     setCurrentRoom(null);
