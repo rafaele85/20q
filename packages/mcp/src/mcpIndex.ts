@@ -18,5 +18,14 @@ export {
   GetGameStateArgsSchema,
 } from './types.js';
 
+// Export connection functions
+export {
+  connect,
+  disconnect,
+  getSocket,
+  getConfig,
+  isConnected,
+} from './connection.js';
+
 // Package version
 export const MCP_VERSION = '0.1.0';
