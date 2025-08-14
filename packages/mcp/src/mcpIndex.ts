@@ -46,5 +46,17 @@ export {
   handleToolsCall,
 } from './services.js';
 
+// Export agent player functions
+export {
+  initializeAgentPlayer,
+  joinGameAsAgent,
+  takeTurn,
+  updateAgentState,
+  getAgentState,
+  isAgentInitialized,
+  type AgentPlayerConfig,
+  type AgentPlayerState,
+} from './agentPlayer.js';
+
 // Package version
 export const MCP_VERSION = '0.1.0';

@@ -1,6 +1,7 @@
 import { io, type Socket } from 'socket.io-client';
 import type { MCPAgentConfig } from './types.js';
 import { updateRoomState } from './tools.js';
+import { updateAgentState, isAgentInitialized } from './agentPlayer.js';
 
 // Module state - private to this module
 let currentSocket: Socket | null = null;
@@ -66,6 +67,11 @@ export const setupEventHandlers = (socket: Socket) => {
     // eslint-disable-next-line no-console, no-undef
     console.log(`[MCP Agent ${currentConfig?.name}] Room updated:`, room.code);
     updateRoomState(room);
+    
+    // Update agent player state if agent is initialized
+    if (isAgentInitialized()) {
+      updateAgentState(room);
+    }
   });
 
   // Question events
