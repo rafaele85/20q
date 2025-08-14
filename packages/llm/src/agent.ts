@@ -122,3 +122,53 @@ export type StrategicQuestionResult = {
   shouldGuess?: boolean; // true if agent thinks it should make a guess instead
   error?: string;
 };
+
+// Result type for guess decision analysis
+export type GuessDecisionResult = {
+  success: boolean;
+  shouldMakeGuess: boolean;
+  confidence?: number; // 0-1, confidence in making a guess
+  likelyAnswer?: string; // the word the agent thinks it is
+  reasoning?: string;
+  error?: string;
+};
+
+// Calculate if agent should guess based on confidence and risk tolerance
+export const shouldMakeGuess = (
+  confidence: number,
+  personality: AgentPersonality,
+  insights: GameStateInsights,
+): boolean => {
+  // Convert risk tolerance to confidence threshold
+  // Higher risk tolerance = lower confidence threshold needed
+  const confidenceThreshold = 1.0 - personality.riskTolerance;
+  
+  // Adjust threshold based on game phase
+  let adjustedThreshold = confidenceThreshold;
+  
+  if (insights.isLateGame) {
+    // In late game, lower threshold (more willing to guess)
+    adjustedThreshold = confidenceThreshold * 0.7;
+  } else if (insights.isEarlyGame) {
+    // In early game, raise threshold (less willing to guess)
+    adjustedThreshold = Math.min(confidenceThreshold * 1.3, 0.95);
+  }
+  
+  return confidence >= adjustedThreshold;
+};
+
+// Get the confidence threshold for a personality (for reference/debugging)
+export const getConfidenceThreshold = (
+  personality: AgentPersonality,
+  gamePhase: 'early' | 'mid' | 'late' = 'mid',
+): number => {
+  const baseThreshold = 1.0 - personality.riskTolerance;
+  
+  if (gamePhase === 'late') {
+    return baseThreshold * 0.7;
+  } else if (gamePhase === 'early') {
+    return Math.min(baseThreshold * 1.3, 0.95);
+  }
+  
+  return baseThreshold;
+};
