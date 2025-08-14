@@ -276,10 +276,36 @@ Before building advanced UI, need to implement basic game completion logic.
 ### ✅ Iteration 29: LLM Player Agent
 **Goal**: Implement intelligent LLM player that can ask strategic questions and make guesses
 **Acceptance Criteria**: LLM player agent demonstrates human-like gameplay behavior
-- [ ] Create LLM agent that can analyze game state and ask strategic questions
-- [ ] Implement guess detection logic for LLM player decisions
-- [ ] Add agent personality traits and playing styles (aggressive, conservative, etc.)
-- [ ] Connect LLM player to MCP interface for real-time gameplay
+
+#### Step 1: Basic Agent Types and Personalities
+- [ ] Create agent.ts with basic type definitions (GameStateAnalysis, AgentPersonality)
+- [ ] Define 3 agent personalities: Sherlock (analytical), Maverick (aggressive), Sage (conservative)
+- [ ] Add simple personality selection function
+
+#### Step 2: Game State Analysis
+- [ ] Implement analyzeGameState() function to extract insights from question history
+- [ ] Add helper functions to count yes/no/unknown answers
+- [ ] Create game phase detection (early/mid/late game)
+
+#### Step 3: Strategic Question Generation
+- [ ] Create strategicQuestion.prompt.txt for LLM prompting
+- [ ] Implement generateStrategicQuestion() function
+- [ ] Add basic error handling and JSON response parsing
+
+#### Step 4: Guess Decision Logic
+- [ ] Create guessDecision.prompt.txt for decision-making
+- [ ] Implement analyzeGuessDecision() function
+- [ ] Add confidence thresholds based on personality
+
+#### Step 5: Agent Integration
+- [ ] Export agent functions from llmIndex.ts
+- [ ] Create simple test script to verify agent functionality
+- [ ] Test with mock game state data
+
+#### Step 6: MCP Connection
+- [ ] Create agentPlayer.ts that connects agent to MCP tools
+- [ ] Implement turn-based decision making (ask question vs make guess)
+- [ ] Add agent-specific logging and behavior
 
 ### ✅ Iteration 30: Mixed Human-AI Games
 **Goal**: Enable games with both human players and LLM agents in the same room
