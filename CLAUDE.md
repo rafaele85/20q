@@ -252,9 +252,11 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 25 - Enhanced Lobby UI & Navigation Flow
-**Current Iteration**: 26 - Enhanced Game UI Layout (3 remaining tasks)
+**Completed**: Iteration 27 - Win/Lose Modal System with lobby return functionality
+**Current Iteration**: 28 - MCP Agent Framework (Ready to start Step 1)
 **Blockers**: None
+
+**MCP Documentation**: See `MCP_ARCHITECTURE.md` for comprehensive research and implementation plan
 
 ### Recent Changes
 - **Iteration 1**: Set up npm workspaces monorepo with root package.json, TypeScript base config, and folder structure

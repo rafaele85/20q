@@ -1,0 +1,35 @@
+{
+  "name": "@20q/mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/mcpIndex.js",
+  "types": "dist/mcpIndex.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/mcpIndex.js",
+      "types": "./dist/mcpIndex.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"No tests yet\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@20q/types": "*",
+    "socket.io-client": "^4.8.1",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@20q/config": "*",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
