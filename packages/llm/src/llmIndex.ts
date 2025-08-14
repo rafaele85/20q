@@ -13,3 +13,19 @@ export {
   type GameMasterResponse, 
   type AnswerQuestionResult, 
 } from './gamemaster.js';
+
+export {
+  getAgentPersonality,
+  analyzeGameState,
+  getYesAnswers,
+  getNoAnswers,
+  shouldMakeGuess,
+  getConfidenceThreshold,
+  AGENT_PERSONALITIES,
+  type QuestionHistoryEntry,
+  type GameStateAnalysis,
+  type AgentPersonality,
+  type GameStateInsights,
+  type StrategicQuestionResult,
+  type GuessDecisionResult,
+} from './agent.js';
