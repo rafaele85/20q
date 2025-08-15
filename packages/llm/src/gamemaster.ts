@@ -1,4 +1,4 @@
-import { openAIAdaptor } from './adaptors/openAIAdaptor.js';
+import { getLLMAdapter } from './utils/adapterSelector.js';
 import { loadPrompt } from './utils/promptLoader.js';
 
 export type GameMasterResponse = {
@@ -15,7 +15,7 @@ export type AnswerQuestionResult = {
 const debugLog = (message: string) => {
   const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
   
-  // eslint-disable-next-line no-console, no-undef
+  // eslint-disable-next-line no-console
   console.log(`[${timestamp}] ${message}`);
 };
 
@@ -33,9 +33,10 @@ export async function answerQuestion(
       .replace('{secretWord}', secretWord)
       .replace('{question}', question);
 
-    const response = await openAIAdaptor.generateCompletion({
+    const adapter = getLLMAdapter();
+    const response = await adapter.generateCompletion({
       prompt,
-      model: openAIAdaptor.getDefaultModel(),
+      model: adapter.getDefaultModel(),
     });
 
     debugLog('🧠 LLM COMPLETE: Question answering response received');

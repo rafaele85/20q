@@ -8,7 +8,7 @@ let client: OpenAI | null = null;
 
 const getClient = (): OpenAI => {
   if (!client) {
-    // eslint-disable-next-line no-process-env, no-undef, dot-notation
+    // eslint-disable-next-line no-process-env, dot-notation
     client = new OpenAI({ apiKey: process.env['OPENAI_API_KEY'] });
   }
 
@@ -17,7 +17,7 @@ const getClient = (): OpenAI => {
 
 // Get model from environment or use default
 const getModel = (): string => {
-  // eslint-disable-next-line no-process-env, no-undef, dot-notation
+  // eslint-disable-next-line no-process-env, dot-notation
   return process.env['OPENAI_MODEL'] || 'gpt-5';
 };
 
@@ -81,7 +81,7 @@ const generateCompletion = async (request: LLMRequest): Promise<LLMResult> => {
 const getDefaultModel = (): string => getModel();
 
 const isConfigured = (): boolean => {
-  // eslint-disable-next-line no-process-env, no-undef, dot-notation
+  // eslint-disable-next-line no-process-env, dot-notation
   return Boolean(process.env['OPENAI_API_KEY']);
 };
 

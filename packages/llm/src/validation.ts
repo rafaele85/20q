@@ -1,4 +1,4 @@
-import { openAIAdaptor } from './adaptors/openAIAdaptor.js';
+import { getLLMAdapter } from './utils/adapterSelector.js';
 import { loadPrompt } from './utils/promptLoader.js';
 
 export type QuestionValidationResult = {
@@ -10,7 +10,7 @@ export type QuestionValidationResult = {
 const debugLog = (message: string) => {
   const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
   
-  // eslint-disable-next-line no-console, no-undef
+  // eslint-disable-next-line no-console
   console.log(`[${timestamp}] ${message}`);
 };
 
@@ -48,9 +48,10 @@ export const validateQuestion = async (question: string): Promise<QuestionValida
     // Replace placeholder with actual question
     const prompt = promptTemplate.replace('{question}', normalizedQuestion);
 
-    const result = await openAIAdaptor.generateCompletion({
+    const adapter = getLLMAdapter();
+    const result = await adapter.generateCompletion({
       prompt,
-      model: openAIAdaptor.getDefaultModel(),
+      model: adapter.getDefaultModel(),
     });
 
     debugLog('🧠 LLM COMPLETE: Question validation response received');
