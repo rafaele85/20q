@@ -1,4 +1,5 @@
 import { getSocket } from './connection.js';
+import { getCurrentRoom } from './agentPlayer.js';
 import type {
   JoinRoomArgs,
   JoinRoomResult,
@@ -15,6 +16,7 @@ const QUESTION_TIMEOUT = 30000; // 30 seconds
 // ✅ Copy frontend submitQuestion exactly
 export const submitQuestion = async (roomId: string, questionText: string) => {
   const socket = getSocket();
+  
   if (!socket) {
     throw new Error('Socket not connected');
   }
@@ -26,7 +28,6 @@ export const submitQuestion = async (roomId: string, questionText: string) => {
   });
 
   // ✅ Simple Promise like frontend (no complex timeout handling for now)
-  console.log(`[Agent Tools] Question submitted: "${questionText}"`);
 };
 
 // Join a game room as an MCP agent
@@ -41,7 +42,6 @@ error: 'Not connected to server',
   }
 
   const joinPromise = new Promise<JoinRoomResult>((resolve) => {
-    // eslint-disable-next-line no-undef
     const timeout = setTimeout(() => {
       resolve({
  success: false,
@@ -50,7 +50,6 @@ error: 'Join room timeout after 10 seconds',
     }, JOIN_ROOM_TIMEOUT);
 
     socket.once('room:joined', (response) => {
-      // eslint-disable-next-line no-undef
       clearTimeout(timeout);
       
       if (response.success) {
@@ -88,7 +87,6 @@ error: 'Not connected to server',
   }
 
   const questionPromise = new Promise<AskQuestionResult>((resolve) => {
-    // eslint-disable-next-line no-undef
     const timeout = setTimeout(() => {
       resolve({
  success: false,
@@ -97,7 +95,6 @@ error: 'Question submission timeout after 30 seconds',
     }, QUESTION_TIMEOUT); // Longer timeout for LLM processing
 
     socket.once('question:answered', (response) => {
-      // eslint-disable-next-line no-undef
       clearTimeout(timeout);
       resolve({
         success: true,
@@ -106,7 +103,6 @@ error: 'Question submission timeout after 30 seconds',
     });
 
     socket.once('question:validation_error', (response) => {
-      // eslint-disable-next-line no-undef
       clearTimeout(timeout);
       resolve({
         success: false,
@@ -115,7 +111,6 @@ error: 'Question submission timeout after 30 seconds',
     });
 
     socket.once('question:error', (response) => {
-      // eslint-disable-next-line no-undef
       clearTimeout(timeout);
       resolve({
         success: false,
@@ -136,8 +131,6 @@ error: 'Question submission timeout after 30 seconds',
 
 // Get current game state - simplified since we have direct access now
 export const getGameState = async (args: GetGameStateArgs): Promise<GameStateResult> => {
-  // Import here to avoid circular dependency
-  const { getCurrentRoom } = await import('./agentPlayer.js');
   const currentRoom = getCurrentRoom();
   
   if (!currentRoom || currentRoom.id !== args.roomId) {

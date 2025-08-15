@@ -4,8 +4,12 @@ import {
   getAgentPersonality,
   type AgentPersonality,
 } from '@20q/llm';
-import { submitQuestion } from './tools.js';
-import type { ExtendedRoomState, QuestionAnswer, Player } from '@20q/types';
+import { submitQuestion, joinRoom } from './tools.js';
+import type {
+  ExtendedRoomState,
+  QuestionAnswer,
+  Player,
+} from '@20q/types';
 
 // Agent player configuration
 export type AgentPlayerConfig = {
@@ -25,7 +29,13 @@ let turnIsMade: boolean = false;
 
 // Generate AI name using convention: AI-PersonalityName-UniqueId
 const generateAIName = (personality: AgentPersonality): string => {
-  const uniqueId = Math.random().toString(36).substring(2, 6).toUpperCase();
+  const BASE = 36;
+  const START_INDEX = 2;
+  const END_INDEX = 6;
+  const uniqueId = Math.random()
+    .toString(BASE)
+    .substring(START_INDEX, END_INDEX)
+    .toUpperCase();
 
   return `AI-${personality.name}-${uniqueId}`;
 };
@@ -33,12 +43,10 @@ const generateAIName = (personality: AgentPersonality): string => {
 // ✅ Copy frontend's simple state setters
 export const setCurrentRoom = (room: ExtendedRoomState) => {
   currentRoom = room;
-  console.log(`[Agent] Room updated: ${room.code}, Round status: ${room.roundStatus}`);
 };
 
 export const setMySocketId = (socketId: string) => {
   mySocketId = socketId;
-  console.log(`[Agent] Socket ID set: ${socketId}`);
 };
 
 export const getCurrentRoom = () => currentRoom;
@@ -57,8 +65,7 @@ export const initializeAgentPlayer = (config: AgentPlayerConfig) => {
   agentConfig = updatedConfig;
   agentPersonality = personality;
   
-  console.log(`[Agent ${aiName}] Initialized with ${personality.name} personality`);
-  console.log(`[Agent ${aiName}] Style: ${personality.style}, Risk: ${personality.riskTolerance}`);
+  // Agent initialized with personality
 };
 
 // ✅ Copy frontend turn detection exactly
@@ -112,10 +119,9 @@ export const joinGameAsAgent = async () => {
   }
   
   try {
-    console.log(`[Agent ${agentConfig.agentName}] Joining room ${agentConfig.roomCode}...`);
+    // Joining room as agent
     
-    // Import here to avoid circular dependency
-    const { joinRoom } = await import('./tools.js');
+    // Use static import
     
     const result = await joinRoom({
       roomCode: agentConfig.roomCode,
@@ -127,14 +133,13 @@ export const joinGameAsAgent = async () => {
       throw new Error(`Failed to join room: ${result.error}`);
     }
     
-    console.log(`[Agent ${agentConfig.agentName}] Successfully joined room`);
+    // Successfully joined room
     
     return result;
-    
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown connection error';
 
-    console.error(`[Agent ${agentConfig.agentName}] Failed to join room:`, errorMessage);
+    // Failed to join room
 
     throw new Error(`Agent connection failed: ${errorMessage}`);
   }
@@ -168,101 +173,78 @@ export const checkIfMyTurn = () => {
   if (!canTakeAction()) {
     // ✅ EXACT same condition check as frontend
     if (isMyTurn() && currentRoom?.processingStatus === 'processing-question') {
-      console.log('[Agent] My turn but processing question - waiting...');
+      // My turn but processing question - waiting
     }
 
     return; // Cannot take action, do nothing
   }
 
   if (!agentConfig) {
-    console.log('[Agent] Cannot take turn - not initialized');
-
     return;
   }
 
   // Check if turn is already made to prevent duplicate questions
   if (turnIsMade) {
-    console.log(`[Agent ${agentConfig.agentName}] Turn already made, skipping...`);
-
     return;
   }
 
-  console.log(`[Agent ${agentConfig.agentName}] It's my turn and ready! Taking turn...`);
-  
   // Add natural delay with personality-based timing
-  const personalityDelay = agentPersonality?.style === 'aggressive' ? 1500 : 
-                          agentPersonality?.style === 'conservative' ? 3000 : 2500;
-  const randomDelay = Math.random() * 1000;
+  const AGGRESSIVE_DELAY = 1500;
+  const CONSERVATIVE_DELAY = 3000;
+  const DEFAULT_DELAY = 2500;
+  const RANDOM_MAX = 1000;
+  const personalityDelay = agentPersonality?.style === 'aggressive' ? AGGRESSIVE_DELAY : 
+                          agentPersonality?.style === 'conservative' ? CONSERVATIVE_DELAY : DEFAULT_DELAY;
+  const randomDelay = Math.random() * RANDOM_MAX;
   const totalDelay = personalityDelay + randomDelay;
   
-  console.log(`[Agent ${agentConfig.agentName}] Thinking for ${(totalDelay / 1000).toFixed(1)} seconds...`);
-  
-  setTimeout(() => {
-    takeTurn();
+  void setTimeout(() => {
+    void takeTurn();
   }, totalDelay);
 };
 
 export const takeTurn = async () => {
   // ✅ Use EXACT same condition as frontend
   if (!canTakeAction() || !agentConfig) {
-    console.log('[Agent] Cannot take turn - conditions not met');
-
     return;
   }
 
   // Set flag to prevent duplicate turns
   turnIsMade = true;
-  console.log(`[Agent ${agentConfig.agentName}] Taking turn...`);
   
   // ✅ Debug room state like the bug report
-  const questionHistory = getQuestionHistory();
-
-  console.log(`[Agent] Room state analysis:`, {
-    hasCurrentRound: !!currentRoom?.currentRound,
-    hasQuestionLog: !!currentRoom?.currentRound?.questionLog,
-    questionLogLength: questionHistory.length,
-    askedQuestions: getAskedQuestions(),
-  });
+  getQuestionHistory();
 
   // ✅ Copy frontend's question selection logic (simplified)
   const availableQuestions = getAvailableQuestions();
 
-  console.log(`[Agent ${agentConfig.agentName}] Available questions:`, availableQuestions);
+  // Available questions for agent
   
   if (availableQuestions.length === 0) {
-    console.log('[Agent] No available questions');
-
     return;
   }
 
-  const question = availableQuestions[0];
+  const [question] = availableQuestions;
 
   if (!question) {
-    console.log('[Agent] No valid question available');
-
     return;
   }
   
-  console.log(`[Agent ${agentConfig.agentName}] Asking: "${question}"`);
+  // Asking question
 
   try {
     // ✅ Copy frontend submitQuestion exactly
     if (currentRoom?.id) {
-      await submitQuestion(currentRoom.id as string, question);
-      console.log(`[Agent ${agentConfig?.agentName}] Question submitted successfully`);
-    } else {
-      console.error(`[Agent ${agentConfig?.agentName}] Cannot submit question - no room ID`);
+      await submitQuestion(currentRoom.id, question);
     }
-  } catch (error) {
-    console.error(`[Agent ${agentConfig?.agentName}] Failed to submit question:`, error);
+  } catch {
+    // Failed to submit question
   }
 };
 
 // ✅ Copy frontend onRoomUpdate pattern exactly  
 export const updateAgentState = (roomState: ExtendedRoomState) => {
   if (!agentConfig) {
-    console.warn('[Agent] Cannot update state: Agent not initialized');
-
     return;
   }
   
@@ -272,7 +254,6 @@ export const updateAgentState = (roomState: ExtendedRoomState) => {
   
   if (wasMyTurn && !isNowMyTurn) {
     turnIsMade = false;
-    console.log('[Agent] Turn ended, resetting turnIsMade flag');
   }
   
   // ✅ EXACT same as frontend: setCurrentRoom(room)

@@ -237,41 +237,41 @@ Before building advanced UI, need to implement basic game completion logic.
 **Acceptance Criteria**: LLM agents can connect via MCP and participate in games as players
 
 #### Step 1: Package Structure Setup
-- [ ] Create packages/mcp directory with package.json and tsconfig.json
-- [ ] Add @modelcontextprotocol/sdk dependency and TypeScript configuration
-- [ ] Create basic index.ts and verify compilation works
-- [ ] Add ESLint configuration extending project standards
+- [x] Create packages/mcp directory with package.json and tsconfig.json
+- [x] Add @modelcontextprotocol/sdk dependency and TypeScript configuration
+- [x] Create basic index.ts and verify compilation works
+- [x] Add ESLint configuration extending project standards
 
 #### Step 2: MCP Type Definitions
-- [ ] Create types.ts with basic MCP agent configuration types
-- [ ] Define tool argument types (JoinRoomArgs, AskQuestionArgs, GetGameStateArgs)
-- [ ] Define tool result types (JoinRoomResult, AskQuestionResult, etc.)
-- [ ] Add Zod validation schemas for all tool arguments
+- [x] Create types.ts with basic MCP agent configuration types
+- [x] Define tool argument types (JoinRoomArgs, AskQuestionArgs, GetGameStateArgs)
+- [x] Define tool result types (JoinRoomResult, AskQuestionResult, etc.)
+- [x] Add Zod validation schemas for all tool arguments
 
 #### Step 3: Socket.IO Connection Module
-- [ ] Create connection.ts with arrow functions for Socket.IO management
-- [ ] Implement connect() and disconnect() functions using module pattern
-- [ ] Add event handler setup for game events (room:joined, question:answered, etc.)
-- [ ] Create getSocket() and getConfig() utility functions
+- [x] Create connection.ts with arrow functions for Socket.IO management
+- [x] Implement connect() and disconnect() functions using module pattern
+- [x] Add event handler setup for game events (room:joined, question:answered, etc.)
+- [x] Create getSocket() and getConfig() utility functions
 
 #### Step 4: MCP Tool Handlers
-- [ ] Create tools.ts with individual tool handler functions
-- [ ] Implement joinRoom() handler that bridges to Socket.IO room:join event
-- [ ] Implement askQuestion() handler that bridges to Socket.IO question:submit event
-- [ ] Implement getGameState() handler that returns current room/round state
-- [ ] Add basic error handling and timeout management
+- [x] Create tools.ts with individual tool handler functions
+- [x] Implement joinRoom() handler that bridges to Socket.IO room:join event
+- [x] Implement askQuestion() handler that bridges to Socket.IO question:submit event
+- [x] Implement getGameState() handler that returns current room/round state
+- [x] Add basic error handling and timeout management
 
 #### Step 5: MCP Server Implementation
-- [ ] Create server.ts with MCP server setup using @modelcontextprotocol/sdk
-- [ ] Register all tool handlers with JSON-RPC 2.0 interface
-- [ ] Add server initialization and connection management
-- [ ] Implement tool dispatch logic with proper validation
+- [x] Create server.ts with MCP server setup using @modelcontextprotocol/sdk
+- [x] Register all tool handlers with JSON-RPC 2.0 interface
+- [x] Add server initialization and connection management
+- [x] Implement tool dispatch logic with proper validation
 
 #### Step 6: Integration Testing
-- [ ] Create simple test script to verify MCP server starts correctly
-- [ ] Test tool registration and JSON-RPC interface
-- [ ] Verify Socket.IO connection to existing game server works
-- [ ] Test basic tool execution (join room, get game state)
+- [x] Create simple test script to verify MCP server starts correctly
+- [x] Test tool registration and JSON-RPC interface
+- [x] Verify Socket.IO connection to existing game server works
+- [x] Test basic tool execution (join room, get game state)
 
 ### ✅ Iteration 29: LLM Player Agent
 **Goal**: Implement intelligent LLM player that can ask strategic questions and make guesses
@@ -478,24 +478,28 @@ Before building advanced UI, need to implement basic game completion logic.
 
 ## Current Status
 **Phase**: Core Game Logic  
-**Completed**: Iteration 27 - Win/Lose Modal System
-**Current Iteration**: 28 - MCP Agent Framework (Ready to start Step 1)
+**Completed**: Iteration 28 - MCP Agent Framework
+**Current Iteration**: 29 - LLM Player Agent (Ready to start Step 1)
 **Blockers**: None
 
 **MCP Documentation**: See `MCP_ARCHITECTURE.md` for comprehensive research and implementation plan
 
 ### Recent Progress
-- ✅ **Iteration 18**: Implemented binary search question logic for efficient word identification
-- ✅ **Iteration 19**: Created LLM package with OpenAI integration, question validation, and secret word generation
-- ✅ **LLM Integration**: Full LLM adapter pattern with modular architecture for OpenAI and future Claude support
-- ✅ **Question Validation**: LLM-powered validation catches invalid questions with clear error messages
-- ✅ **Secret Word Generation**: Dynamic word generation via LLM with proper error handling and fallbacks
+- ✅ **Iteration 27**: Implemented Win/Lose Modal System with lobby return functionality
+- ✅ **Iteration 28**: Complete MCP Agent Framework with JSON-RPC 2.0 server, Socket.IO bridge, agent player intelligence, and comprehensive testing
+- ✅ **MCP Protocol**: Full compliance with Model Context Protocol specification 2025-06-18
+- ✅ **Agent Intelligence**: AI naming convention (AI-Personality-XXXX), personality-based decision making, strategic question selection
+- ✅ **Real-time Integration**: Event handling mirrors frontend patterns, seamless human-AI mixed gameplay support
 
 ### Next Steps Priority
-1. **LLM Optimization - Single Request**: Combine question validation and game master response into single LLM request to reduce latency and cost
-2. **AI Agent Strategic Questions**: Enable MCP agent to submit question history to LLM for intelligent next question generation based on existing knowledge
-3. **Iteration 33**: Answer Animation - Add CSS animations and visual feedback
-4. **Iteration 34**: Room Settings UI - Host game configuration options
+1. **UI Polish - Header Centering**: Center header and description horizontally for better visual balance
+2. **Messenger-Style Question Interface**: Redesign question history and input to resemble chat interface:
+   - Question input box at bottom
+   - Scrollable question history above input
+   - Align current user's questions to the right
+   - Align other users' questions to the left
+3. **LLM Optimization - Single Request**: Combine question validation and game master response into single LLM request to reduce latency and cost
+4. **AI Agent Strategic Questions**: Enable MCP agent to submit question history to LLM for intelligent next question generation based on existing knowledge
 
 ## Game Difficulty Implementation
 - [ ] **Implement game difficulty selection (easy-medium-hard)** which would define how difficult to guess the secret word should be

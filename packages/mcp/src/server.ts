@@ -104,12 +104,7 @@ export const startMCPServer = async (agentConfig: MCPAgentConfig) => {
   // First connect to the 20Q game server
   try {
     await connect(agentConfig);
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`[MCP Server] Connected to game server: ${agentConfig.serverUrl}`);
-  } catch (error) {
-    // eslint-disable-next-line no-console, no-undef
-    console.error('[MCP Server] Failed to connect to game server:', error);
-
+  } catch {
     throw new Error('Failed to connect to game server');
   }
 
@@ -121,7 +116,4 @@ export const startMCPServer = async (agentConfig: MCPAgentConfig) => {
   
   // Connect server to transport
   await server.connect(transport);
-  
-  // eslint-disable-next-line no-console, no-undef
-  console.log(`[MCP Server] 20Q Game Agent server started for ${agentConfig.name}`);
 };
