@@ -52,10 +52,9 @@ export {
   joinGameAsAgent,
   takeTurn,
   updateAgentState,
-  getAgentState,
+  getAgentConfig,
   isAgentInitialized,
   type AgentPlayerConfig,
-  type AgentPlayerState,
 } from './agentPlayer.js';
 
 // Package version

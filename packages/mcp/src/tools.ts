@@ -7,11 +7,27 @@ import type {
   GetGameStateArgs,
   GameStateResult,
 } from './types.js';
-import type { ExtendedRoomState } from '@20q/types';
 
 // Timeout constants
 const JOIN_ROOM_TIMEOUT = 10000; // 10 seconds
 const QUESTION_TIMEOUT = 30000; // 30 seconds
+
+// ✅ Copy frontend submitQuestion exactly
+export const submitQuestion = async (roomId: string, questionText: string) => {
+  const socket = getSocket();
+  if (!socket) {
+    throw new Error('Socket not connected');
+  }
+
+  // ✅ EXACT same emit as frontend
+  socket.emit('question:submit', {
+    roomId,
+    question: questionText,
+  });
+
+  // ✅ Simple Promise like frontend (no complex timeout handling for now)
+  console.log(`[Agent Tools] Question submitted: "${questionText}"`);
+};
 
 // Join a game room as an MCP agent
 export const joinRoom = async (args: JoinRoomArgs): Promise<JoinRoomResult> => {
@@ -116,52 +132,23 @@ error: 'Question submission timeout after 30 seconds',
   return questionPromise;
 };
 
-// Module state for tracking current room
-let currentRoomState: ExtendedRoomState | null = null;
+// ✅ Removed complex room state tracking - using agentPlayer.ts state instead
 
-// Update room state (called internally by connection events)
-export const updateRoomState = (roomState: ExtendedRoomState) => {
-  currentRoomState = roomState;
-};
-
-// Get current room state (for AI agent to access complete room data)
-export const getCurrentRoomState = () => {
-  return currentRoomState;
-};
-
-// Get current game state
+// Get current game state - simplified since we have direct access now
 export const getGameState = async (args: GetGameStateArgs): Promise<GameStateResult> => {
-  const socket = getSocket();
+  // Import here to avoid circular dependency
+  const { getCurrentRoom } = await import('./agentPlayer.js');
+  const currentRoom = getCurrentRoom();
   
-  if (!socket) {
-    return {
- success: false,
-error: 'Not connected to server', 
-};
-  }
-
-  if (!currentRoomState || currentRoomState.id !== args.roomId) {
+  if (!currentRoom || currentRoom.id !== args.roomId) {
     return { 
       success: false, 
       error: 'No game state available for the specified room', 
     };
   }
 
-  // Extract relevant game state information
-  const currentTurnPlayerId = currentRoomState.currentRound?.turnPlayerId;
-  const questionsRemaining = currentRoomState.currentRound?.questionsRemaining;
-  
-  const gameState = {
-    id: currentRoomState.id,
-    code: currentRoomState.code,
-    players: currentRoomState.players || [],
-    ...(currentTurnPlayerId && { currentTurn: currentTurnPlayerId }),
-    ...(questionsRemaining !== undefined && { questionsRemaining }),
-    roundStatus: currentRoomState.roundStatus || 'idle',
-  };
-
   return {
     success: true,
-    roomState: gameState,
+    roomState: currentRoom,
   };
 };

@@ -1,7 +1,6 @@
 import { io, type Socket } from 'socket.io-client';
 import type { MCPAgentConfig } from './types.js';
-import { updateRoomState, getCurrentRoomState } from './tools.js';
-import { updateAgentState, isAgentInitialized } from './agentPlayer.js';
+import { updateAgentState, isAgentInitialized, setMySocketId } from './agentPlayer.js';
 
 // Module state - private to this module
 let currentSocket: Socket | null = null;
@@ -16,10 +15,15 @@ export const connect = async (config: MCPAgentConfig) => {
     });
 
     socket.on('connect', () => {
-      // eslint-disable-next-line no-console, no-undef
       console.log(`[MCP Agent ${config.name}] Connected to game server`);
       currentSocket = socket;
       currentConfig = config;
+      
+      // ✅ Set socket ID like frontend
+      if (socket.id) {
+        setMySocketId(socket.id);
+      }
+      
       setupEventHandlers(socket);
       resolve(socket);
     });
@@ -45,86 +49,95 @@ export const disconnect = () => {
   }
 };
 
-// Setup basic event handlers for game events
+// ✅ Copy frontend setupEventListeners pattern exactly
 export const setupEventHandlers = (socket: Socket) => {
   // Connection events
   socket.on('disconnect', () => {
-    // eslint-disable-next-line no-console, no-undef
     console.log(`[MCP Agent ${currentConfig?.name}] Disconnected from server`);
   });
 
-  // Room events
-  socket.on('room:joined', (data) => {
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`[MCP Agent ${currentConfig?.name}] Joined room:`, data.room?.code);
-    
-    if (data.room) {
-      updateRoomState(data.room);
-    }
-  });
-
-  socket.on('room:updated', (room) => {
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`[MCP Agent ${currentConfig?.name}] Room updated:`, room.code);
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`[MCP Agent ${currentConfig?.name}] Room:updated has currentRound:`, !!room.currentRound);
-    updateRoomState(room);
-    
-    // Update agent player state if agent is initialized
+  // ✅ Copy frontend socket.on pattern exactly - ALL events call updateAgentState
+  socket.on('player:joined', (data) => {
+    console.log(`[MCP Agent ${currentConfig?.name}] Player joined:`, data.player.name);
     if (isAgentInitialized()) {
-      updateAgentState(room);
+      updateAgentState(data.room);
     }
   });
 
-  // Question events
-  socket.on('question:answered', (data) => {
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`[MCP Agent ${currentConfig?.name}] Question answered:`, data.questionEntry?.answer);
-    
-    // Update room state from question:answered event (this has the complete room state with question log)
-    if (data.room) {
-      // eslint-disable-next-line no-console, no-undef
-      console.log(`[MCP Agent ${currentConfig?.name}] Updating room state from question:answered event`);
-      updateRoomState(data.room);
-    }
-  });
-
-  // Turn events
-  socket.on('turn:advanced', (data) => {
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`[MCP Agent ${currentConfig?.name}] Turn advanced to:`, data.currentTurnPlayer?.name);
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`[MCP Agent ${currentConfig?.name}] Turn:advanced room data available:`, !!data.room);
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`[MCP Agent ${currentConfig?.name}] Turn:advanced has currentRound:`, !!data.room?.currentRound);
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`[MCP Agent ${currentConfig?.name}] Agent initialized:`, isAgentInitialized());
-    
-    // Use turn:advanced as a trigger to check if it's agent's turn
-    // But use the stored room state (updated from question:answered events) instead of data.room
+  socket.on('player:left', (data) => {
+    console.log(`[MCP Agent ${currentConfig?.name}] Player left`);
     if (isAgentInitialized()) {
-      // eslint-disable-next-line no-console, no-undef
-      console.log(`[MCP Agent ${currentConfig?.name}] Turn advanced - checking agent turn using stored room state`);
-      
-      // Get the complete room state from storage and check if it's agent's turn
-      const storedRoomState = getCurrentRoomState();
-      
-      if (storedRoomState) {
-        // eslint-disable-next-line no-console, no-undef
-        console.log(`[MCP Agent ${currentConfig?.name}] Using stored room state with complete data`);
-        updateAgentState(storedRoomState);
-      } else {
-        // eslint-disable-next-line no-console, no-undef
-        console.log(`[MCP Agent ${currentConfig?.name}] No stored room state available, using event data`);
+      updateAgentState(data.room);
+    }
+  });
+
+  socket.on('round:started', (data) => {
+    if (data.success) {
+      console.log(`[MCP Agent ${currentConfig?.name}] Round started`);
+      if (isAgentInitialized()) {
         updateAgentState(data.room);
       }
     }
   });
 
-  // Round events
+  socket.on('room:updated', (room) => {
+    console.log(`[MCP Agent ${currentConfig?.name}] Room updated:`, room.code);
+    if (isAgentInitialized()) {
+      updateAgentState(room);
+    }
+  });
+
+  socket.on('room:status_changed', (data) => {
+    console.log(`[MCP Agent ${currentConfig?.name}] Room status changed to:`, data.status);
+    if (isAgentInitialized()) {
+      updateAgentState(data.room);
+    }
+  });
+
+  socket.on('turn:advanced', (data) => {
+    console.log(`[MCP Agent ${currentConfig?.name}] Turn advanced to:`, data.currentTurnPlayer.name);
+    if (isAgentInitialized()) {
+      updateAgentState(data.room);
+    }
+  });
+
+  socket.on('question:answered', (data) => {
+    console.log(`[MCP Agent ${currentConfig?.name}] Question answered:`, data.questionEntry.question, '→', data.questionEntry.answer);
+    if (isAgentInitialized()) {
+      updateAgentState(data.room);
+    }
+  });
+
+  socket.on('question:validation_error', (data) => {
+    console.log(`[MCP Agent ${currentConfig?.name}] Question validation failed:`, data.error, data.issues);
+  });
+
+  socket.on('question:error', (data) => {
+    console.error(`[MCP Agent ${currentConfig?.name}] Question submission error:`, data.error);
+  });
+
   socket.on('round:ended', (data) => {
-    // eslint-disable-next-line no-console, no-undef
-    console.log(`[MCP Agent ${currentConfig?.name}] Round ended:`, data.result);
+    console.log(`[MCP Agent ${currentConfig?.name}] Round ended:`, data.result, 'Secret word:', data.secretWord);
+    if (isAgentInitialized()) {
+      updateAgentState(data.room);
+    }
+  });
+
+  socket.on('round:reset', (data) => {
+    if (data.success) {
+      console.log(`[MCP Agent ${currentConfig?.name}] Round reset to lobby`);
+      if (isAgentInitialized()) {
+        updateAgentState(data.room);
+      }
+    }
+  });
+
+  // ✅ Set socket ID when it becomes available
+  socket.on('room:joined', (data) => {
+    console.log(`[MCP Agent ${currentConfig?.name}] Joined room:`, data.room?.code);
+    if (data.room && isAgentInitialized()) {
+      updateAgentState(data.room);
+    }
   });
 };
 
