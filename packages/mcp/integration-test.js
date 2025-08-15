@@ -13,7 +13,7 @@ import {
 } from './dist/mcpIndex.js';
 
 const GAME_SERVER_URL = 'http://localhost:3000';
-const TEST_ROOM_CODE = 'TEST123'; // This would need to be a real room code
+const TEST_ROOM_CODE = 'COYENC'; // Real room code from user
 const TEST_CONFIG = {
   id: 'test-agent-1',
   name: 'TestAgent',
@@ -69,11 +69,30 @@ const integrationTest = async () => {
       throw new Error('Agent initialization failed');
     }
     
-    // Test 3: Room joining (would fail without real room)
+    // Test 3: Room joining (with real room code)
     console.log('');
-    console.log('3️⃣ Testing room joining capability...');
-    console.log(`   ⚠️  Skipping room join test (requires real room: ${TEST_ROOM_CODE})`);
-    console.log('   ℹ️  Room joining tested in live gameplay scenarios');
+    console.log('3️⃣ Joining game room...');
+    console.log(`   🎮 Attempting to join room: ${TEST_ROOM_CODE}`);
+    
+    try {
+      const joinResult = await joinGameAsAgent();
+      console.log('   ✅ Successfully joined game room!');
+      console.log('   🤖 Agent is now in the game and ready to play');
+      
+      // Keep the agent connected and playing
+      console.log('');
+      console.log('🎯 Agent is now active in the game!');
+      console.log('   - The agent will automatically take turns when it\'s their turn');
+      console.log('   - Using real LLM for strategic question generation');
+      console.log('   - Press Ctrl+C to disconnect the agent');
+      
+      // Keep the process alive
+      await new Promise(() => {}); // Never resolves - keeps agent connected
+      
+    } catch (error) {
+      console.log(`   ❌ Failed to join room: ${error.message}`);
+      console.log('   💡 Make sure the room code is correct and the room exists');
+    }
     
     console.log('');
     console.log('🎉 Integration test completed successfully!');

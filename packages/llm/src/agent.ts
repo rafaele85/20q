@@ -133,6 +133,16 @@ export type GuessDecisionResult = {
   error?: string;
 };
 
+// Combined result type for strategic action (question or guess)
+export type StrategicActionResult = {
+  success: boolean;
+  actionType?: 'question' | 'guess';
+  question?: string; // For both regular questions and "Is it [word]?" guesses
+  reasoning?: string;
+  confidence?: number; // 0-1, confidence in this action
+  error?: string;
+};
+
 // Calculate if agent should guess based on confidence and risk tolerance
 export const shouldMakeGuess = (
   confidence: number,

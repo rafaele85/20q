@@ -1,5 +1,9 @@
 // Agent Launch - Start AI agent with configuration file
+import { config } from 'dotenv';
 import { readFileSync } from 'fs';
+
+// Load environment variables from root .env file
+config();
 import { initializeAgentPlayer, joinGameAsAgent, updateAgentState } from './packages/mcp/dist/agentPlayer.js';
 import { connect } from './packages/mcp/dist/connection.js';
 import type { AgentPlayerConfig } from './packages/mcp/src/agentPlayer.js';

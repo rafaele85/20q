@@ -2,7 +2,9 @@
 
 import {
   getAgentPersonality,
+  generateStrategicAction,
   type AgentPersonality,
+  type GameStateAnalysis,
 } from '@20q/llm';
 import { submitQuestion, joinRoom } from './tools.js';
 import type {
@@ -145,29 +147,6 @@ export const joinGameAsAgent = async () => {
   }
 };
 
-// ✅ Simple question pool for agent
-const getAvailableQuestions = (): string[] => {
-  const simpleQuestions = [
-    'Is it alive?',
-    'Is it man-made?',
-    'Is it bigger than a breadbox?',
-    'Is it something you can hold?',
-    'Is it used indoors?',
-    'Is it electronic?',
-    'Is it food?',
-    'Is it made of metal?',
-    'Is it round?',
-    'Is it apple?', // Simple guess attempt
-  ];
-  
-  // Pick next question based on what hasn't been asked  
-  const askedQuestions = getAskedQuestions();
-  
-  return simpleQuestions.filter(
-    (q) => !askedQuestions.includes(q.toLowerCase()),
-  );
-};
-
 // ✅ Copy frontend turn handling pattern
 export const checkIfMyTurn = () => {
   if (!canTakeAction()) {
@@ -188,19 +167,55 @@ export const checkIfMyTurn = () => {
     return;
   }
 
-  // Add natural delay with personality-based timing
-  const AGGRESSIVE_DELAY = 1500;
-  const CONSERVATIVE_DELAY = 3000;
-  const DEFAULT_DELAY = 2500;
-  const RANDOM_MAX = 1000;
-  const personalityDelay = agentPersonality?.style === 'aggressive' ? AGGRESSIVE_DELAY : 
-                          agentPersonality?.style === 'conservative' ? CONSERVATIVE_DELAY : DEFAULT_DELAY;
-  const randomDelay = Math.random() * RANDOM_MAX;
-  const totalDelay = personalityDelay + randomDelay;
+  // Set flag IMMEDIATELY to prevent multiple scheduled calls
+  turnIsMade = true;
+
+  // Add minimal delay for responsiveness
+  const MIN_DELAY = 500;
+  const MAX_DELAY = 1000;
+  const totalDelay = MIN_DELAY + Math.random() * (MAX_DELAY - MIN_DELAY);
   
   void setTimeout(() => {
     void takeTurn();
   }, totalDelay);
+};
+
+// Build game state analysis for LLM (excluding player names)
+const buildGameStateAnalysis = (): GameStateAnalysis => {
+  const questionHistory = getQuestionHistory();
+  const MAX_QUESTIONS = 20;
+  
+  return {
+    questionsAsked: questionHistory
+      .filter((entry) => entry.answer !== '') // Only include answered questions
+      .map((entry) => ({
+        question: entry.question,
+        answer: entry.answer as 'yes' | 'no' | 'unknown' | 'irrelevant',
+        playerName: '', // Keep field for type compatibility but don't use
+      })),
+    questionsRemaining: MAX_QUESTIONS - questionHistory.length,
+    currentTurnPlayer: '', // Not needed for strategic decisions
+    roundStatus: currentRoom?.roundStatus || 'idle',
+  };
+};
+
+// Get simple fallback question if LLM fails
+const getSimpleFallbackQuestion = (): string => {
+  const simpleQuestions = [
+    'Is it alive?',
+    'Is it man-made?',
+    'Is it bigger than a breadbox?',
+    'Is it something you can hold?',
+    'Is it electronic?',
+    'Is it food?',
+  ];
+  
+  const askedQuestions = getAskedQuestions();
+  const availableQuestions = simpleQuestions.filter(
+    (q) => !askedQuestions.includes(q.toLowerCase()),
+  );
+  
+  return availableQuestions[0] || 'Is it common?';
 };
 
 export const takeTurn = async () => {
@@ -209,36 +224,39 @@ export const takeTurn = async () => {
     return;
   }
 
-  // Set flag to prevent duplicate turns
-  turnIsMade = true;
+  // Flag already set in checkIfMyTurn() to prevent duplicate scheduling
   
-  // ✅ Debug room state like the bug report
-  getQuestionHistory();
-
-  // ✅ Copy frontend's question selection logic (simplified)
-  const availableQuestions = getAvailableQuestions();
-
-  // Available questions for agent
-  
-  if (availableQuestions.length === 0) {
+  if (!agentPersonality) {
     return;
   }
-
-  const [question] = availableQuestions;
-
-  if (!question) {
-    return;
-  }
-  
-  // Asking question
 
   try {
-    // ✅ Copy frontend submitQuestion exactly
+    // Step 1: Build game state analysis for LLM
+    const gameState = buildGameStateAnalysis();
+    
+    // Step 2: Generate strategic action (question or guess)
+    const action = await generateStrategicAction(gameState, agentPersonality);
+    
+    let questionToAsk: string;
+    
+    if (action.success && action.question) {
+      questionToAsk = action.question;
+    } else {
+      // Step 3: Fallback to simple questions if LLM fails
+      questionToAsk = getSimpleFallbackQuestion();
+    }
+
+    // Step 4: Submit the question
     if (currentRoom?.id) {
-      await submitQuestion(currentRoom.id, question);
+      await submitQuestion(currentRoom.id, questionToAsk);
     }
   } catch {
-    // Failed to submit question
+    // Ultimate fallback if everything fails
+    if (currentRoom?.id) {
+      const fallbackQuestion = getSimpleFallbackQuestion();
+      
+      await submitQuestion(currentRoom.id, fallbackQuestion);
+    }
   }
 };
 
@@ -251,6 +269,16 @@ export const updateAgentState = (roomState: ExtendedRoomState) => {
   // Reset turnIsMade flag when it's no longer my turn (same as disabling input box)
   const wasMyTurn = currentRoom?.currentRound?.turnPlayerId === mySocketId;
   const isNowMyTurn = roomState.currentRound?.turnPlayerId === mySocketId;
+  
+  // Debug turn changes
+  if (wasMyTurn !== isNowMyTurn) {
+    const debugLog = (message: string) => {
+      const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+      // eslint-disable-next-line no-console
+      console.log(`[${timestamp}] ${message}`);
+    };
+    debugLog(`🔄 Turn change detected: wasMyTurn=${wasMyTurn}, isNowMyTurn=${isNowMyTurn}`);
+  }
   
   if (wasMyTurn && !isNowMyTurn) {
     turnIsMade = false;

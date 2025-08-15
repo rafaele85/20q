@@ -28,4 +28,7 @@ export {
   type GameStateInsights,
   type StrategicQuestionResult,
   type GuessDecisionResult,
+  type StrategicActionResult,
 } from './agent.js';
+
+export { generateStrategicAction } from './strategicAction.js';

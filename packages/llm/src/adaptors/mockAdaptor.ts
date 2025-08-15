@@ -47,7 +47,57 @@ const generateMockResponse = (request: LLMRequest): string => {
     });
   }
   
-  // Agent strategic question generation (future use)
+  // Agent strategic action generation (combined question/guess decision)
+  if (promptLower.includes('strategic') && (promptLower.includes('action') || promptLower.includes('decide whether'))) {
+    // Count questions asked and analyze context
+    const questionCount = (request.prompt.match(/Q\d+:/g) || []).length;
+    const LATE_GAME_THRESHOLD = 15;
+    const MID_GAME_THRESHOLD = 5;
+    const isLateGame = questionCount >= LATE_GAME_THRESHOLD;
+    const isMidGame = questionCount >= MID_GAME_THRESHOLD;
+    
+    // Check what questions have already been asked to avoid duplicates
+    const askedQuestions = (request.prompt.match(/Q\d+: "(.+?)" →/g) || [])
+      .map(q => q.replace(/Q\d+: "(.+?)" →/, '$1').toLowerCase());
+    
+    // Late game with strong evidence - make a guess
+    if (isLateGame && promptLower.includes('food') && promptLower.includes('fruit')) {
+      return JSON.stringify({
+        actionType: 'guess',
+        question: 'Is it apple?',
+        reasoning: 'Late game with strong evidence pointing to apple: food, fruit, common',
+        confidence: 0.85,
+      });
+    }
+    
+    // Choose different questions based on what's been asked
+    const strategicQuestions = [
+      'Is it alive?',
+      'Is it man-made?', 
+      'Is it bigger than a breadbox?',
+      'Is it electronic?',
+      'Is it food?',
+      'Can you hold it in your hand?'
+    ];
+    
+    // Find first unasked question
+    const availableQuestions = strategicQuestions.filter(q => 
+      !askedQuestions.some(asked => asked.includes(q.toLowerCase().replace('?', '')))
+    );
+    
+    const questionToAsk = availableQuestions[0] || 'Is it common?';
+    
+    return JSON.stringify({
+      actionType: 'question',
+      question: questionToAsk,
+      reasoning: isMidGame ? 
+        'Building on previous answers to narrow down possibilities' : 
+        'Strategic broad category question to start narrowing down possibilities',
+      confidence: 0.8,
+    });
+  }
+  
+  // Legacy support for old strategic question format
   if (promptLower.includes('strategic question') || promptLower.includes('what question should')) {
     return JSON.stringify({
       question: 'Is it alive?',
@@ -57,7 +107,7 @@ const generateMockResponse = (request: LLMRequest): string => {
     });
   }
   
-  // Agent guess decision (future use)
+  // Legacy support for old guess decision format
   if (promptLower.includes('should make a guess') || promptLower.includes('guess decision')) {
     return JSON.stringify({
       shouldMakeGuess: false,
