@@ -172,26 +172,28 @@ const Home = () => {
         <LeftSidebar show={currentRoom !== null} room={currentRoom} />
 
         <div className="flex-1 flex flex-col">
-          <div className="flex justify-between items-start p-6">
-            <div>
+          <div className="relative flex justify-between items-start p-6">
+            <div className="flex-1 flex flex-col items-center">
               <div className="flex items-center mb-2">
-                <h1 className="text-4xl font-bold text-white">20Q Game</h1>
+                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">20Q Game</h1>
                 {connected ? (
-                  <div className="ml-4 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                  <div className="ml-3 md:ml-4 w-2.5 h-2.5 md:w-3 md:h-3 bg-green-500 rounded-full animate-pulse"></div>
                 ) : (
-                  <div className="ml-4 w-3 h-3 bg-red-500 rounded-full"></div>
+                  <div className="ml-3 md:ml-4 w-2.5 h-2.5 md:w-3 md:h-3 bg-red-500 rounded-full"></div>
                 )}
               </div>
-              <p className="text-lg text-gray-200">
+              <p className="text-base md:text-lg lg:text-xl text-gray-200 text-center max-w-md">
                 Challenge the AI Game Master with yes/no questions
               </p>
             </div>
             {currentRoom && userService.getCurrentUserAvatar(currentRoom) && (
-              <TopRightDropdown 
-                show={true} 
-                onQuit={handleQuitGame}
-                userAvatar={userService.getCurrentUserAvatar(currentRoom)!}
-              />
+              <div className="absolute top-6 right-6">
+                <TopRightDropdown 
+                  show={true} 
+                  onQuit={handleQuitGame}
+                  userAvatar={userService.getCurrentUserAvatar(currentRoom)!}
+                />
+              </div>
             )}
           </div>
 
