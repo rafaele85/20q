@@ -492,10 +492,10 @@ Before building advanced UI, need to implement basic game completion logic.
 - ✅ **Secret Word Generation**: Dynamic word generation via LLM with proper error handling and fallbacks
 
 ### Next Steps Priority
-1. **Iteration 20**: Query LLM for answering questions - replace mock responses with real Game Master
-2. **Iteration 21**: Database integration to replace in-memory storage with Prisma
-3. **Iteration 22**: Enhanced UI matching the design specifications 
-4. **LLM Optimization**: Combine question validation and game master response into single request
+1. **LLM Optimization - Single Request**: Combine question validation and game master response into single LLM request to reduce latency and cost
+2. **AI Agent Strategic Questions**: Enable MCP agent to submit question history to LLM for intelligent next question generation based on existing knowledge
+3. **Iteration 33**: Answer Animation - Add CSS animations and visual feedback
+4. **Iteration 34**: Room Settings UI - Host game configuration options
 
 ## Game Difficulty Implementation
 - [ ] **Implement game difficulty selection (easy-medium-hard)** which would define how difficult to guess the secret word should be

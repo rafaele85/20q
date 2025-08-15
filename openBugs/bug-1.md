@@ -4,7 +4,7 @@
 AI agents are asking duplicate questions that have already been asked by human players because they cannot access the question history from the room state.
 
 ## Current Status
-**CRITICAL** - AI agents are unusable in multiplayer games due to question duplication
+**RESOLVED** - Fixed by implementing turnIsMade flag and frontend-identical logic patterns
 
 ## Reproduction Steps
 1. Create a game room with room code (e.g., U27IW6)
@@ -77,5 +77,14 @@ See agent logs showing the room state structure debugging output when agent rece
 - Question duplication breaks game flow  
 - Mixed human-AI gameplay is unusable
 
+## Resolution
+**Fixed in commit 7303cb5** - Implemented turnIsMade flag to prevent duplicate question submissions. Major refactor to copy frontend patterns exactly:
+- Added turnIsMade boolean flag to track turn completion status
+- Refactored agent to use exact frontend logic patterns (ExtendedRoomState, same event handling)
+- Replaced complex convertRoomToGameState() with direct access like frontend
+- Implemented same turn conditions: isMyTurn() && processingStatus !== 'processing-question'
+- Reset turnIsMade flag when turn advances to another player
+- Agent now properly accesses question history and avoids duplicates
+
 ## Priority
-**HIGH** - Core feature blocker for AI agent functionality
+**RESOLVED** - AI agents now work correctly in multiplayer games
