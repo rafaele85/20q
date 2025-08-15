@@ -7,7 +7,7 @@ type MainContentProps = {
 export const MainContent = ({ children }: MainContentProps) => {
   return (
     <div className="flex-1 flex items-center justify-center">
-      <div className="text-center max-w-2xl mx-auto px-6">
+      <div className="w-full max-w-6xl mx-auto px-6">
         {children}
       </div>
     </div>

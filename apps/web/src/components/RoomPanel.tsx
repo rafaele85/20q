@@ -37,7 +37,11 @@ export const RoomPanel = ({
   // JSX variables for cleaner conditional rendering
 
   const gameView = isRoundActive && (
-    <div className="mt-4 space-y-4">
+    <div className="mt-4 flex flex-col h-full space-y-4">
+      {room.currentRound && (
+        <QuestionHistory questionLog={room.currentRound.questionLog} currentRoom={room} />
+      )}
+      
       {isMyTurn() && roomStatus !== 'processing-question' && (
         <div className="p-4 bg-green-600/20 border border-green-400/30 rounded-lg">
           <QuestionForm
@@ -49,10 +53,6 @@ export const RoomPanel = ({
             isProcessing={false}
           />
         </div>
-      )}
-      
-      {room.currentRound && (
-        <QuestionHistory questionLog={room.currentRound.questionLog} />
       )}
     </div>
   );
