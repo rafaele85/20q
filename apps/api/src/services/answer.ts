@@ -22,20 +22,37 @@ export class AnswerService {
     };
   }
 
-  async generateAnswer(secretWord: string, question: string): Promise<'yes' | 'no' | 'unknown' | 'irrelevant'> {
+  async generateAnswer(secretWord: string, question: string): Promise<{ success: boolean; answer?: 'yes' | 'no' | 'unknown' | 'irrelevant'; error?: string; issues?: string[] }> {
     const result = await answerQuestion(secretWord, question);
     
     if (!result.success) {
       const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
       
-      // eslint-disable-next-line no-console, no-undef
+      // eslint-disable-next-line no-console
       console.log(`[${timestamp}] LLM answer generation failed: ${result.error}`);
 
-      // Return 'unknown' if LLM fails
-      return 'unknown';
+      // Check if it's a validation error
+      if ('isValid' in result && result.isValid === false) {
+        const issues = 'issues' in result ? result.issues : [];
+
+        return {
+          success: false,
+          error: result.error || 'Invalid question',
+          issues: Array.isArray(issues) ? issues : [],
+        };
+      }
+
+      // Other LLM error - return unknown
+      return {
+        success: true,
+        answer: 'unknown',
+      };
     }
     
-    return result.result!.answer;
+    return {
+      success: true,
+      answer: result.result!.answer,
+    };
   }
 
   async processAnswerForQuestion({
@@ -58,10 +75,21 @@ export class AnswerService {
     }
 
     // Generate regular answer for non-winning questions
-    const answer = await this.generateAnswer(secretWord!, question);
+    const answerResult = await this.generateAnswer(secretWord!, question);
+    
+    // Check if validation failed
+    if (!answerResult.success) {
+      return {
+        isValidationError: true,
+        error: answerResult.error,
+        issues: answerResult.issues,
+        isWin: false,
+        secretWord: secretWord!,
+      };
+    }
     
     return {
-      answer,
+      answer: answerResult.answer!,
       isWin: false,
       secretWord: secretWord!,
     };

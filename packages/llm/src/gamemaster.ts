@@ -2,14 +2,24 @@ import { getLLMAdapter } from './utils/adapterSelector.js';
 import { loadPrompt } from './utils/promptLoader.js';
 
 export type GameMasterResponse = {
-  answer: 'yes' | 'no' | 'unknown' | 'irrelevant';
-  reasoning: string;
+  isValid: boolean;
+  answer?: 'yes' | 'no' | 'unknown' | 'irrelevant';
+  reasoning?: string;
+  error?: string;
+  issues?: string[];
 }
 
 export type AnswerQuestionResult = {
   success: boolean;
-  result?: GameMasterResponse;
+  // If validation fails
+  isValid?: boolean;
   error?: string;
+  issues?: string[];
+  // If validation passes and answer is provided
+  result?: {
+    answer: 'yes' | 'no' | 'unknown' | 'irrelevant';
+    reasoning: string;
+  };
 }
 
 const debugLog = (message: string) => {
@@ -73,7 +83,17 @@ export async function answerQuestion(
       };
     }
 
-    // Validate the response structure
+    // Check if question is invalid
+    if (parsedResponse.isValid === false) {
+      return {
+        success: false,
+        isValid: false,
+        error: parsedResponse.error || 'Invalid question',
+        issues: parsedResponse.issues || [],
+      };
+    }
+
+    // Question is valid, check for game master response
     if (!parsedResponse.answer || !parsedResponse.reasoning) {
       return {
         success: false,
@@ -98,7 +118,11 @@ export async function answerQuestion(
 
     return {
       success: true,
-      result: parsedResponse,
+      isValid: true,
+      result: {
+        answer: parsedResponse.answer,
+        reasoning: parsedResponse.reasoning,
+      },
     };
   } catch (error) {
     return {

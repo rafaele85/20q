@@ -274,16 +274,18 @@ export const updateAgentState = (roomState: ExtendedRoomState) => {
   if (wasMyTurn !== isNowMyTurn) {
     const debugLog = (message: string) => {
       const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+
       // eslint-disable-next-line no-console
       console.log(`[${timestamp}] ${message}`);
     };
+
     debugLog(`🔄 Turn change detected: wasMyTurn=${wasMyTurn}, isNowMyTurn=${isNowMyTurn}`);
   }
-  
+
   if (wasMyTurn && !isNowMyTurn) {
     turnIsMade = false;
   }
-  
+
   // ✅ EXACT same as frontend: setCurrentRoom(room)
   setCurrentRoom(roomState);
   

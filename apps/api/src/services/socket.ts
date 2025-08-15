@@ -4,7 +4,6 @@ import { roomService } from './room.js';
 import { playerService } from './player.js';
 import { roundService } from './round.js';
 import { questionService } from './question.js';
-import { validateQuestion } from '@20q/llm';
 import { gameService } from './game.js';
 
 export class SocketService {
@@ -332,25 +331,35 @@ export class SocketService {
 
       // Broadcast updated room with pending question immediately
       const roomWithPendingQuestion = roomService.getRoomById(roomId);
+
       this.logger.info(`📤 Broadcasting pending question to room ${room.code}`);
       this.io.to(roomId).emit('room:updated', roomWithPendingQuestion);
+
+      this.debugLog('🎯 CALLING: gameService.processQuestion() - Starting LLM processing');
       
-      // Validate the question using LLM
-      const validation = await validateQuestion(question);
+      const result = await gameService.processQuestion({
+        roomId,
+        question,
+        playerId: socket.id,
+      });
       
-      if (!validation.isValid) {
-        this.logger.info(`Question validation failed: ${validation.error} - Issues: ${validation.issues?.join(', ')}`);
+      this.debugLog('🎯 COMPLETED: gameService.processQuestion() - LLM processing done');
+
+      if (result.type === 'validation_error') {
+        this.logger.info(`Question validation failed: ${result.error} - Issues: ${result.issues?.join(', ')}`);
         
         // Remove the invalid question from the log
         const currentRoom = roomService.getRoomById(roomId);
+
         if (currentRoom && currentRoom.currentRound) {
-          const filteredQuestionLog = currentRoom.currentRound.questionLog.filter(q => q.id !== pendingQuestionEntry.id);
+          const filteredQuestionLog = currentRoom.currentRound.questionLog.filter((q) => q.id !== pendingQuestionEntry.id);
           const updatedRound = {
             ...currentRoom.currentRound,
             questionLog: filteredQuestionLog,
             questionsUsed: currentRoom.currentRound.questionsUsed - 1,
             questionsRemaining: currentRoom.currentRound.questionsRemaining + 1,
           };
+
           roomService.updateRoom(roomId, { currentRound: updatedRound });
         }
         
@@ -367,22 +376,12 @@ export class SocketService {
         this.io.to(roomId).emit('room:updated', roomWithIdleStatus);
         
         socket.emit('question:validation_error', {
-          error: validation.error || 'Invalid question',
-          issues: validation.issues || [],
+          error: result.error || 'Invalid question',
+          issues: result.issues || [],
         });
 
         return;
       }
-
-      this.debugLog('🎯 CALLING: gameService.processQuestion() - Starting LLM processing');
-      
-      const result = await gameService.processQuestion({
-        roomId,
-        question,
-        playerId: socket.id,
-      });
-      
-      this.debugLog('🎯 COMPLETED: gameService.processQuestion() - LLM processing done');
 
       if (result.type === 'win') {
         // Update the pending question with the final answer

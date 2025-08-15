@@ -6,7 +6,8 @@ import { playerService } from './player.js';
 type QuestionResult = 
   | { type: 'continue'; answer: 'yes' | 'no' | 'unknown' | 'irrelevant' }
   | { type: 'win'; secretWord: string; room: ReturnType<typeof roundService.endRound> }
-  | { type: 'lose'; answer: 'yes' | 'no' | 'unknown' | 'irrelevant'; secretWord: string; room: ReturnType<typeof roundService.endRound> };
+  | { type: 'lose'; answer: 'yes' | 'no' | 'unknown' | 'irrelevant'; secretWord: string; room: ReturnType<typeof roundService.endRound> }
+  | { type: 'validation_error'; error: string; issues?: string[] };
 
 const debugLog = (message: string) => {
   const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
@@ -38,20 +39,25 @@ export class GameService {
     
     // Process the answer
     const startAnswerProcessing = Date.now();
-    const {
-      answer,
-      isWin,
-      secretWord,
-    } = await answerService.processAnswerForQuestion({
+    const result = await answerService.processAnswerForQuestion({
       roomId,
       question,
       playerId,
     });
     
-    debugLog(`🎯 GAME STEP 2 COMPLETED: answerService processing (${Date.now() - startAnswerProcessing}ms) - Answer: ${answer}, IsWin: ${isWin}`);
+    debugLog(`🎯 GAME STEP 2 COMPLETED: answerService processing (${Date.now() - startAnswerProcessing}ms) - IsWin: ${result.isWin}`);
+
+    // Check for validation error
+    if ('isValidationError' in result && result.isValidationError) {
+      return {
+        type: 'validation_error',
+        error: result.error || 'Invalid question',
+        issues: result.issues || [],
+      };
+    }
 
     // Handle win condition
-    if (isWin) {
+    if (result.isWin) {
       debugLog('🎯 GAME STEP 3: Win condition detected - ending round');
       
       const startWinProcessing = Date.now();
@@ -61,7 +67,7 @@ export class GameService {
       
       return {
         type: 'win',
-        secretWord,
+        secretWord: result.secretWord,
         room: updatedRoom,
       };
     }
@@ -84,8 +90,8 @@ export class GameService {
       
       return {
         type: 'lose',
-        answer,
-        secretWord,
+        answer: result.answer!,
+        secretWord: result.secretWord,
         room: updatedRoom,
       };
     }
@@ -95,7 +101,7 @@ export class GameService {
     
     return {
       type: 'continue',
-      answer,
+      answer: result.answer!,
     };
   }
 
