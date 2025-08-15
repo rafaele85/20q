@@ -1,6 +1,5 @@
 import type { ExtendedRoomState } from '@20q/types';
 import * as socketService from '../lib/socket';
-import { PlayerList } from './PlayerList';
 import { QuestionForm } from './QuestionForm';
 import { QuestionHistory } from './QuestionHistory';
 
@@ -11,7 +10,6 @@ type RoomPanelProps = {
   onQuestionChange: (value: string) => void;
   onQuestionSubmit: () => void;
   onStartRound: () => void;
-  getCurrentTurnPlayerName: () => string;
   isMyTurn: () => boolean;
   validationError: { error: string; issues: string[] } | null;
   roomStatus: 'idle' | 'generating-word' | 'processing-question';
@@ -24,7 +22,6 @@ export const RoomPanel = ({
   onQuestionChange, 
   onQuestionSubmit, 
   onStartRound, 
-  getCurrentTurnPlayerName, 
   isMyTurn,
   validationError,
   roomStatus,
@@ -38,26 +35,9 @@ export const RoomPanel = ({
   const canStartRound = isHost && !isRoundActive && room.players.length > 0 && roomStatus === 'idle';
 
   // JSX variables for cleaner conditional rendering
-  const roomInfo = (
-    <p className="text-white text-sm mb-2">Room: {room.code}</p>
-  );
-
-  const playerCount = (
-    <p className="text-white text-sm">
-      Players: {room.players.length}/{room.settings.maxPlayers}
-    </p>
-  );
 
   const gameView = isRoundActive && (
     <div className="mt-4 space-y-4">
-      {room.currentRound?.turnPlayerId && (
-        <div className="text-center p-3 bg-gradient-to-r from-purple-600/30 to-blue-600/30 border border-purple-400/20 rounded-lg">
-          <p className="text-purple-200 text-sm font-medium">
-            🎯 Current turn: {getCurrentTurnPlayerName()}
-          </p>
-        </div>
-      )}
-      
       {isMyTurn() && roomStatus !== 'processing-question' && (
         <div className="p-4 bg-green-600/20 border border-green-400/30 rounded-lg">
           <QuestionForm
@@ -79,16 +59,15 @@ export const RoomPanel = ({
 
   const lobbyView = !isRoundActive && (
     <>
-      <PlayerList players={room.players} />
       {canStartRound ? (
         <button
           onClick={onStartRound}
-          className="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition-colors mt-4 shadow-lg"
+          className="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-6 px-8 rounded-lg transition-colors mt-4 shadow-lg text-xl"
         >
           🎯 Start Round
         </button>
       ) : !isHost && !isRoundActive ? (
-        <div className="mt-4 p-4 bg-blue-500/20 border border-blue-400/30 rounded-lg text-center">
+        <div className="mt-4 text-center">
           <div className="text-blue-200 text-sm font-medium mb-2">
             ⏳ Waiting for host to start the game
           </div>
@@ -101,10 +80,8 @@ export const RoomPanel = ({
   );
 
   return (
-    <div className="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-4 space-y-3">
+    <div className="space-y-3">
       <div>
-        {roomInfo}
-        {playerCount}
         {roomStatus === 'generating-word' && (
           <div className="mt-4 p-4 bg-orange-600/20 border border-orange-400/30 rounded-lg text-center">
             <div className="flex items-center justify-center text-orange-200 text-sm font-medium">

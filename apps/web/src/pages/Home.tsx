@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import type {
-  ExtendedRoomState,
-  Player,
-} from '@20q/types';
+import type { ExtendedRoomState } from '@20q/types';
 import * as socketService from '../lib/socket';
 import { RoomPanel } from '../components/RoomPanel';
 import { Header } from '../components/Header';
@@ -95,16 +92,6 @@ const Home = () => {
     }
   };
 
-  const getCurrentTurnPlayerName = () => {
-    if (!currentRoom || !currentRoom.currentRound) {
-      return 'Unknown';
-    }
-
-    const turnPlayerId = currentRoom.currentRound?.turnPlayerId;
-
-    return currentRoom.players.find((p: Player) => p.id === turnPlayerId)?.name || 'Unknown';
-  };
-
   const handleQuestionChange = (value: string) => {
     setQuestion(value);
     if (validationError) {
@@ -139,12 +126,14 @@ const Home = () => {
   const handleCloseGameResult = async () => {
     if (!currentRoom) {
       setGameResult(null);
+
       return;
     }
 
     try {
       // Reset round to lobby state
       const resetRoom = await socketService.resetRound(currentRoom.id);
+
       setCurrentRoom(resetRoom);
       setGameResult(null);
     } catch (error) {
@@ -153,7 +142,6 @@ const Home = () => {
       setGameResult(null);
     }
   };
-
 
   const handleQuitGame = () => {
     setCurrentRoom(null);
@@ -170,7 +158,6 @@ const Home = () => {
           onQuestionChange={handleQuestionChange}
           onQuestionSubmit={handleQuestionSubmit}
           onStartRound={handleStartRound}
-          getCurrentTurnPlayerName={getCurrentTurnPlayerName}
           isMyTurn={isMyTurn}
           validationError={validationError}
           roomStatus={currentRoom.processingStatus}
@@ -185,17 +172,31 @@ const Home = () => {
         <LeftSidebar show={currentRoom !== null} room={currentRoom} />
 
         <div className="flex-1 flex flex-col">
-          {currentRoom && userService.getCurrentUserAvatar(currentRoom) && (
-            <TopRightDropdown 
-              show={true} 
-              onQuit={handleQuitGame}
-              userAvatar={userService.getCurrentUserAvatar(currentRoom)!}
-            />
-          )}
+          <div className="flex justify-between items-start p-6">
+            <div>
+              <div className="flex items-center mb-2">
+                <h1 className="text-4xl font-bold text-white">20Q Game</h1>
+                {connected ? (
+                  <div className="ml-4 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                ) : (
+                  <div className="ml-4 w-3 h-3 bg-red-500 rounded-full"></div>
+                )}
+              </div>
+              <p className="text-lg text-gray-200">
+                Challenge the AI Game Master with yes/no questions
+              </p>
+            </div>
+            {currentRoom && userService.getCurrentUserAvatar(currentRoom) && (
+              <TopRightDropdown 
+                show={true} 
+                onQuit={handleQuitGame}
+                userAvatar={userService.getCurrentUserAvatar(currentRoom)!}
+              />
+            )}
+          </div>
 
           <MainContent>
-            <Header connected={connected} />
-            {statusSection}
+            {currentRoom ? statusSection : <Header connected={connected} />}
           </MainContent>
         </div>
       </div>

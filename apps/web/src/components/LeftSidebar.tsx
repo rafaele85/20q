@@ -13,7 +13,12 @@ export const LeftSidebar = ({ show, room }: LeftSidebarProps) => {
 
   return (
     <div className="w-64 bg-black/20 backdrop-blur-sm border-r border-white/10 p-4">
-      <h3 className="text-white/80 text-sm font-medium mb-4">Players</h3>
+      <div className="mb-4">
+        <p className="text-white text-sm mb-2">Room: {room.code}</p>
+        <h3 className="text-white/80 text-sm font-medium">
+          Players ({room.players.length}/{room.settings.maxPlayers})
+        </h3>
+      </div>
       <PlayersList room={room} />
     </div>
   );
