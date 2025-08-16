@@ -4,7 +4,9 @@ type TopRightDropdownProps = {
   userAvatar: string;
 };
 
-export const TopRightDropdown = ({ show, onQuit, userAvatar }: TopRightDropdownProps) => {
+export const TopRightDropdown = ({
+ show, onQuit, userAvatar, 
+}: TopRightDropdownProps) => {
   if (!show) {
     return null;
   }

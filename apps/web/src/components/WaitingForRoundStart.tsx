@@ -1,0 +1,37 @@
+import type { ExtendedRoomState } from '@20q/types';
+import * as socketService from '../lib/socket';
+
+type WaitingForRoundStartProps = {
+  room: ExtendedRoomState;
+  onStartRound: () => void;
+  roomStatus: 'idle' | 'generating-word' | 'processing-question';
+};
+
+export const WaitingForRoundStart = ({
+ room, onStartRound, roomStatus, 
+}: WaitingForRoundStartProps) => {
+  const isHost = room.hostId === socketService.getSocket()?.id;
+  const canStartRound = isHost && room.players.length > 0 && roomStatus === 'idle';
+
+  return (
+    <div className="flex-1 flex items-center justify-center">
+      {canStartRound ? (
+        <button
+          onClick={onStartRound}
+          className="w-1/2 bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-6 px-8 rounded-lg transition-colors shadow-lg text-xl"
+        >
+          🎯 Start Round
+        </button>
+      ) : (
+        <div className="text-center">
+          <div className="text-blue-200 text-sm font-medium mb-2">
+            ⏳ Waiting for host to start the game
+          </div>
+          <div className="text-blue-300/60 text-xs">
+            {room.players.find((p) => p.id === room.hostId)?.name || 'Host'} will start the round when ready
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
