@@ -14,11 +14,11 @@ export const LobbyPage = () => {
     onRoomUpdate: (room) => {
       // Navigate to word generation when round starts
       if (room.processingStatus === 'generating-word') {
-        navigate(`/room/${room.id}/generating`);
+        navigate(`/room/${room.id}/generating`, { state: { room } });
       }
       // Navigate to active game when round is active and ready
       else if (room.currentRound && room.processingStatus === 'idle') {
-        navigate(`/room/${room.id}/game`);
+        navigate(`/room/${room.id}/game`, { state: { room } });
       }
     },
   });

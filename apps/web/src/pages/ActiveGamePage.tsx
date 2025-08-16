@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import type { ExtendedRoomState } from '@20q/types';
 import { ActiveRound } from '../components/ActiveRound';
 import { GameLayout } from '../components/GameLayout';
 import { useGameSocket } from '../hooks/useGameSocket';
@@ -10,6 +11,7 @@ import * as userService from '../services/userService';
 
 export const ActiveGamePage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [question, setQuestion] = useState('');
   const [validationError, setValidationError] = useState<{ 
     error: string; 
@@ -21,11 +23,11 @@ export const ActiveGamePage = () => {
     secretWord: string; 
   } | null>(null);
 
-  const { connected, currentRoom, handleQuitGame } = useGameSocket({
+  const { connected, currentRoom, setCurrentRoom, handleQuitGame } = useGameSocket({
     onRoomUpdate: (room) => {
       // Navigate back to lobby if round ends
       if (!room.currentRound) {
-        navigate(`/room/${room.id}/lobby`);
+        navigate(`/room/${room.id}/lobby`, { state: { room } });
       }
     },
     onQuestionAnswered: () => {
@@ -58,6 +60,14 @@ export const ActiveGamePage = () => {
       }
     },
   });
+
+  useEffect(() => {
+    // Set room from navigation state if available
+    const state = location.state as { room?: ExtendedRoomState };
+    if (state?.room && !currentRoom) {
+      setCurrentRoom(state.room);
+    }
+  }, [location.state, currentRoom, setCurrentRoom]);
 
   const handleQuestionChange = (value: string) => {
     setQuestion(value);

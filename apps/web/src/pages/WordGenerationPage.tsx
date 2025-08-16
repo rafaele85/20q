@@ -1,23 +1,40 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import type { ExtendedRoomState } from '@20q/types';
 import { WaitingForWordGeneration } from '../components/WaitingForWordGeneration';
 import { GameLayout } from '../components/GameLayout';
 import { useGameSocket } from '../hooks/useGameSocket';
 
 export const WordGenerationPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   
   const {
     connected,
     currentRoom,
+    setCurrentRoom,
     handleQuitGame,
   } = useGameSocket({
     onRoomUpdate: (room) => {
       // Navigate to active game when word generation is complete
       if (room.currentRound && room.processingStatus === 'idle') {
-        navigate(`/room/${room.id}/game`);
+        navigate(`/room/${room.id}/game`, { state: { room } });
       }
     },
   });
+
+  useEffect(() => {
+    // Set room from navigation state if available
+    const state = location.state as { room?: ExtendedRoomState };
+
+    if (state?.room && !currentRoom) {
+      setCurrentRoom(state.room);
+    }
+  }, [
+    location.state,
+    currentRoom,
+    setCurrentRoom,
+  ]);
 
   if (!currentRoom) {
     return (
