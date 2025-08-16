@@ -37,13 +37,13 @@ export const RoomPanel = ({
   // JSX variables for cleaner conditional rendering
 
   const gameView = isRoundActive && (
-    <div className="mt-4 flex flex-col h-full space-y-4">
+    <div className="flex flex-col flex-1 space-y-4">
       {room.currentRound && (
         <QuestionHistory questionLog={room.currentRound.questionLog} currentRoom={room} />
       )}
       
       {isMyTurn() && roomStatus !== 'processing-question' && (
-        <div className="p-4 bg-green-600/20 border border-green-400/30 rounded-lg">
+        <div className="flex-shrink-0 p-4 bg-green-600/20 border border-green-400/30 rounded-lg">
           <QuestionForm
             question={question}
             onQuestionChange={onQuestionChange}
@@ -58,16 +58,16 @@ export const RoomPanel = ({
   );
 
   const lobbyView = !isRoundActive && (
-    <>
+    <div className="flex-1 flex items-center justify-center">
       {canStartRound ? (
         <button
           onClick={onStartRound}
-          className="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-6 px-8 rounded-lg transition-colors mt-4 shadow-lg text-xl"
+          className="w-1/2 bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-6 px-8 rounded-lg transition-colors shadow-lg text-xl"
         >
           🎯 Start Round
         </button>
       ) : !isHost && !isRoundActive ? (
-        <div className="mt-4 text-center">
+        <div className="text-center">
           <div className="text-blue-200 text-sm font-medium mb-2">
             ⏳ Waiting for host to start the game
           </div>
@@ -76,14 +76,14 @@ export const RoomPanel = ({
           </div>
         </div>
       ) : null}
-    </>
+    </div>
   );
 
   return (
-    <div className="space-y-3">
-      <div>
+    <div className="flex flex-col flex-1 space-y-3">
+      <div className="flex-1 flex flex-col">
         {roomStatus === 'generating-word' && (
-          <div className="mt-4 p-4 bg-orange-600/20 border border-orange-400/30 rounded-lg text-center">
+          <div className="flex-shrink-0 p-4 bg-orange-600/20 border border-orange-400/30 rounded-lg text-center">
             <div className="flex items-center justify-center text-orange-200 text-sm font-medium">
               <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-orange-400 mr-2"></div>
               🎲 Generating secret word...

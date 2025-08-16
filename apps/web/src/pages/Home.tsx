@@ -149,7 +149,7 @@ const Home = () => {
   };
 
   const statusSection = (
-    <div className="mb-8 space-y-4">
+    <div className="flex flex-col flex-1">
       {currentRoom && (
         <RoomPanel
           show={true}
@@ -167,8 +167,8 @@ const Home = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900">
-      <div className="flex h-screen">
+    <div className="h-screen bg-gradient-to-br from-blue-900 to-purple-900 overflow-hidden">
+      <div className="flex h-full">
         <LeftSidebar show={currentRoom !== null} room={currentRoom} />
 
         <div className="flex-1 flex flex-col">
