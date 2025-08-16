@@ -18,8 +18,8 @@ export const NewGame = () => {
     try {
       const room = await socketService.createRoom(nickname.trim(), selectedAvatar);
       
-      // Navigate to the game with the room (player info now in room.players)
-      navigate('/game', { state: { room } });
+      // Navigate to the lobby page for the created room
+      navigate(`/room/${room.id}/lobby`, { state: { room } });
     } catch (error) {
       console.error('Failed to create game:', error);
     } finally {

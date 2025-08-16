@@ -1,0 +1,158 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ActiveRound } from '../components/ActiveRound';
+import { GameLayout } from '../components/GameLayout';
+import { useGameSocket } from '../hooks/useGameSocket';
+import { WinModal } from '../components/WinModal';
+import { LoseModal } from '../components/LoseModal';
+import * as socketService from '../lib/socket';
+import * as userService from '../services/userService';
+
+export const ActiveGamePage = () => {
+  const navigate = useNavigate();
+  const [question, setQuestion] = useState('');
+  const [validationError, setValidationError] = useState<{ 
+    error: string; 
+    issues: string[]; 
+  } | null>(null);
+  const [gameResult, setGameResult] = useState<{ 
+    type: 'win' | 'lose'; 
+    winner?: string; 
+    secretWord: string; 
+  } | null>(null);
+
+  const { connected, currentRoom, handleQuitGame } = useGameSocket({
+    onRoomUpdate: (room) => {
+      // Navigate back to lobby if round ends
+      if (!room.currentRound) {
+        navigate(`/room/${room.id}/lobby`);
+      }
+    },
+    onQuestionAnswered: () => {
+      setValidationError(null);
+    },
+    onQuestionValidationError: (data) => {
+      setValidationError({
+        error: data.error,
+        issues: data.issues,
+      });
+    },
+    onQuestionError: (data) => {
+      setValidationError({
+        error: data.error,
+        issues: [],
+      });
+    },
+    onRoundEnded: (data) => {
+      if (data.result === 'win') {
+        setGameResult({
+          type: 'win',
+          winner: data.winnerName || 'Unknown',
+          secretWord: data.secretWord,
+        });
+      } else {
+        setGameResult({
+          type: 'lose',
+          secretWord: data.secretWord,
+        });
+      }
+    },
+  });
+
+  const handleQuestionChange = (value: string) => {
+    setQuestion(value);
+    if (validationError) {
+      setValidationError(null);
+    }
+  };
+
+  const handleQuestionSubmit = async () => {
+    if (!currentRoom || !question.trim()) {
+      return;
+    }
+
+    try {
+      await socketService.submitQuestion(currentRoom.id, question.trim());
+      setQuestion('');
+    } catch (error) {
+      console.error('Failed to submit question:', error);
+    }
+  };
+
+  const isMyTurn = () => {
+    if (!currentRoom || !currentRoom.currentRound) {
+      return false;
+    }
+
+    const mySocketId = socketService.getSocket()?.id;
+    return currentRoom.currentRound.turnPlayerId === mySocketId;
+  };
+
+  const handleCloseGameResult = async () => {
+    if (!currentRoom) {
+      setGameResult(null);
+      return;
+    }
+
+    try {
+      // Reset round to lobby state
+      await socketService.resetRound(currentRoom.id);
+      setGameResult(null);
+      // Navigation to lobby will happen via onRoomUpdate
+    } catch (error) {
+      console.error('Failed to reset round:', error);
+      // Still close the modal even if reset fails
+      setGameResult(null);
+    }
+  };
+
+  if (!currentRoom) {
+    return (
+      <GameLayout
+        currentRoom={null}
+        connected={connected}
+        onQuit={handleQuitGame}
+        showSidebar={false}
+      >
+        <div className="flex-1 flex items-center justify-center">
+          <div className="text-white text-xl">Loading room...</div>
+        </div>
+      </GameLayout>
+    );
+  }
+
+  return (
+    <>
+      <GameLayout
+        currentRoom={currentRoom}
+        connected={connected}
+        onQuit={handleQuitGame}
+        showSidebar={true}
+      >
+        <ActiveRound
+          room={currentRoom}
+          question={question}
+          onQuestionChange={handleQuestionChange}
+          onQuestionSubmit={handleQuestionSubmit}
+          isMyTurn={isMyTurn}
+          validationError={validationError}
+          roomStatus={currentRoom.processingStatus}
+        />
+      </GameLayout>
+
+      <WinModal
+        isOpen={gameResult?.type === 'win'}
+        secretWord={gameResult?.secretWord || ''}
+        winnerName={gameResult?.winner || ''}
+        isCurrentPlayerWinner={gameResult?.winner === userService.getCurrentUserName(currentRoom)}
+        onContinue={handleCloseGameResult}
+      />
+      
+      <LoseModal
+        isOpen={gameResult?.type === 'lose'}
+        secretWord={gameResult?.secretWord || ''}
+        onContinue={handleCloseGameResult}
+      />
+    </>
+  );
+};

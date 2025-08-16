@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import Fastify from 'fastify';
+import cors from '@fastify/cors';
 import { Server } from 'socket.io';
 import { SocketService } from './services/socket.js';
 
@@ -14,6 +15,12 @@ fastify.get('/health', async () => {
 
 const start = async () => {
   try {
+    // Register CORS plugin for Fastify
+    await fastify.register(cors, {
+      origin: /^http:\/\/localhost:\d+$/, // Allow any localhost port for development
+      methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    });
+
     // Initialize Socket.IO server BEFORE starting Fastify
     const io = new Server(fastify.server, {
       cors: {
