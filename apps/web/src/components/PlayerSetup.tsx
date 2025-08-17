@@ -1,3 +1,5 @@
+import { useTranslation } from '../i18n/useTranslation';
+
 type PlayerSetupProps = {
   nickname: string;
   selectedAvatar: string;
@@ -30,19 +32,21 @@ export const PlayerSetup = ({
   onNicknameChange,
   onAvatarChange,
 }: PlayerSetupProps) => {
+  const { t } = useTranslation();
+
   return (
     <>
       {/* Nickname Input */}
       <div className="mb-6 p-4 bg-green-500/10 border border-green-400/30 rounded-lg">
         <label className="block text-green-200 text-sm font-medium mb-2">
-          Your Nickname
+          {t('playerSetup.nickname')}
         </label>
         <input
           type="text"
           value={nickname}
           onChange={(e) => onNicknameChange(e.target.value)}
           className="w-full px-4 py-3 bg-green-900/30 border-2 border-green-400/50 rounded-lg text-white placeholder-green-300/60 focus:outline-none focus:border-green-300"
-          placeholder="Enter your nickname"
+          placeholder={t('playerSetup.nickname')}
           maxLength={20}
         />
       </div>
@@ -50,7 +54,7 @@ export const PlayerSetup = ({
       {/* Avatar Selection */}
       <div className="mb-8">
         <label className="block text-white/80 text-sm font-medium mb-4">
-          Choose Your Avatar
+          {t('playerSetup.selectAvatar')}
         </label>
         <div className="grid grid-cols-4 gap-3">
           {avatarOptions.map((avatar) => (

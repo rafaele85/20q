@@ -3,10 +3,12 @@ import * as socketService from '../lib/socket';
 import { PlayerSetup } from '../components/PlayerSetup';
 import { TopLanguageSelector } from '../components/TopLanguageSelector';
 import { useLanguageNavigation, useCurrentLanguage } from '../lib/languageRouting';
+import { useTranslation } from '../i18n/useTranslation';
 
 export const NewGame = () => {
   const { navigateWithLanguage } = useLanguageNavigation();
   const currentLanguage = useCurrentLanguage();
+  const { t } = useTranslation();
   const [nickname, setNickname] = useState('');
   const [selectedAvatar, setSelectedAvatar] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -44,26 +46,26 @@ export const NewGame = () => {
       <div className="text-center max-w-md mx-auto px-6">
         <div className="bg-white/5 backdrop-blur-sm border border-white/20 rounded-xl p-8 shadow-lg">
           {/* Header */}
-          <h1 className="text-4xl font-bold text-white mb-2">New Game</h1>
-          <p className="text-white/70 mb-8">Create a room and invite your friends</p>
+          <h1 className="text-4xl font-bold text-white mb-2">{t('newGame.title')}</h1>
+          <p className="text-white/70 mb-8">{t('newGame.description')}</p>
 
           {/* Game Settings */}
           <div className="mb-6">
             <label className="block text-white/80 text-sm font-medium mb-4">
-              Game Settings
+              {t('newGame.gameSettings')}
             </label>
             <div className="bg-white/5 border border-white/10 rounded-lg p-4">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-white/70">Question Limit</span>
+                <span className="text-white/70">{t('newGame.questionLimit')}</span>
                 <span className="text-white">20</span>
               </div>
               <div className="flex justify-between items-center mb-2">
-                <span className="text-white/70">Difficulty</span>
-                <span className="text-white">Medium</span>
+                <span className="text-white/70">{t('newGame.difficulty')}</span>
+                <span className="text-white">{t('newGame.medium')}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-white/70">Room Type</span>
-                <span className="text-white">Private</span>
+                <span className="text-white/70">{t('newGame.roomType')}</span>
+                <span className="text-white">{t('newGame.private')}</span>
               </div>
             </div>
           </div>
@@ -81,14 +83,14 @@ export const NewGame = () => {
               onClick={handleBack}
               className="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
             >
-              Back
+              {t('common.back')}
             </button>
             <button
               onClick={handleCreateGame}
               disabled={!nickname.trim() || !selectedAvatar.trim() || isLoading}
               className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-bold py-3 px-8 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
             >
-              {isLoading ? 'Creating...' : 'Create Game'}
+              {isLoading ? t('newGame.creating') : t('newGame.createGame')}
             </button>
           </div>
         </div>

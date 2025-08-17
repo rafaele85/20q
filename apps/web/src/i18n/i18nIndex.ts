@@ -32,7 +32,7 @@ i18n
     },
     
     // Enable debug mode in development
-    debug: process.env.NODE_ENV === 'development',
+    debug: process.env['NODE_ENV'] === 'development',
   });
 
 export default i18n;

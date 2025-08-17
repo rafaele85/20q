@@ -6,8 +6,10 @@ import { WaitingForRoundStart } from '../components/WaitingForRoundStart';
 import { GameLayout } from '../components/GameLayout';
 import { useGameSocket } from '../hooks/useGameSocket';
 import { useLanguageNavigation } from '../lib/languageRouting';
+import { useTranslation } from '../i18n/useTranslation';
 
 export const LobbyPage = () => {
+  const { t } = useTranslation();
   const { navigateWithLanguage } = useLanguageNavigation();
   const location = useLocation();
   const params = useParams<{ roomId: string }>();
@@ -80,7 +82,7 @@ params.roomId,
         showSidebar={false}
       >
         <div className="flex-1 flex items-center justify-center">
-          <div className="text-white text-xl">Loading room...</div>
+          <div className="text-white text-xl">{t('lobby.loadingRoom')}</div>
         </div>
       </GameLayout>
     );

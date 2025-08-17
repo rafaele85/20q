@@ -2,6 +2,7 @@ import type { ExtendedRoomState } from '@20q/types';
 import { TopRightDropdown } from './TopRightDropdown';
 import { TopLanguageSelector } from './TopLanguageSelector';
 import * as userService from '../services/userService';
+import { useTranslation } from '../i18n/useTranslation';
 
 type GameHeaderProps = {
   connected: boolean;
@@ -14,6 +15,7 @@ export const GameHeader = ({
   currentRoom,
   onQuit,
 }: GameHeaderProps) => {
+  const { t } = useTranslation();
   const userAvatar = currentRoom ? userService.getCurrentUserAvatar(currentRoom) : undefined;
   
   return (
@@ -32,14 +34,14 @@ export const GameHeader = ({
           )}
         </div>
         <p className="text-base md:text-lg lg:text-xl text-gray-200 text-center max-w-md">
-          Challenge the AI Game Master with yes/no questions
+          {t('landing.challenge')}
         </p>
       </div>
       
       {/* Right controls area */}
       <div className="flex items-start gap-3">
         <TopLanguageSelector />
-        {currentRoom ? (
+        {currentRoom && userAvatar ? (
           <TopRightDropdown 
             show={true} 
             onQuit={onQuit}
@@ -49,7 +51,7 @@ export const GameHeader = ({
           <button
             onClick={onQuit}
             className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
-            title="Quit Game"
+            title={t('common.quit')}
           >
             ✕
           </button>

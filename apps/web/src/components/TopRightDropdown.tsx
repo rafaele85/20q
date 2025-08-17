@@ -1,3 +1,5 @@
+import { useTranslation } from '../i18n/useTranslation';
+
 type TopRightDropdownProps = {
   show: boolean;
   onQuit: () => void;
@@ -7,6 +9,8 @@ type TopRightDropdownProps = {
 export const TopRightDropdown = ({
  show, onQuit, userAvatar, 
 }: TopRightDropdownProps) => {
+  const { t } = useTranslation();
+  
   if (!show) {
     return null;
   }
@@ -21,7 +25,7 @@ export const TopRightDropdown = ({
           <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm">
             {userAvatar}
           </div>
-          <span className="text-sm">Quit Game</span>
+          <span className="text-sm">{t('common.quit')}</span>
         </button>
       </div>
     </div>

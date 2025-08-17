@@ -11,22 +11,24 @@ export const QuestionList = ({ questionLog }: QuestionListProps) => {
 
   // Auto-scroll to bottom when new questions are added
   useEffect(() => {
-    if (scrollRef.current) {
-      // Use setTimeout to ensure DOM is updated before scrolling
-      const timeoutId = setTimeout(() => {
-        if (scrollRef.current) {
-          scrollRef.current.scrollTo({
-            top: scrollRef.current.scrollHeight,
-            behavior: 'smooth',
-          });
-        }
-      }, 50);
-
-      // Cleanup timeout on unmount or dependency change
-      return () => {
-        clearTimeout(timeoutId);
-      };
+    if (!scrollRef.current) {
+      return;
     }
+
+    // Use setTimeout to ensure DOM is updated before scrolling
+    const timeoutId = setTimeout(() => {
+      if (scrollRef.current) {
+        scrollRef.current.scrollTo({
+          top: scrollRef.current.scrollHeight,
+          behavior: 'smooth',
+        });
+      }
+    }, 50);
+
+    // Cleanup timeout on unmount or dependency change
+    return () => {
+      clearTimeout(timeoutId);
+    };
   }, [questionLog.length, questionLog]);
 
   return (

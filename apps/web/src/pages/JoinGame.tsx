@@ -3,9 +3,11 @@ import * as socketService from '../lib/socket';
 import { PlayerSetup } from '../components/PlayerSetup';
 import { TopLanguageSelector } from '../components/TopLanguageSelector';
 import { useLanguageNavigation } from '../lib/languageRouting';
+import { useTranslation } from '../i18n/useTranslation';
 
 export const JoinGame = () => {
   const { navigateWithLanguage } = useLanguageNavigation();
+  const { t } = useTranslation();
   const [nickname, setNickname] = useState('');
   const [roomCode, setRoomCode] = useState('');
   const [selectedAvatar, setSelectedAvatar] = useState('');
@@ -43,13 +45,13 @@ export const JoinGame = () => {
       <div className="text-center max-w-md mx-auto px-6">
         <div className="bg-white/5 backdrop-blur-sm border border-white/20 rounded-xl p-8 shadow-lg">
           {/* Header */}
-          <h1 className="text-4xl font-bold text-white mb-2">Join Game</h1>
-          <p className="text-white/70 mb-8">Enter a room code to join the fun</p>
+          <h1 className="text-4xl font-bold text-white mb-2">{t('joinGame.title')}</h1>
+          <p className="text-white/70 mb-8">{t('joinGame.description')}</p>
 
           {/* Room Code Input */}
           <div className="mb-6 p-4 bg-blue-500/10 border border-blue-400/30 rounded-lg">
             <label className="block text-blue-200 text-sm font-medium mb-2">
-              Room Code
+              {t('joinGame.roomCode')}
             </label>
             <input
               type="text"
@@ -74,14 +76,14 @@ export const JoinGame = () => {
               onClick={handleBack}
               className="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
             >
-              Back
+              {t('common.back')}
             </button>
             <button
               onClick={handleJoinGame}
               disabled={!nickname.trim() || !roomCode.trim() || !selectedAvatar.trim() || isLoading}
               className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-bold py-3 px-8 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
             >
-              {isLoading ? 'Joining...' : 'Join Game'}
+              {isLoading ? t('joinGame.joining') : t('joinGame.join')}
             </button>
           </div>
         </div>

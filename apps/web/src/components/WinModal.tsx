@@ -1,3 +1,5 @@
+import { useTranslation } from '../i18n/useTranslation';
+
 type WinModalProps = {
   isOpen: boolean;
   secretWord: string;
@@ -13,6 +15,8 @@ export const WinModal = ({
   isCurrentPlayerWinner,
   onContinue,
 }: WinModalProps) => {
+  const { t } = useTranslation();
+  
   if (!isOpen) {
     return null;
   }
@@ -25,10 +29,10 @@ export const WinModal = ({
           
           <div className="space-y-2">
             <h2 className="text-2xl font-bold text-white">
-              {isCurrentPlayerWinner ? 'You Won!' : `${winnerName} Won!`}
+              {isCurrentPlayerWinner ? t('modal.youWon') : `${winnerName} ${t('modal.playerWon')}`}
             </h2>
             <p className="text-green-100 text-lg">
-              Correct answer: <span className="font-bold text-white">{secretWord}</span>
+              {t('modal.correctAnswer')}: <span className="font-bold text-white">{secretWord}</span>
             </p>
           </div>
 
@@ -36,7 +40,7 @@ export const WinModal = ({
             onClick={onContinue}
             className="w-full bg-white/20 hover:bg-white/30 text-white font-semibold py-3 px-6 rounded-lg transition-colors border border-white/20 hover:border-white/30"
           >
-            Continue
+            {t('common.continue')}
           </button>
         </div>
       </div>

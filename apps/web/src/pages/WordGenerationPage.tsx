@@ -5,8 +5,10 @@ import { WaitingForWordGeneration } from '../components/WaitingForWordGeneration
 import { GameLayout } from '../components/GameLayout';
 import { useGameSocket } from '../hooks/useGameSocket';
 import { useLanguageNavigation } from '../lib/languageRouting';
+import { useTranslation } from '../i18n/useTranslation';
 
 export const WordGenerationPage = () => {
+  const { t } = useTranslation();
   const { navigateWithLanguage } = useLanguageNavigation();
   const location = useLocation();
   
@@ -46,7 +48,7 @@ export const WordGenerationPage = () => {
         showSidebar={false}
       >
         <div className="flex-1 flex items-center justify-center">
-          <div className="text-white text-xl">Loading room...</div>
+          <div className="text-white text-xl">{t('lobby.loadingRoom')}</div>
         </div>
       </GameLayout>
     );

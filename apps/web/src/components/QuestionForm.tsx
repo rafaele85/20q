@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from '../i18n/useTranslation';
 
 type QuestionFormProps = {
   question: string;
@@ -17,6 +18,7 @@ export const QuestionForm = ({
   validationError,
   isProcessing = false,
 }: QuestionFormProps) => {
+  const { t } = useTranslation();
   const handleKeyPress = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -36,7 +38,7 @@ export const QuestionForm = ({
         <div className="flex-1">
           <textarea
             rows={1}
-            placeholder="Type your question here... (e.g., Is it alive? Is it apple?)"
+            placeholder={t('game.questionPlaceholder')}
             value={question}
             onChange={(e) => onQuestionChange(e.target.value)}
             onKeyPress={handleKeyPress}
