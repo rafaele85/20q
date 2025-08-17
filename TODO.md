@@ -469,6 +469,7 @@ Before building advanced UI, need to implement basic game completion logic.
 
 ## UX Enhancements
 - [ ] **Question Validation Loading State**: During LLM validation (which can take 2-3 seconds), disable/hide the question input field and show a "thinking" animation or loading spinner to indicate the system is processing the question
+- [ ] **Auto-hide Scrollbar**: Implement scrollbar that only appears on mouse hover for cleaner UI appearance in question history
 
 ## Future Enhancements
 
