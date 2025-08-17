@@ -30,7 +30,11 @@ export const QuestionList = ({ questionLog }: QuestionListProps) => {
   }, [questionLog.length, questionLog]);
 
   return (
-    <div ref={scrollRef} className="h-full overflow-y-scroll p-4 space-y-3" style={{ maxHeight: '400px' }}>
+    <div 
+      ref={scrollRef} 
+      className="h-full overflow-y-scroll p-4 space-y-3 scrollbar-auto-hide" 
+      style={{ maxHeight: '400px' }}
+    >
       {questionLog.map((entry) => (
         <QuestionAnswerItem key={entry.id} entry={entry} />
       ))}
