@@ -9,8 +9,10 @@ import { LoseModal } from '../components/LoseModal';
 import * as socketService from '../lib/socket';
 import * as userService from '../services/userService';
 import { useLanguageNavigation } from '../lib/languageRouting';
+import { useTranslation } from '../i18n/useTranslation';
 
 export const ActiveGamePage = () => {
+  const { t } = useTranslation();
   const { navigateWithLanguage } = useLanguageNavigation();
   const location = useLocation();
   const [question, setQuestion] = useState('');
@@ -135,7 +137,7 @@ setCurrentRoom,
         showSidebar={false}
       >
         <div className="flex-1 flex items-center justify-center">
-          <div className="text-white text-xl">Loading room...</div>
+          <div className="text-white text-xl">{t('lobby.loadingRoom')}</div>
         </div>
       </GameLayout>
     );

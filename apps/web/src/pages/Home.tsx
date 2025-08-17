@@ -10,8 +10,10 @@ import { MainContent } from '../components/MainContent';
 import { LeftSidebar } from '../components/LeftSidebar';
 import { TopRightDropdown } from '../components/TopRightDropdown';
 import * as userService from '../services/userService';
+import { useTranslation } from '../i18n/useTranslation';
 
 const Home = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const [connected, setConnected] = useState(() => socketService.isConnected());
   const [currentRoom, setCurrentRoom] = useState<ExtendedRoomState | null>(null);
@@ -175,7 +177,7 @@ const Home = () => {
           <div className="relative flex justify-between items-start p-6">
             <div className="flex-1 flex flex-col items-center">
               <div className="flex items-center mb-2">
-                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">20Q Game</h1>
+                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">{t('landing.title')} Game</h1>
                 {connected ? (
                   <div className="ml-3 md:ml-4 w-2.5 h-2.5 md:w-3 md:h-3 bg-green-500 rounded-full animate-pulse"></div>
                 ) : (
@@ -183,7 +185,7 @@ const Home = () => {
                 )}
               </div>
               <p className="text-base md:text-lg lg:text-xl text-gray-200 text-center max-w-md">
-                Challenge the AI Game Master with yes/no questions
+                {t('landing.challenge')}
               </p>
             </div>
             {currentRoom && userService.getCurrentUserAvatar(currentRoom) && (

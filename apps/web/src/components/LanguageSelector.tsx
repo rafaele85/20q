@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { SupportedLanguage } from '@20q/types';
 import { LANGUAGE_CONFIGS } from '@20q/types';
+import { useTranslation } from '../i18n/useTranslation';
 
 type LanguageSelectorProps = {
   selectedLanguage: SupportedLanguage;
@@ -9,6 +10,7 @@ type LanguageSelectorProps = {
 };
 
 export const LanguageSelector = ({ selectedLanguage, onLanguageChange, disabled }: LanguageSelectorProps) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   const selectedOption = LANGUAGE_CONFIGS.find(option => option.code === selectedLanguage);
@@ -21,7 +23,7 @@ export const LanguageSelector = ({ selectedLanguage, onLanguageChange, disabled 
   return (
     <div className="relative">
       <label className="block text-white/80 text-sm font-medium mb-2">
-        Game Language
+        {t('settings.gameLanguage')}
       </label>
       
       <button

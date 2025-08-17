@@ -4,7 +4,7 @@
     "back": "Back",
     "continue": "Continue",
     "quit": "Quit Game",
-    "connected": "Connected",
+    "connected": "Connected to server",
     "disconnected": "Disconnected"
   },
   "landing": {
@@ -48,19 +48,33 @@
     "startRound": "🎯 Start Round",
     "waitingForHost": "⏳ Waiting for host to start the game",
     "hostWillStart": "will start the round when ready",
-    "loadingRoom": "Loading room..."
+    "loadingRoom": "Loading room...",
+    "room": "Room",
+    "players": "Players",
+    "turnOrder": "Turn Order:",
+    "host": "(Host)",
+    "hostBadge": "HOST"
   },
   "game": {
     "yourTurn": "Your turn!",
     "waitingForAnswer": "Waiting for answer...",
     "questionPlaceholder": "Ask your question (e.g., Is it alive? Is it apple?)",
     "submit": "Submit",
-    "questionsRemaining": "questions remaining"
+    "questionsRemaining": "questions remaining",
+    "questionHistory": "Question History",
+    "questionsAsked": "questions asked",
+    "noQuestions": "No questions yet.",
+    "startConversation": "Start the conversation by asking your first question!",
+    "thinking": "Thinking...",
+    "generatingWord": "🎲 Generating secret word..."
   },
   "modal": {
     "youWon": "You won!",
     "playerWon": "won!",
     "youLost": "You lost.",
     "correctAnswer": "Correct answer:"
+  },
+  "settings": {
+    "gameLanguage": "Game Language"
   }
 }

@@ -1,4 +1,5 @@
 import { PendingQuestionSpinner } from './PendingQuestionSpinner';
+import { useTranslation } from '../i18n/useTranslation';
 
 type AnswerProps = {
   answer: string;
@@ -6,12 +7,14 @@ type AnswerProps = {
 };
 
 export const Answer = ({ answer, isCurrentUser }: AnswerProps) => {
+  const { t } = useTranslation();
+  
   return (
     <div className={`mt-1 text-xs ${isCurrentUser ? 'text-right' : 'text-left'}`}>
       {answer === '' ? (
         <div className={`flex items-center gap-1 ${isCurrentUser ? 'justify-end' : 'justify-start'}`}>
           <PendingQuestionSpinner />
-          <span className="text-gray-400">Thinking...</span>
+          <span className="text-gray-400">{t('game.thinking')}</span>
         </div>
       ) : (
         <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${

@@ -26,7 +26,7 @@ export const GameHeader = ({
       {/* Center title area */}
       <div className="flex-1 flex flex-col items-center">
         <div className="flex items-center mb-2">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">20Q Game</h1>
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">{t('landing.title')} Game</h1>
           {connected ? (
             <div className="ml-3 md:ml-4 w-2.5 h-2.5 md:w-3 md:h-3 bg-green-500 rounded-full animate-pulse"></div>
           ) : (

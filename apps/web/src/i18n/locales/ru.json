@@ -4,7 +4,7 @@
     "back": "Назад",
     "continue": "Продолжить",
     "quit": "Выйти из игры",
-    "connected": "Связь установлена",
+    "connected": "Связь с сервером установлена",
     "disconnected": "Нет связи с сервером"
   },
   "landing": {
@@ -48,19 +48,33 @@
     "startRound": "🎯 Начать раунд",
     "waitingForHost": "Ожидание мастера игры",
     "hostWillStart": "начнет раунд когда будет готов",
-    "loadingRoom": "Загрузка комнаты..."
+    "loadingRoom": "Загрузка комнаты...",
+    "room": "Комната",
+    "players": "Игроки",
+    "turnOrder": "Порядок ходов:",
+    "host": "(Мастер)",
+    "hostBadge": "МАСТЕР"
   },
   "game": {
     "yourTurn": "Ваш ход!",
     "waitingForAnswer": "Ожидание ответа...",
     "questionPlaceholder": "Задайте вопрос (например: Это живое? Это яблоко?)",
     "submit": "Отправить",
-    "questionsRemaining": "вопросов осталось"
+    "questionsRemaining": "вопросов осталось",
+    "questionHistory": "История вопросов",
+    "questionsAsked": "вопросов задано",
+    "noQuestions": "Вопросов пока нет.",
+    "startConversation": "Для начала игры, задайте первый вопрос",
+    "thinking": "Думаю...",
+    "generatingWord": "🎲 Генерирую секретное слово..."
   },
   "modal": {
     "youWon": "Вы выиграли!",
     "playerWon": "выиграл!",
     "youLost": "Вы проиграли.",
     "correctAnswer": "Правильный ответ:"
+  },
+  "settings": {
+    "gameLanguage": "Язык игры"
   }
 }
