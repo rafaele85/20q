@@ -1,5 +1,7 @@
 import type { Server, Socket } from 'socket.io';
 import type { FastifyInstance } from 'fastify';
+import type { SupportedLanguage } from '@20q/types';
+import { DEFAULT_LANGUAGE } from '@20q/types';
 import { roomService } from './room.js';
 import { playerService } from './player.js';
 import { roundService } from './round.js';
@@ -28,6 +30,7 @@ export class SocketService {
     socket.on('ping', (timestamp) => this.handlePing(socket, timestamp));
     socket.on('room:create', (data) => this.handleRoomCreate(socket, data));
     socket.on('room:join', (data) => this.handleRoomJoin(socket, data));
+    socket.on('room:get_state', (data) => this.handleRoomGetState(socket, data));
     socket.on('round:start', (data) => this.handleRoundStart(socket, data));
     socket.on('round:reset', (data) => this.handleRoundReset(socket, data));
     socket.on('question:submit', (data) => this.handleQuestionSubmit(socket, data));
@@ -67,9 +70,10 @@ export class SocketService {
   private handleRoomCreate(socket: Socket, data: unknown) {
     try {
       const {
- hostId, hostNickname, avatar, 
-} = data as { hostId?: string; hostNickname?: string; avatar?: string };
+ hostId, hostNickname, avatar, language,
+} = data as { hostId?: string; hostNickname?: string; avatar?: string; language?: SupportedLanguage };
       const actualHostId = hostId || socket.id;
+      const actualLanguage = language || DEFAULT_LANGUAGE;
       
       if (!hostNickname || !avatar) {
         socket.emit('room:created', {
@@ -80,7 +84,7 @@ export class SocketService {
         return;
       }
       
-      const room = roomService.createRoom(actualHostId);
+      const room = roomService.createRoom(actualHostId, actualLanguage);
       
       // Add the host as the first player
       const updatedRoom = playerService.addPlayerToRoom({
@@ -160,6 +164,48 @@ export class SocketService {
       socket.emit('room:joined', {
         success: false,
         error: error instanceof Error ? error.message : 'Failed to join room',
+      });
+    }
+  }
+
+  private handleRoomGetState(socket: Socket, data: unknown) {
+    try {
+      const { roomId } = data as { roomId?: string };
+      
+      if (!roomId) {
+        socket.emit('room:state', {
+          success: false,
+          error: 'Room ID is required',
+        });
+        
+        return;
+      }
+
+      const room = roomService.getRoomById(roomId);
+      
+      if (!room) {
+        socket.emit('room:state', {
+          success: false,
+          error: 'Room not found',
+        });
+        
+        return;
+      }
+
+      // Ensure socket is in the room
+      void socket.join(roomId);
+      
+      this.logger.info(`Fetching room state for ${room.code} (${roomId}) for socket ${socket.id}`);
+      
+      socket.emit('room:state', {
+        success: true,
+        room,
+      });
+    } catch (error) {
+      this.logger.error(`Error fetching room state: ${String(error)}`);
+      socket.emit('room:state', {
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to fetch room state',
       });
     }
   }

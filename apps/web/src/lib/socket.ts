@@ -1,5 +1,6 @@
 import { io, Socket } from 'socket.io-client';
-import type { ExtendedRoomState } from '@20q/types';
+import type { ExtendedRoomState, SupportedLanguage } from '@20q/types';
+import { DEFAULT_LANGUAGE } from '@20q/types';
 
 type EventCallbacks = {
   onConnect?: () => void;
@@ -21,12 +22,14 @@ const setupEventListeners = () => {
   }
 
   socket.on('connect', () => {
-    console.log('Connected to server', socket?.id);
+    console.log('🔌 SOCKET: Connected to server', socket?.id);
+    console.trace('🔌 SOCKET: Connect trace');
     callbacks.onConnect?.();
   });
 
   socket.on('disconnect', () => {
-    console.log('Disconnected from server');
+    console.log('🔌 SOCKET: Disconnected from server');
+    console.trace('🔌 SOCKET: Disconnect trace');
     callbacks.onDisconnect?.();
   });
 
@@ -92,6 +95,15 @@ const setupEventListeners = () => {
       callbacks.onRoomUpdate?.(data.room);
     }
   });
+
+  socket.on('room:state', (response) => {
+    if (response.success && response.room) {
+      console.log('🔄 FRONTEND: Room state fetched:', response.room.code);
+      callbacks.onRoomUpdate?.(response.room);
+    } else {
+      console.error('Failed to fetch room state:', response.error);
+    }
+  });
 };
 
 export const connect = (newCallbacks?: EventCallbacks) => {
@@ -140,7 +152,7 @@ export const ping = () => {
   }
 };
 
-export const createRoom = async (hostNickname: string, avatar: string, hostId?: string) => {
+export const createRoom = async (hostNickname: string, avatar: string, hostId?: string, language: SupportedLanguage = DEFAULT_LANGUAGE) => {
   if (!socket) {
     throw new Error('Socket not connected');
   }
@@ -149,6 +161,7 @@ export const createRoom = async (hostNickname: string, avatar: string, hostId?: 
     hostId, 
     hostNickname,
     avatar,
+    language,
   });
   
   return new Promise<ExtendedRoomState>((resolve, reject) => {
@@ -247,5 +260,13 @@ export const isConnected = () => {
   return socket ? socket.connected : false;
 };
 
-// Initialize socket connection immediately when module loads
-connect();
+export const fetchRoomState = (roomId: string) => {
+  if (!socket) {
+    throw new Error('Socket not connected');
+  }
+
+  // Request current room state for this room ID
+  socket.emit('room:get_state', { roomId });
+};
+
+// Socket will be initialized by App.tsx useEffect

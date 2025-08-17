@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import * as socketService from '../lib/socket';
 import { PlayerSetup } from '../components/PlayerSetup';
+import { TopLanguageSelector } from '../components/TopLanguageSelector';
+import { useLanguageNavigation } from '../lib/languageRouting';
 
 export const JoinGame = () => {
-  const navigate = useNavigate();
+  const { navigateWithLanguage } = useLanguageNavigation();
   const [nickname, setNickname] = useState('');
   const [roomCode, setRoomCode] = useState('');
   const [selectedAvatar, setSelectedAvatar] = useState('');
@@ -20,7 +21,7 @@ export const JoinGame = () => {
       const room = await socketService.joinRoom(roomCode.trim(), nickname.trim(), selectedAvatar);
       
       // Navigate to the lobby page for the joined room
-      navigate(`/room/${room.id}/lobby`, { state: { room } });
+      navigateWithLanguage(`room/${room.id}/lobby`);
     } catch (error) {
       console.error('❌ Failed to join game:', error);
     } finally {
@@ -29,11 +30,16 @@ export const JoinGame = () => {
   };
 
   const handleBack = () => {
-    navigate('/');
+    navigateWithLanguage('');
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
+      {/* Language selector in top right */}
+      <div className="absolute top-4 right-4">
+        <TopLanguageSelector />
+      </div>
+      
       <div className="text-center max-w-md mx-auto px-6">
         <div className="bg-white/5 backdrop-blur-sm border border-white/20 rounded-xl p-8 shadow-lg">
           {/* Header */}

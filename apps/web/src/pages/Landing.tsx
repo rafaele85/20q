@@ -1,23 +1,22 @@
-import { useNavigate } from 'react-router-dom';
+import { useLanguageNavigation } from '../lib/languageRouting';
+import { TopLanguageSelector } from '../components/TopLanguageSelector';
 
 export const Landing = () => {
-  const navigate = useNavigate();
+  const { navigateWithLanguage } = useLanguageNavigation();
 
   const handleNewGame = () => {
-    navigate('/new-game');
+    navigateWithLanguage('new-game');
   };
 
   const handleJoinGame = () => {
-    navigate('/join-game');
+    navigateWithLanguage('join-game');
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
-      {/* Language switcher placeholder */}
+      {/* Language selector in top right */}
       <div className="absolute top-4 right-4">
-        <div className="text-white/60 text-sm px-3 py-1 border border-white/20 rounded">
-          EN
-        </div>
+        <TopLanguageSelector />
       </div>
 
       <div className="text-center max-w-2xl mx-auto px-6">

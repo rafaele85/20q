@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import * as socketService from '../lib/socket';
 import { PlayerSetup } from '../components/PlayerSetup';
+import { TopLanguageSelector } from '../components/TopLanguageSelector';
+import { useLanguageNavigation, useCurrentLanguage } from '../lib/languageRouting';
 
 export const NewGame = () => {
-  const navigate = useNavigate();
+  const { navigateWithLanguage } = useLanguageNavigation();
+  const currentLanguage = useCurrentLanguage();
   const [nickname, setNickname] = useState('');
   const [selectedAvatar, setSelectedAvatar] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -16,10 +18,11 @@ export const NewGame = () => {
 
     setIsLoading(true);
     try {
-      const room = await socketService.createRoom(nickname.trim(), selectedAvatar);
+      const room = await socketService.createRoom(nickname.trim(), selectedAvatar, undefined, currentLanguage);
       
       // Navigate to the lobby page for the created room
-      navigate(`/room/${room.id}/lobby`, { state: { room } });
+      console.log('🧭 NAVIGATION: NewGame -> Lobby, room:', room.code, room.id);
+      navigateWithLanguage(`room/${room.id}/lobby`);
     } catch (error) {
       console.error('Failed to create game:', error);
     } finally {
@@ -28,11 +31,16 @@ export const NewGame = () => {
   };
 
   const handleBack = () => {
-    navigate('/');
+    navigateWithLanguage('');
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
+      {/* Language selector in top right */}
+      <div className="absolute top-4 right-4">
+        <TopLanguageSelector />
+      </div>
+      
       <div className="text-center max-w-md mx-auto px-6">
         <div className="bg-white/5 backdrop-blur-sm border border-white/20 rounded-xl p-8 shadow-lg">
           {/* Header */}

@@ -1,5 +1,6 @@
 import { randomUUID } from 'crypto';
-import type { RoomState, RoundState } from '@20q/types';
+import type { RoomState, RoundState, SupportedLanguage } from '@20q/types';
+import { DEFAULT_LANGUAGE } from '@20q/types';
 
 type RoundStatus = 'idle' | 'active' | 'concluded';
 
@@ -30,7 +31,7 @@ export class RoomService {
     return result;
   }
 
-  createRoom(hostId: string) {
+  createRoom(hostId: string, language: SupportedLanguage = DEFAULT_LANGUAGE) {
     const code = this.generateRoomCode();
     const roomId = randomUUID();
     
@@ -44,6 +45,7 @@ export class RoomService {
       settings: {
         maxPlayers: 8,
         questionsLimit: 20,
+        language,
       },
       createdAt: new Date().toISOString(),
       currentRound: null,

@@ -1,5 +1,6 @@
 import type { ExtendedRoomState } from '@20q/types';
 import { TopRightDropdown } from './TopRightDropdown';
+import { TopLanguageSelector } from './TopLanguageSelector';
 import * as userService from '../services/userService';
 
 type GameHeaderProps = {
@@ -16,7 +17,11 @@ export const GameHeader = ({
   const userAvatar = currentRoom ? userService.getCurrentUserAvatar(currentRoom) : undefined;
   
   return (
-    <div className="relative flex justify-between items-start p-6">
+    <div className="flex items-start justify-between p-6">
+      {/* Left spacer for symmetry */}
+      <div className="w-32"></div>
+      
+      {/* Center title area */}
       <div className="flex-1 flex flex-col items-center">
         <div className="flex items-center mb-2">
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">20Q Game</h1>
@@ -30,8 +35,11 @@ export const GameHeader = ({
           Challenge the AI Game Master with yes/no questions
         </p>
       </div>
-      <div className="absolute top-6 right-6">
-        {currentRoom && userAvatar ? (
+      
+      {/* Right controls area */}
+      <div className="flex items-start gap-3">
+        <TopLanguageSelector />
+        {currentRoom ? (
           <TopRightDropdown 
             show={true} 
             onQuit={onQuit}

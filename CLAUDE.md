@@ -140,6 +140,11 @@ npm run dev
 ```
 This runs both the API server (port 3000) and web frontend (port 5173+) simultaneously.
 
+**IMPORTANT**: Always use standard ports:
+- API Server: http://localhost:3000 
+- Frontend: http://localhost:5173
+- If ports are in use, kill existing processes instead of using alternative ports
+
 **Option 2: Start Individually**
 ```bash
 # Terminal 1 - API Server
@@ -253,35 +258,14 @@ Most coding standards are automatically enforced by ESLint/TypeScript (see .esli
 ## Current Status
 **Phase**: Core Game Logic  
 **Completed**: Iteration 27 - Win/Lose Modal System with lobby return functionality
-**Current Iteration**: 28 - MCP Agent Framework (Ready to start Step 1)
+**Current Iteration**: 31 - UI Polish Complete (Ready for Phase 4 - Database & Polish)
 **Blockers**: None
 
 **MCP Documentation**: See `MCP_ARCHITECTURE.md` for comprehensive research and implementation plan
 
 ### Recent Changes
-- **Iteration 1**: Set up npm workspaces monorepo with root package.json, TypeScript base config, and folder structure
-- **Iteration 2**: Created packages/config with comprehensive ESLint rules from LINTER-RULES.txt and strict TypeScript configuration
-- **Iteration 3**: Created apps/api with Fastify server, TypeScript configuration, and working health check endpoint
-- **Iteration 4**: Created apps/web with Vite + React + TypeScript, Tailwind CSS, routing, and "20Q Game" homepage
-- **Iteration 5**: Created packages/types with shared TypeScript types (RoomState, RoundState, Player, etc.) and Zod schemas for WebSocket validation, successfully integrated in both API and web apps
-- **Iteration 6**: Added Prisma ORM to apps/api with SQLite database, created schema.prisma with User model, verified Prisma CLI functionality
-- **Iteration 7**: Defined complete database schema with User, Room, Round, Word models and relations, created SQLite database with all tables
-- **Iteration 8**: Integrated Socket.IO server with Fastify, added connection/disconnection logging, configured CORS for web client, enhanced check-all script with unused code and circular dependency detection
-- **Iteration 9**: Implemented Socket.IO client in web app with connection status indicator, ping/pong latency testing, and bidirectional communication with server
-- **Iteration 10**: Created in-memory room management system with unique 6-character room codes, WebSocket room creation events, and UI for displaying generated room codes
-- **Iteration 11**: Implemented room joining system with player name validation, Socket.IO room broadcasting, player disconnect cleanup, and join room UI form
-- **Iteration 12**: Added round state management with idle→active→concluded transitions, host-only round start permissions, real-time UI updates, and proper button visibility controls
-- **Iteration 13**: Implemented turn order system with round-robin player rotation, turn tracking via advanceTurn()/getCurrentTurnPlayer() methods, server-side turn logging, and real-time current turn display in UI
-- **Iteration 14**: Added question submission with form validation, server-side question logging, automatic turn advancement after questions, and real-time event broadcasting to all players
-- **Iteration 15**: Implemented mock answer system with hardcoded "yes" responses, question history display in chronological order, refactored UI components using JSX variables and subcomponents for cleaner conditional rendering
-- **Iteration 16**: Simplified game mechanics by removing separate guess forms and handlers - players now ask "Is it apple?" as regular questions instead of using dedicated guess submission system
-- **Iteration 17**: Implemented complete win/lose conditions with hardcoded "apple" secret word, pattern-based win detection for "Is it apple?" variations, animated modal system displaying win/lose results with emojis, and real-time round completion broadcasting
-- **Iteration 18**: Replaced exhaustive question lists with efficient binary search tree, reduced from 60+ questions to 10 strategic questions, implemented question normalization (auto-removes question marks), each word now has unique "fingerprint" of YES answers allowing identification in maximum 5 questions
-- **Iteration 19**: Created packages/llm with comprehensive LLM integration including OpenAI adapter, question validation system, and secret word generation. Implemented modular LLM architecture supporting both OpenAI and future Claude APIs, with unified prompt loading system and proper error handling
-- **Iteration 20**: Refactored UI components and implemented synchronized loading states. Extracted Header, ActionButtons, and GameResultModal components from Home.tsx with enforced named exports. Replaced dual boolean flags with single processingStatus enum and implemented server-side status broadcasting to all players. Added synchronized loading animations for word generation and question processing, fixing UI display issues where loading states weren't visible to all players
-- **Iteration 21-23**: Implemented LLM question validation system, static word list with random selection, and question limit with lose condition. Added comprehensive error handling for invalid questions and proper round completion mechanics
-- **Iteration 24**: Created dedicated landing page with game title, description, and navigation to New Game/Join Game pages
-- **Iteration 25**: Enhanced lobby UI with complete navigation flow - New Game and Join Game pages with nickname input, avatar selection, player management, invite links, and dropdown menus. Established "no defaults/fallbacks" coding rule and cleaned up duplicate state management
-- **Iteration 26**: Enhanced game UI layout with left sidebar player avatars and turn highlighting, moved current turn indicator to top, improved question history styling with multi-line text area and reverse chronological order (newest first)
-- **Iteration 27**: Implemented Win/Lose Modal System with animated popups for game completion scenarios, "Continue" button returning to lobby, and proper z-index layering
+- **Iteration 1-27**: [Previous iterations detailed in git history]
 - **Iteration 28**: Complete MCP Agent Framework implementation with JSON-RPC 2.0 server, Socket.IO bridge to existing game infrastructure, intelligent agent player with personality-based decision making (AI-Sherlock, AI-Maverick, AI-Sage), comprehensive testing scripts, and full compliance with Model Context Protocol specification 2025-06-18
+- **Iteration 29**: LLM Player Agent with optimized strategic action generation, personality-based decision making, and comprehensive testing
+- **Iteration 30**: Mixed Human-AI Games with AI naming convention, natural turn timing, and seamless multiplayer integration  
+- **Iteration 31**: UI Polish Complete - Fixed question history scrollbar with auto-hide on hover, implemented smooth auto-scroll to newest questions, and updated documentation to reflect completed priority tasks

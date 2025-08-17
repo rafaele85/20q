@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import type { ExtendedRoomState } from '@20q/types';
 import * as socketService from '../lib/socket';
+import { useLanguageNavigation } from '../lib/languageRouting';
 
 type SocketCallbacks = {
   onRoomUpdate?: (room: ExtendedRoomState) => void;
@@ -12,7 +12,7 @@ type SocketCallbacks = {
 };
 
 export const useGameSocket = (callbacks?: SocketCallbacks) => {
-  const navigate = useNavigate();
+  const { navigateWithLanguage } = useLanguageNavigation();
   const [connected, setConnected] = useState(() => socketService.isConnected());
   const [currentRoom, setCurrentRoom] = useState<ExtendedRoomState | null>(null);
 
@@ -40,7 +40,7 @@ export const useGameSocket = (callbacks?: SocketCallbacks) => {
 
   const handleQuitGame = () => {
     setCurrentRoom(null);
-    navigate('/');
+    navigateWithLanguage('');
   };
 
   return {

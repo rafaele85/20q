@@ -1,12 +1,13 @@
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import type { ExtendedRoomState } from '@20q/types';
 import { WaitingForWordGeneration } from '../components/WaitingForWordGeneration';
 import { GameLayout } from '../components/GameLayout';
 import { useGameSocket } from '../hooks/useGameSocket';
+import { useLanguageNavigation } from '../lib/languageRouting';
 
 export const WordGenerationPage = () => {
-  const navigate = useNavigate();
+  const { navigateWithLanguage } = useLanguageNavigation();
   const location = useLocation();
   
   const {
@@ -18,7 +19,7 @@ export const WordGenerationPage = () => {
     onRoomUpdate: (room) => {
       // Navigate to active game when word generation is complete
       if (room.currentRound && room.processingStatus === 'idle') {
-        navigate(`/room/${room.id}/game`, { state: { room } });
+        navigateWithLanguage(`room/${room.id}/game`);
       }
     },
   });

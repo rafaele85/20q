@@ -1,14 +1,16 @@
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import type { ExtendedRoomState } from '@20q/types';
 import * as socketService from '../lib/socket';
 import { WaitingForRoundStart } from '../components/WaitingForRoundStart';
 import { GameLayout } from '../components/GameLayout';
 import { useGameSocket } from '../hooks/useGameSocket';
+import { useLanguageNavigation } from '../lib/languageRouting';
 
 export const LobbyPage = () => {
-  const navigate = useNavigate();
+  const { navigateWithLanguage } = useLanguageNavigation();
   const location = useLocation();
+  const params = useParams<{ roomId: string }>();
   
   const {
  connected, currentRoom, setCurrentRoom, handleQuitGame, 
@@ -16,38 +18,56 @@ export const LobbyPage = () => {
     onRoomUpdate: (room) => {
       // Navigate to word generation when round starts
       if (room.processingStatus === 'generating-word') {
-        navigate(`/room/${room.id}/generating`, { state: { room } });
+        navigateWithLanguage(`room/${room.id}/generating`);
       }
       // Navigate to active game when round is active and ready
       else if (room.currentRound && room.processingStatus === 'idle') {
-        navigate(`/room/${room.id}/game`, { state: { room } });
+        navigateWithLanguage(`room/${room.id}/game`);
       }
     },
   });
 
   useEffect(() => {
-    // Set room from navigation state if available
+    // Set room from navigation state if available (for immediate display)
     const state = location.state as { room?: ExtendedRoomState };
+    
+    console.log('🏠 LOBBY: useEffect triggered');
+    console.log('🏠 LOBBY: params.roomId:', params.roomId);
+    console.log('🏠 LOBBY: currentRoom:', currentRoom ? `${currentRoom.code} (${currentRoom.id})` : 'null');
+    console.log('🏠 LOBBY: state.room:', state?.room ? `${state.room.code} (${state.room.id})` : 'null');
 
     if (state?.room && !currentRoom) {
+      console.log('🏠 LOBBY: Setting room from navigation state');
       setCurrentRoom(state.room);
+    }
+    // If we have roomId but no room state, fetch it from backend
+    else if (params.roomId && !currentRoom) {
+      console.log('🏠 LOBBY: Fetching room state from backend for room:', params.roomId);
+      socketService.fetchRoomState(params.roomId);
     }
   }, [
 location.state,
 currentRoom,
 setCurrentRoom,
+params.roomId,
 ]);
 
   const handleStartRound = async () => {
+    console.log('🚀 START ROUND: handleStartRound called');
+    console.log('🚀 START ROUND: currentRoom:', currentRoom);
+    
     if (!currentRoom) {
+      console.error('🚀 START ROUND: No currentRoom available!');
       return;
     }
 
+    console.log('🚀 START ROUND: Calling socketService.startRound with roomId:', currentRoom.id);
     try {
       await socketService.startRound(currentRoom.id);
+      console.log('🚀 START ROUND: socketService.startRound completed successfully');
       // Navigation will happen via onRoomUpdate when round starts
     } catch (error) {
-      console.error('Failed to start round:', error);
+      console.error('🚀 START ROUND: Failed to start round:', error);
     }
   };
 

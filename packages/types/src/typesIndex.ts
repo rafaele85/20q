@@ -1,4 +1,9 @@
 import { z } from 'zod';
+import { SupportedLanguage, SupportedLanguageSchema } from './languages';
+
+// Re-export language types and configurations
+export type { SupportedLanguage, LanguageConfig } from './languages';
+export { SUPPORTED_LANGUAGES, LANGUAGE_CONFIGS, SupportedLanguageSchema, getLanguageConfig, DEFAULT_LANGUAGE } from './languages';
 
 // Core game entities
 export type Player = {
@@ -11,6 +16,7 @@ export type Player = {
 export type RoomSettings = {
   maxPlayers: number;
   questionsLimit: number;
+  language: SupportedLanguage;
 }
 
 export type RoomState = {
@@ -76,6 +82,7 @@ export const PlayerSchema = z.object({
 export const RoomSettingsSchema = z.object({
   maxPlayers: z.number(),
   questionsLimit: z.number(),
+  language: SupportedLanguageSchema,
 });
 
 export const RoomStateSchema = z.object({

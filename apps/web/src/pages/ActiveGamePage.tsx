@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import type { ExtendedRoomState } from '@20q/types';
 import { ActiveRound } from '../components/ActiveRound';
 import { GameLayout } from '../components/GameLayout';
@@ -8,9 +8,10 @@ import { WinModal } from '../components/WinModal';
 import { LoseModal } from '../components/LoseModal';
 import * as socketService from '../lib/socket';
 import * as userService from '../services/userService';
+import { useLanguageNavigation } from '../lib/languageRouting';
 
 export const ActiveGamePage = () => {
-  const navigate = useNavigate();
+  const { navigateWithLanguage } = useLanguageNavigation();
   const location = useLocation();
   const [question, setQuestion] = useState('');
   const [validationError, setValidationError] = useState<{ 
@@ -29,7 +30,7 @@ export const ActiveGamePage = () => {
     onRoomUpdate: (room) => {
       // Navigate back to lobby if round ends
       if (!room.currentRound) {
-        navigate(`/room/${room.id}/lobby`, { state: { room } });
+        navigateWithLanguage(`room/${room.id}/lobby`);
       }
     },
     onQuestionAnswered: () => {
