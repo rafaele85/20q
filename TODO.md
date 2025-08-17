@@ -490,60 +490,9 @@ Before building advanced UI, need to implement basic game completion logic.
 - ✅ **Agent Intelligence**: AI-Personality-XXXX naming, strategic question generation, confidence-based guessing, comprehensive fallback systems
 - ✅ **Real-time Integration**: Event handling mirrors frontend patterns, seamless human-AI mixed gameplay support
 
-### ⭐ NEXT PRIORITY: Multilingual Support (English + Russian)
+### ⭐ NEXT PRIORITY: Database Integration & Polish (Phase 4)
 
-#### **Phase 1: Room-Level Language Selection**
-- [ ] **1.1 Host Language Selection**:
-  - [ ] Add language selector to "New Game" page (English/Russian dropdown)
-  - [ ] Store selected language in room configuration
-  - [ ] Display selected language in room lobby for all players
-  - [ ] Language is immutable once room is created (only host decides)
-
-- [ ] **1.2 Socket.IO Language Integration**:
-  - [ ] Update all Socket.IO events to include room language parameter
-  - [ ] Pass language context with every backend request
-  - [ ] Update room state to include language information
-  - [ ] Ensure language propagates to all game services
-
-#### **Phase 2: Language-Specific UI Labels and Messages**  
-- [ ] **2.1 Frontend Internationalization Setup**:
-  - [ ] Install and configure `react-i18next` for UI localization
-  - [ ] Create translation files: `en.json`, `ru.json`
-  - [ ] Implement room-based language switching (no user override)
-  - [ ] Display UI in the room's selected language for all players
-
-- [ ] **2.2 UI Text Localization**:
-  - [ ] Game interface labels (buttons, forms, navigation)
-  - [ ] Game flow messages ("Your turn", "Waiting for players", etc.)
-  - [ ] Modal content (win/lose messages, instructions)
-  - [ ] Error messages and validation feedback
-  - [ ] Player status indicators and game state descriptions
-
-#### **Phase 3: Language-Specific Secret Word Generation**
-- [ ] **3.1 LLM-Based Word Generation**:
-  - [ ] Create `secretWordGenerator.en.prompt.txt` and `secretWordGenerator.ru.prompt.txt`
-  - [ ] Generate words appropriate for the room's language
-  - [ ] Ensure cultural relevance and difficulty for each language
-  - [ ] Update `wordGeneration.ts` to accept language parameter from room
-
-#### **Phase 4: Language-Specific LLM Responses (Yes/No/Irrelevant)**
-- [ ] **4.1 Game Master Response Localization**:
-  - [ ] Create `answerQuestion.en.prompt.txt` and `answerQuestion.ru.prompt.txt`
-  - [ ] Ensure LLM responds in room's language:
-    - **English**: "yes"/"no"/"unknown"/"irrelevant"
-    - **Russian**: "да"/"нет"/"неизвестно"/"неважно"
-
-- [ ] **4.2 Question Processing in Room Language**:
-  - [ ] Create `questionValidator.en.prompt.txt` and `questionValidator.ru.prompt.txt`
-  - [ ] Language-specific validation rules and examples
-  - [ ] Cultural context for valid yes/no questions per language
-  - [ ] Language-specific error messages from LLM validation
-
-- [ ] **4.3 LLM Service Language Routing**:
-  - [ ] Update `gamemaster.ts`, `validation.ts`, `wordGeneration.ts` to accept language parameter
-  - [ ] Route to appropriate language-specific prompts based on room language
-  - [ ] Update answer parsing to handle localized response formats
-  - [ ] Ensure consistent language usage throughout game session
+Ready to proceed with database integration and production polish features from Phase 4.
 
 ### Next Steps Priority (Completed)
 1. ✅ **UI Polish - Header Centering**: **COMPLETED** - GameHeader.tsx uses `flex items-center`
@@ -551,7 +500,10 @@ Before building advanced UI, need to implement basic game completion logic.
 3. ✅ **LLM Optimization - Single Request**: **COMPLETED** - answerQuestion.prompt.txt performs both validation and answering in single request
 4. ✅ **AI Agent Strategic Questions**: **COMPLETED** - generateStrategicAction() in strategicAction.ts provides intelligent question generation
 
-## Future Enhancements
+## Future Enhancements (Deferred)
+
+### Multilingual Support (English + Russian) - SKIPPED
+*Originally planned as Phase 2, moved to future enhancements*
 
 ### Game Difficulty Implementation
 - [ ] **Implement game difficulty selection (easy-medium-hard)** which would define how difficult to guess the secret word should be

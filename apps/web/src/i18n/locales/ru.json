@@ -76,5 +76,17 @@
   },
   "settings": {
     "gameLanguage": "Язык игры"
+  },
+  "errors": {
+    "missingFields": "Отсутствуют обязательные поля",
+    "roomNotFound": "Комната не найдена",
+    "connectionLost": "Потеряно соединение с сервером",
+    "questionValidation": "Ошибка валидации вопроса"
+  },
+  "answers": {
+    "yes": "Да",
+    "no": "Нет",
+    "unknown": "Неизвестно",
+    "irrelevant": "Неважно"
   }
 }

@@ -76,5 +76,17 @@
   },
   "settings": {
     "gameLanguage": "Game Language"
+  },
+  "errors": {
+    "missingFields": "Missing required fields",
+    "roomNotFound": "Room not found",
+    "connectionLost": "Connection to server lost",
+    "questionValidation": "Question validation failed"
+  },
+  "answers": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown",
+    "irrelevant": "Irrelevant"
   }
 }

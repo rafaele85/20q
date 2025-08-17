@@ -20,7 +20,11 @@ export const JoinGame = () => {
 
     setIsLoading(true);
     try {
-      const room = await socketService.joinRoom(roomCode.trim(), nickname.trim(), selectedAvatar);
+      const room = await socketService.joinRoom({
+ roomCode: roomCode.trim(),
+playerName: nickname.trim(),
+avatar: selectedAvatar, 
+});
       
       // Navigate to the lobby page for the joined room
       navigateWithLanguage(`room/${room.id}/lobby`);

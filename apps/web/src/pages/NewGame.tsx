@@ -20,7 +20,12 @@ export const NewGame = () => {
 
     setIsLoading(true);
     try {
-      const room = await socketService.createRoom(nickname.trim(), selectedAvatar, undefined, currentLanguage);
+      const room = await socketService.createRoom({
+ hostNickname: nickname.trim(),
+avatar: selectedAvatar,
+hostId: undefined,
+language: currentLanguage, 
+});
       
       // Navigate to the lobby page for the created room
       console.log('🧭 NAVIGATION: NewGame -> Lobby, room:', room.code, room.id);

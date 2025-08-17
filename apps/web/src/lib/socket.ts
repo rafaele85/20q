@@ -152,7 +152,11 @@ export const ping = () => {
   }
 };
 
-export const createRoom = async (hostNickname: string, avatar: string, hostId?: string, language: SupportedLanguage = DEFAULT_LANGUAGE) => {
+export const createRoom = async (params: { hostNickname: string; avatar: string; hostId?: string; language?: SupportedLanguage }) => {
+  const {
+ hostNickname, avatar, hostId, language = DEFAULT_LANGUAGE, 
+} = params;
+
   if (!socket) {
     throw new Error('Socket not connected');
   }
@@ -177,7 +181,11 @@ export const createRoom = async (hostNickname: string, avatar: string, hostId?: 
   });
 };
 
-export const joinRoom = async (roomCode: string, playerName: string, avatar: string) => {
+export const joinRoom = async (params: { roomCode: string; playerName: string; avatar: string }) => {
+  const {
+ roomCode, playerName, avatar, 
+} = params;
+
   if (!socket) {
     throw new Error('Socket not connected');
   }

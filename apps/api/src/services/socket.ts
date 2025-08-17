@@ -435,7 +435,11 @@ export class SocketService {
 
       if (result.type === 'win') {
         // Update the pending question with the final answer
-        const updatedQuestionEntry = questionService.updateQuestionAnswer(roomId, pendingQuestionEntry.id, 'yes');
+        const updatedQuestionEntry = questionService.updateQuestionAnswer({
+ roomId,
+questionId: pendingQuestionEntry.id,
+answer: 'yes', 
+});
 
         // Clear processing status
         roomService.updateRoom(roomId, { processingStatus: 'idle' });
@@ -465,7 +469,11 @@ export class SocketService {
       
       if (result.type === 'lose') {
         // Update the pending question with the final answer
-        const updatedQuestionEntry = questionService.updateQuestionAnswer(roomId, pendingQuestionEntry.id, result.answer);
+        const updatedQuestionEntry = questionService.updateQuestionAnswer({
+ roomId,
+questionId: pendingQuestionEntry.id,
+answer: result.answer, 
+});
 
         // Clear processing status
         roomService.updateRoom(roomId, { processingStatus: 'idle' });

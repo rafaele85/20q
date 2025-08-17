@@ -24,9 +24,7 @@ void i18n
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: [...SUPPORTED_LANGUAGES],
     
-    interpolation: {
-      escapeValue: false, // React already escapes values
-    },
+    interpolation: { escapeValue: false }, // React already escapes values
     
     // Enable debug mode in development
     debug: false,

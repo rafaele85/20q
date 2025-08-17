@@ -38,7 +38,10 @@ export class QuestionService {
     return questionEntry;
   }
 
-  updateQuestionAnswer(roomId: string, questionId: string, answer: 'yes' | 'no' | 'unknown' | 'irrelevant') {
+  updateQuestionAnswer(params: { roomId: string; questionId: string; answer: 'yes' | 'no' | 'unknown' | 'irrelevant' }) {
+    const {
+ roomId, questionId, answer, 
+} = params;
     const room = roomService.getRoomById(roomId);
     
     if (!room || !room.currentRound) {

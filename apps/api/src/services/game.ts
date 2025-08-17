@@ -144,7 +144,11 @@ export class GameService {
     answer: 'yes' | 'no' | 'unknown' | 'irrelevant';
   }) {
     // Update the existing question with the answer
-    const questionEntry = questionService.updateQuestionAnswer(roomId, questionId, answer);
+    const questionEntry = questionService.updateQuestionAnswer({
+ roomId,
+questionId,
+answer, 
+});
 
     // Advance to next player's turn
     const { room: updatedRoom, currentTurnPlayer } = playerService.advanceTurn(roomId);

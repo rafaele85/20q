@@ -51,7 +51,7 @@ export const getAgentPersonality = (name: string): AgentPersonality => {
 
   if (!personality) {
     // Return default analytical personality if not found
-    const defaultPersonality = AGENT_PERSONALITIES['sherlock'];
+    const defaultPersonality = AGENT_PERSONALITIES.sherlock;
 
     if (!defaultPersonality) {
       throw new Error('Default sherlock personality not found');
