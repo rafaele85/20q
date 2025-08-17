@@ -10,7 +10,7 @@ export const useTranslation = () => {
   // Sync i18n language with URL language
   useEffect(() => {
     if (i18n.language !== currentLanguage) {
-      i18n.changeLanguage(currentLanguage);
+      void i18n.changeLanguage(currentLanguage);
     }
   }, [currentLanguage]);
 

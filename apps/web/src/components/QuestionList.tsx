@@ -23,7 +23,7 @@ export const QuestionList = ({ questionLog }: QuestionListProps) => {
           behavior: 'smooth',
         });
       }
-    }, 50);
+    }, 50); // eslint-disable-line no-magic-numbers -- Auto-scroll delay for DOM update
 
     // Cleanup timeout on unmount or dependency change
     return () => {

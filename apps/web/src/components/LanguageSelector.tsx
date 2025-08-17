@@ -9,11 +9,13 @@ type LanguageSelectorProps = {
   disabled?: boolean;
 };
 
-export const LanguageSelector = ({ selectedLanguage, onLanguageChange, disabled }: LanguageSelectorProps) => {
+export const LanguageSelector = ({
+ selectedLanguage, onLanguageChange, disabled, 
+}: LanguageSelectorProps) => {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
-  const selectedOption = LANGUAGE_CONFIGS.find(option => option.code === selectedLanguage);
+  const selectedOption = LANGUAGE_CONFIGS.find((option) => option.code === selectedLanguage);
 
   const handleSelect = (language: SupportedLanguage) => {
     onLanguageChange(language);

@@ -13,13 +13,10 @@ const translationMap = {
 
 // Build resources object dynamically from supported languages
 const resources = Object.fromEntries(
-  SUPPORTED_LANGUAGES.map(lang => [
-    lang,
-    { translation: translationMap[lang] }
-  ])
+  SUPPORTED_LANGUAGES.map((lang) => [lang, { translation: translationMap[lang] }]),
 );
 
-i18n
+void i18n
   .use(initReactI18next)
   .init({
     resources,

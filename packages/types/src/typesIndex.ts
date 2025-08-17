@@ -3,7 +3,9 @@ import { SupportedLanguage, SupportedLanguageSchema } from './languages';
 
 // Re-export language types and configurations
 export type { SupportedLanguage, LanguageConfig } from './languages';
-export { SUPPORTED_LANGUAGES, LANGUAGE_CONFIGS, SupportedLanguageSchema, getLanguageConfig, DEFAULT_LANGUAGE } from './languages';
+export {
+ SUPPORTED_LANGUAGES, LANGUAGE_CONFIGS, SupportedLanguageSchema, getLanguageConfig, DEFAULT_LANGUAGE, 
+} from './languages';
 
 // Core game entities
 export type Player = {

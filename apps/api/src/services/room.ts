@@ -1,5 +1,7 @@
 import { randomUUID } from 'crypto';
-import type { RoomState, RoundState, SupportedLanguage } from '@20q/types';
+import type {
+ RoomState, RoundState, SupportedLanguage, 
+} from '@20q/types';
 import { DEFAULT_LANGUAGE } from '@20q/types';
 
 type RoundStatus = 'idle' | 'active' | 'concluded';

@@ -7,7 +7,7 @@ export const TopLanguageSelector = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { changeLanguage, currentLanguage } = useLanguageChanger();
 
-  const selectedOption = LANGUAGE_CONFIGS.find(option => option.code === currentLanguage);
+  const selectedOption = LANGUAGE_CONFIGS.find((option) => option.code === currentLanguage);
 
   const handleSelect = (language: SupportedLanguage) => {
     changeLanguage(language);

@@ -21,9 +21,8 @@ export const LobbyPage = () => {
       // Navigate to word generation when round starts
       if (room.processingStatus === 'generating-word') {
         navigateWithLanguage(`room/${room.id}/generating`);
-      }
-      // Navigate to active game when round is active and ready
-      else if (room.currentRound && room.processingStatus === 'idle') {
+      } else if (room.currentRound && room.processingStatus === 'idle') {
+        // Navigate to active game when round is active and ready
         navigateWithLanguage(`room/${room.id}/game`);
       }
     },
@@ -41,9 +40,8 @@ export const LobbyPage = () => {
     if (state?.room && !currentRoom) {
       console.log('🏠 LOBBY: Setting room from navigation state');
       setCurrentRoom(state.room);
-    }
-    // If we have roomId but no room state, fetch it from backend
-    else if (params.roomId && !currentRoom) {
+    } else if (params.roomId && !currentRoom) {
+      // If we have roomId but no room state, fetch it from backend
       console.log('🏠 LOBBY: Fetching room state from backend for room:', params.roomId);
       socketService.fetchRoomState(params.roomId);
     }
@@ -60,6 +58,7 @@ params.roomId,
     
     if (!currentRoom) {
       console.error('🚀 START ROUND: No currentRoom available!');
+
       return;
     }
 

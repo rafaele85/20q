@@ -17,16 +17,26 @@ export type LanguageConfig = {
 };
 
 export const LANGUAGE_CONFIGS: LanguageConfig[] = [
-  { code: 'en', name: 'English', flag: '🇺🇸' },
-  { code: 'ru', name: 'Русский', flag: '🇷🇺' },
+  {
+ code: 'en',
+name: 'English',
+flag: '🇺🇸', 
+},
+{
+ code: 'ru',
+name: 'Русский',
+flag: '🇷🇺', 
+},
 ];
 
 // Helper function to get language config by code
 export const getLanguageConfig = (code: SupportedLanguage): LanguageConfig => {
-  const config = LANGUAGE_CONFIGS.find(lang => lang.code === code);
+  const config = LANGUAGE_CONFIGS.find((lang) => lang.code === code);
+
   if (!config) {
     throw new Error(`Language config not found for: ${code}`);
   }
+
   return config;
 };
 

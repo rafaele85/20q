@@ -1,4 +1,6 @@
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import {
+ useParams, useNavigate, useLocation, 
+} from 'react-router-dom';
 import type { SupportedLanguage } from '@20q/types';
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@20q/types';
 
@@ -19,10 +21,14 @@ export const useLanguageNavigation = () => {
   const navigateWithLanguage = (path: string, options?: { replace?: boolean; state?: unknown }) => {
     const cleanPath = path.startsWith('/') ? path.slice(1) : path;
     const fullPath = `/${currentLanguage}/${cleanPath}`;
+
     navigate(fullPath, options);
   };
 
-  return { navigateWithLanguage, currentLanguage };
+  return {
+ navigateWithLanguage,
+currentLanguage, 
+};
 };
 
 // Change language while preserving the current path
@@ -42,14 +48,19 @@ export const useLanguageChanger = () => {
     }
     
     const newPath = pathParts.join('/');
+
     navigate(newPath + location.search, { replace: true });
   };
 
-  return { changeLanguage, currentLanguage };
+  return {
+ changeLanguage,
+currentLanguage, 
+};
 };
 
 // Create a language-prefixed URL
 export const createLanguageUrl = (language: SupportedLanguage, path: string): string => {
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+
   return `/${language}/${cleanPath}`;
 };
