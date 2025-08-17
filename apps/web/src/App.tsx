@@ -11,6 +11,7 @@ import { ActiveGamePage } from './pages/ActiveGamePage';
 import Home from './pages/Home';
 import * as socketService from './lib/socket';
 import { DEFAULT_LANGUAGE } from '@20q/types';
+import './i18n/i18nIndex';
 
 const App = () => {
   useEffect(() => {

@@ -1,0 +1,66 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "back": "Back",
+    "continue": "Continue",
+    "quit": "Quit Game",
+    "connected": "Connected",
+    "disconnected": "Disconnected"
+  },
+  "landing": {
+    "title": "20Q",
+    "subtitle": "Twenty Questions",
+    "challenge": "Challenge your mind in this classic guessing game!",
+    "description": "An AI Game Master thinks of a secret word, and you have 20 yes/no questions to figure it out.",
+    "mystery": "Can you solve the mystery before running out of questions?",
+    "howToPlay": "How to Play:",
+    "rule1": "Ask yes/no questions to narrow down the secret word",
+    "rule2": "You have 20 questions maximum per round",
+    "rule3": "Make your final guess by asking \"Is it [word]?\"",
+    "rule4": "Play with friends or challenge yourself solo",
+    "newGame": "New Game",
+    "joinGame": "Join Game"
+  },
+  "newGame": {
+    "title": "New Game",
+    "description": "Create a room and invite your friends",
+    "gameSettings": "Game Settings",
+    "questionLimit": "Question Limit",
+    "difficulty": "Difficulty",
+    "roomType": "Room Type",
+    "medium": "Medium",
+    "private": "Private",
+    "createGame": "Create Game",
+    "creating": "Creating..."
+  },
+  "joinGame": {
+    "title": "Join Game",
+    "description": "Enter room code to join existing game",
+    "roomCode": "Room Code",
+    "join": "Join",
+    "joining": "Joining..."
+  },
+  "playerSetup": {
+    "nickname": "Your Nickname",
+    "selectAvatar": "Select Your Avatar"
+  },
+  "lobby": {
+    "startRound": "🎯 Start Round",
+    "waitingForHost": "⏳ Waiting for host to start the game",
+    "hostWillStart": "will start the round when ready",
+    "loadingRoom": "Loading room..."
+  },
+  "game": {
+    "yourTurn": "Your turn!",
+    "waitingForAnswer": "Waiting for answer...",
+    "questionPlaceholder": "Ask your question (e.g., Is it alive? Is it apple?)",
+    "submit": "Submit",
+    "questionsRemaining": "questions remaining"
+  },
+  "modal": {
+    "youWon": "You won!",
+    "playerWon": "won!",
+    "youLost": "You lost.",
+    "correctAnswer": "Correct answer:"
+  }
+}
