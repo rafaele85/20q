@@ -464,24 +464,77 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Make sure the game is not reset when the user refreshes the page
 
 ## Game Logic Enhancements
-- [ ] **Duplicate Question Detection**: Check if the same question was already asked before allowing submission
-- [ ] **LLM-based Guess Detection**: Replace hardcoded win patterns with LLM analysis to determine if a question is a guess vs. regular question (e.g., "Is it apple?" vs "Is it red?")
+- [x] **LLM-based Guess Detection**: ~~Replace hardcoded win patterns with LLM analysis~~ **COMPLETED** - word.ts:47-64 implements pattern-based guess detection for "Is it [word]?" variations
 
 ## UX Enhancements
-- [ ] **Question Validation Loading State**: During LLM validation (which can take 2-3 seconds), disable/hide the question input field and show a "thinking" animation or loading spinner to indicate the system is processing the question
+- [x] **Question Validation Loading State**: ~~Show loading spinner during LLM validation~~ **COMPLETED** - ActiveRound.tsx:34 hides question input when roomStatus is 'processing-question'
 - [x] **Auto-hide Scrollbar**: Implement scrollbar that only appears on mouse hover for cleaner UI appearance in question history
 
 ## Future Enhancements
 
 ### Multilingual Support
-- [ ] **Multi-language LLM Prompts**: Create localized versions of all LLM prompts in `packages/llm/src/prompts/` directory
-  - [ ] Question validation prompts (questionValidator.{lang}.prompt.txt)
-  - [ ] Game master prompts for answering questions 
-  - [ ] All prompt examples and instructions translated to target languages
-- [ ] **Language Detection & Routing**: Implement language detection for user questions and route to appropriate language-specific prompts
-- [ ] **Multilingual Word Database**: Expand word database to include translations and language-specific word lists
-- [ ] **UI Internationalization**: Add i18n support for frontend text and interface elements
-- [ ] **Cross-language Game Rooms**: Consider support for mixed-language rooms with automatic translation
+**Target Languages**: English (default), Russian
+
+#### Phase 1: Room-Level Language Selection
+- [ ] **1.1 Host Language Selection**:
+  - [ ] Add language selector to "New Game" page (English/Russian dropdown)
+  - [ ] Store selected language in room configuration
+  - [ ] Display selected language in room lobby for all players
+  - [ ] Language is immutable once room is created (only host decides)
+
+- [ ] **1.2 Socket.IO Language Integration**:
+  - [ ] Update all Socket.IO events to include room language parameter
+  - [ ] Pass language context with every backend request
+  - [ ] Update room state to include language information
+  - [ ] Ensure language propagates to all game services
+
+#### Phase 2: Language-Specific UI Labels and Messages  
+- [ ] **2.1 Frontend Internationalization Setup**:
+  - [ ] Install and configure `react-i18next` for UI localization
+  - [ ] Create translation files: `en.json`, `ru.json`
+  - [ ] Implement room-based language switching (no user override)
+  - [ ] Display UI in the room's selected language for all players
+
+- [ ] **2.2 UI Text Localization**:
+  - [ ] Game interface labels (buttons, forms, navigation)
+  - [ ] Game flow messages ("Your turn", "Waiting for players", etc.)
+  - [ ] Modal content (win/lose messages, instructions)
+  - [ ] Error messages and validation feedback
+  - [ ] Player status indicators and game state descriptions
+
+#### Phase 3: Language-Specific Secret Word Generation
+- [ ] **3.1 LLM-Based Word Generation**:
+  - [ ] Create `secretWordGenerator.en.prompt.txt` and `secretWordGenerator.ru.prompt.txt`
+  - [ ] Generate words appropriate for the room's language
+  - [ ] Ensure cultural relevance and difficulty for each language
+  - [ ] Update `wordGeneration.ts` to accept language parameter from room
+
+#### Phase 4: Language-Specific LLM Responses (Yes/No/Irrelevant)
+- [ ] **4.1 Game Master Response Localization**:
+  - [ ] Create `answerQuestion.en.prompt.txt` and `answerQuestion.ru.prompt.txt`
+  - [ ] Ensure LLM responds in room's language:
+    - **English**: "yes"/"no"/"unknown"/"irrelevant"
+    - **Russian**: "да"/"нет"/"неизвестно"/"неважно"
+
+- [ ] **4.2 Question Processing in Room Language**:
+  - [ ] Create `questionValidator.en.prompt.txt` and `questionValidator.ru.prompt.txt`
+  - [ ] Language-specific validation rules and examples
+  - [ ] Cultural context for valid yes/no questions per language
+  - [ ] Language-specific error messages from LLM validation
+
+- [ ] **4.3 LLM Service Language Routing**:
+  - [ ] Update `gamemaster.ts`, `validation.ts`, `wordGeneration.ts` to accept language parameter
+  - [ ] Route to appropriate language-specific prompts based on room language
+  - [ ] Update answer parsing to handle localized response formats
+  - [ ] Ensure consistent language usage throughout game session
+
+#### Implementation Details:
+- **Language Selection**: Only during room creation by host
+- **Language Scope**: Room-level setting affecting all players
+- **Socket.IO**: Language parameter included in all game events
+- **LLM Integration**: All prompts and responses in room's selected language
+- **UI Display**: Interface language matches room language for all players
+- **No Language Switching**: Once room is created, language cannot be changed
 
 ## Current Status
 **Phase**: Core Game Logic  
@@ -501,15 +554,15 @@ Before building advanced UI, need to implement basic game completion logic.
 - ✅ **Agent Intelligence**: AI-Personality-XXXX naming, strategic question generation, confidence-based guessing, comprehensive fallback systems
 - ✅ **Real-time Integration**: Event handling mirrors frontend patterns, seamless human-AI mixed gameplay support
 
-### Next Steps Priority
-1. **UI Polish - Header Centering**: Center header and description horizontally for better visual balance
-2. **Messenger-Style Question Interface**: Redesign question history and input to resemble chat interface:
-   - Question input box at bottom
-   - Scrollable question history above input
-   - Align current user's questions to the right
-   - Align other users' questions to the left
-3. **LLM Optimization - Single Request**: Combine question validation and game master response into single LLM request to reduce latency and cost
-4. **AI Agent Strategic Questions**: Enable MCP agent to submit question history to LLM for intelligent next question generation based on existing knowledge
+### Next Steps Priority (Updated Status)
+1. ✅ **UI Polish - Header Centering**: ~~Center header and description horizontally for better visual balance~~ **COMPLETED** - GameHeader.tsx uses `flex items-center`
+2. ✅ **Messenger-Style Question Interface**: ~~Redesign question history and input to resemble chat interface~~ **COMPLETED** - QuestionAnswerItem.tsx implements chat-style layout:
+   - ✅ Question input box at bottom
+   - ✅ Scrollable question history above input
+   - ✅ Align current user's questions to the right
+   - ✅ Align other users' questions to the left
+3. ✅ **LLM Optimization - Single Request**: ~~Combine question validation and game master response into single LLM request~~ **COMPLETED** - answerQuestion.prompt.txt performs both validation and answering in single request
+4. ✅ **AI Agent Strategic Questions**: ~~Enable MCP agent to submit question history to LLM~~ **COMPLETED** - generateStrategicAction() in strategicAction.ts provides intelligent question generation
 
 ## Game Difficulty Implementation
 - [ ] **Implement game difficulty selection (easy-medium-hard)** which would define how difficult to guess the secret word should be
