@@ -66,7 +66,9 @@ export class SocketService {
 
   private handleRoomCreate(socket: Socket, data: unknown) {
     try {
-      const { hostId, hostNickname, avatar } = data as { hostId?: string; hostNickname?: string; avatar?: string };
+      const {
+ hostId, hostNickname, avatar, 
+} = data as { hostId?: string; hostNickname?: string; avatar?: string };
       const actualHostId = hostId || socket.id;
       
       if (!hostNickname || !avatar) {
@@ -107,7 +109,9 @@ export class SocketService {
 
   private handleRoomJoin(socket: Socket, data: unknown) {
     try {
-      const { roomCode, playerName, avatar } = data as { roomCode?: string; playerName?: string; avatar?: string };
+      const {
+ roomCode, playerName, avatar, 
+} = data as { roomCode?: string; playerName?: string; avatar?: string };
       const playerId = socket.id;
       
       if (!roomCode || !playerName || !avatar) {

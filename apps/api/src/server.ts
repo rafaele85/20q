@@ -18,7 +18,13 @@ const start = async () => {
     // Register CORS plugin for Fastify
     await fastify.register(cors, {
       origin: /^http:\/\/localhost:\d+$/, // Allow any localhost port for development
-      methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+      methods: [
+'GET',
+'POST',
+'PUT',
+'DELETE',
+'OPTIONS',
+],
     });
 
     // Initialize Socket.IO server BEFORE starting Fastify
@@ -33,6 +39,7 @@ const start = async () => {
     
     // Initialize socket service and handle connections BEFORE starting server
     const socketService = new SocketService(io, fastify.log);
+
     io.on('connection', (socket) => socketService.handleConnection(socket));
     
     fastify.log.info('Socket service initialized');

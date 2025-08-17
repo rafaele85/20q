@@ -23,7 +23,9 @@ export const ActiveGamePage = () => {
     secretWord: string; 
   } | null>(null);
 
-  const { connected, currentRoom, setCurrentRoom, handleQuitGame } = useGameSocket({
+  const {
+ connected, currentRoom, setCurrentRoom, handleQuitGame, 
+} = useGameSocket({
     onRoomUpdate: (room) => {
       // Navigate back to lobby if round ends
       if (!room.currentRound) {
@@ -64,10 +66,15 @@ export const ActiveGamePage = () => {
   useEffect(() => {
     // Set room from navigation state if available
     const state = location.state as { room?: ExtendedRoomState };
+
     if (state?.room && !currentRoom) {
       setCurrentRoom(state.room);
     }
-  }, [location.state, currentRoom, setCurrentRoom]);
+  }, [
+location.state,
+currentRoom,
+setCurrentRoom,
+]);
 
   const handleQuestionChange = (value: string) => {
     setQuestion(value);
@@ -95,12 +102,14 @@ export const ActiveGamePage = () => {
     }
 
     const mySocketId = socketService.getSocket()?.id;
+
     return currentRoom.currentRound.turnPlayerId === mySocketId;
   };
 
   const handleCloseGameResult = async () => {
     if (!currentRoom) {
       setGameResult(null);
+
       return;
     }
 

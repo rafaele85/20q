@@ -58,7 +58,7 @@ const generateMockResponse = (request: LLMRequest): string => {
     
     // Check what questions have already been asked to avoid duplicates
     const askedQuestions = (request.prompt.match(/Q\d+: "(.+?)" →/g) || [])
-      .map(q => q.replace(/Q\d+: "(.+?)" →/, '$1').toLowerCase());
+      .map((q) => q.replace(/Q\d+: "(.+?)" →/, '$1').toLowerCase());
     
     // Late game with strong evidence - make a guess
     if (isLateGame && promptLower.includes('food') && promptLower.includes('fruit')) {
@@ -77,13 +77,12 @@ const generateMockResponse = (request: LLMRequest): string => {
       'Is it bigger than a breadbox?',
       'Is it electronic?',
       'Is it food?',
-      'Can you hold it in your hand?'
+      'Can you hold it in your hand?',
     ];
     
     // Find first unasked question
-    const availableQuestions = strategicQuestions.filter(q => 
-      !askedQuestions.some(asked => asked.includes(q.toLowerCase().replace('?', '')))
-    );
+    const availableQuestions = strategicQuestions.filter((q) => 
+      !askedQuestions.some((asked) => asked.includes(q.toLowerCase().replace('?', ''))));
     
     const questionToAsk = availableQuestions[0] || 'Is it common?';
     

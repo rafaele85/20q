@@ -45,7 +45,8 @@ export class QuestionService {
       throw new Error('No active round to update question in');
     }
 
-    const questionIndex = room.currentRound.questionLog.findIndex(q => q.id === questionId);
+    const questionIndex = room.currentRound.questionLog.findIndex((q) => q.id === questionId);
+
     if (questionIndex === -1) {
       throw new Error('Question not found');
     }

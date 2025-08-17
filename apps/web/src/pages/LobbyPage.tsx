@@ -10,7 +10,9 @@ export const LobbyPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   
-  const { connected, currentRoom, setCurrentRoom, handleQuitGame } = useGameSocket({
+  const {
+ connected, currentRoom, setCurrentRoom, handleQuitGame, 
+} = useGameSocket({
     onRoomUpdate: (room) => {
       // Navigate to word generation when round starts
       if (room.processingStatus === 'generating-word') {
@@ -26,10 +28,15 @@ export const LobbyPage = () => {
   useEffect(() => {
     // Set room from navigation state if available
     const state = location.state as { room?: ExtendedRoomState };
+
     if (state?.room && !currentRoom) {
       setCurrentRoom(state.room);
     }
-  }, [location.state, currentRoom, setCurrentRoom]);
+  }, [
+location.state,
+currentRoom,
+setCurrentRoom,
+]);
 
   const handleStartRound = async () => {
     if (!currentRoom) {

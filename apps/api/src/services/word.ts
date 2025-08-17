@@ -3,7 +3,7 @@ import { generateSecretWord } from '@20q/llm';
 const debugLog = (message: string) => {
   const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
   
-  // eslint-disable-next-line no-console, no-undef
+  // eslint-disable-next-line no-console
   console.log(`[${timestamp}] ${message}`);
 };
 

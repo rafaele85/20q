@@ -14,9 +14,11 @@ export const QuestionHistory = ({ questionLog }: QuestionHistoryProps) => {
   }
 
   return (
-    <div className="flex-1 flex flex-col bg-white/5 rounded-lg backdrop-blur-sm border border-white/10 min-h-0">
+    <div className="h-full flex flex-col bg-white/5 rounded-lg backdrop-blur-sm border border-white/10 overflow-hidden">
       <ChatHeader questionCount={questionLog.length} />
-      <QuestionList questionLog={questionLog} />
+      <div className="flex-1 min-h-0 overflow-hidden">
+        <QuestionList questionLog={questionLog} />
+      </div>
     </div>
   );
 };
