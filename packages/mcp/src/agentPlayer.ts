@@ -8,26 +8,21 @@ import {
 } from '@20q/llm';
 import { submitQuestion, joinRoom } from './tools.js';
 import type {
-  ExtendedRoomState,
   QuestionAnswer,
   Player,
 } from '@20q/types';
-
-// Agent player configuration
-export type AgentPlayerConfig = {
-  agentName: string;
-  personality: string; // 'sherlock', 'maverick', 'sage'
-  serverUrl: string;
-  roomCode: string;
-  avatar: string;
-};
-
-// ✅ SINGLE state like frontend - no complex conversions
-let currentRoom: ExtendedRoomState | null = null;
-let mySocketId: string | null = null;
-let agentConfig: AgentPlayerConfig | null = null;
-let agentPersonality: AgentPersonality | null = null;
-let turnIsMade: boolean = false;
+import {
+  getCurrentRoom,
+  getMySocketId,
+  getAgentConfig,
+  getCurrentPersonality,
+  getTurnIsMade,
+  setAgentConfig,
+  setAgentPersonality,
+  setTurnIsMade,
+  setRoomStateChangeCallback,
+  type AgentPlayerConfig,
+} from './state.js';
 
 // Generate AI name using convention: AI-PersonalityName-UniqueId
 const generateAIName = (personality: AgentPersonality): string => {
@@ -43,15 +38,7 @@ const generateAIName = (personality: AgentPersonality): string => {
 };
 
 // ✅ Copy frontend's simple state setters
-export const setCurrentRoom = (room: ExtendedRoomState) => {
-  currentRoom = room;
-};
-
-export const setMySocketId = (socketId: string) => {
-  mySocketId = socketId;
-};
-
-export const getCurrentRoom = () => currentRoom;
+// State management functions moved to state.ts
 
 // Initialize agent player with configuration
 export const initializeAgentPlayer = (config: AgentPlayerConfig) => {
@@ -64,43 +51,50 @@ export const initializeAgentPlayer = (config: AgentPlayerConfig) => {
     agentName: aiName,
   };
   
-  agentConfig = updatedConfig;
-  agentPersonality = personality;
+  setAgentConfig(updatedConfig);
+  setAgentPersonality(personality);
+  
+  // Set up the callback to handle room state changes
+  setRoomStateChangeCallback(handleRoomStateChange);
   
   // Agent initialized with personality
 };
 
 // ✅ Copy frontend turn detection exactly
 export const isMyTurn = (): boolean => {
+  const currentRoom = getCurrentRoom();
+  
   if (!currentRoom || !currentRoom.currentRound) {
     return false;
   }
   
   // ✅ EXACT same logic as frontend
-  return currentRoom.currentRound.turnPlayerId === mySocketId;
+  return getCurrentRoom()?.currentRound?.turnPlayerId === getMySocketId();
 };
 
 // ✅ Copy frontend condition: can only act when it's my turn AND not processing
 export const canTakeAction = (): boolean => {
   // ✅ EXACT same condition as frontend RoomPanel
-  return isMyTurn() && currentRoom?.processingStatus !== 'processing-question';
+  return isMyTurn() && getCurrentRoom()?.processingStatus !== 'processing-question';
 };
 
 export const getCurrentTurnPlayerName = (): string => {
+  const currentRoom = getCurrentRoom();
+  
   if (!currentRoom || !currentRoom.currentRound) {
     return 'Unknown';
   }
 
-  const turnPlayerId = currentRoom.currentRound?.turnPlayerId;
+  const turnPlayerId = getCurrentRoom()?.currentRound?.turnPlayerId;
   
   // ✅ EXACT same logic as frontend  
-  return currentRoom.players.find((p: Player) => p.id === turnPlayerId)?.name || 'Unknown';
+  return getCurrentRoom()?.players?.find((p: Player) => p.id === turnPlayerId)?.name || 'Unknown';
 };
 
 // ✅ Copy frontend direct access pattern
 export const getQuestionHistory = (): QuestionAnswer[] => {
   // ✅ EXACT same access as frontend QuestionHistory component
-  return currentRoom?.currentRound?.questionLog || [];
+  return getCurrentRoom()?.currentRound?.questionLog || [];
 };
 
 export const getAskedQuestions = (): string[] => {
@@ -116,7 +110,7 @@ export const hasQuestionBeenAsked = (question: string): boolean => {
 
 // Join a game room as an agent player
 export const joinGameAsAgent = async () => {
-  if (!agentConfig) {
+  if (!getAgentConfig()) {
     throw new Error('Agent not initialized. Call initializeAgentPlayer() first');
   }
   
@@ -126,9 +120,9 @@ export const joinGameAsAgent = async () => {
     // Use static import
     
     const result = await joinRoom({
-      roomCode: agentConfig.roomCode,
-      agentName: agentConfig.agentName,
-      avatar: agentConfig.avatar,
+      roomCode: getAgentConfig()?.roomCode || '',
+      agentName: getAgentConfig()?.agentName || '',
+      avatar: getAgentConfig()?.avatar || '',
     });
     
     if (!result.success) {
@@ -151,24 +145,24 @@ export const joinGameAsAgent = async () => {
 export const checkIfMyTurn = () => {
   if (!canTakeAction()) {
     // ✅ EXACT same condition check as frontend
-    if (isMyTurn() && currentRoom?.processingStatus === 'processing-question') {
+    if (isMyTurn() && getCurrentRoom()?.processingStatus === 'processing-question') {
       // My turn but processing question - waiting
     }
 
     return; // Cannot take action, do nothing
   }
 
-  if (!agentConfig) {
+  if (!getAgentConfig()) {
     return;
   }
 
   // Check if turn is already made to prevent duplicate questions
-  if (turnIsMade) {
+  if (getTurnIsMade()) {
     return;
   }
 
   // Set flag IMMEDIATELY to prevent multiple scheduled calls
-  turnIsMade = true;
+  setTurnIsMade(true);
 
   // Add minimal delay for responsiveness
   const MIN_DELAY = 500;
@@ -195,7 +189,7 @@ const buildGameStateAnalysis = (): GameStateAnalysis => {
       })),
     questionsRemaining: MAX_QUESTIONS - questionHistory.length,
     currentTurnPlayer: '', // Not needed for strategic decisions
-    roundStatus: currentRoom?.roundStatus || 'idle',
+    roundStatus: getCurrentRoom()?.roundStatus || 'idle',
   };
 };
 
@@ -220,13 +214,13 @@ const getSimpleFallbackQuestion = (): string => {
 
 export const takeTurn = async () => {
   // ✅ Use EXACT same condition as frontend
-  if (!canTakeAction() || !agentConfig) {
+  if (!canTakeAction() || !getAgentConfig()) {
     return;
   }
 
   // Flag already set in checkIfMyTurn() to prevent duplicate scheduling
   
-  if (!agentPersonality) {
+  if (!getCurrentPersonality() || !getCurrentRoom()) {
     return;
   }
 
@@ -235,7 +229,18 @@ export const takeTurn = async () => {
     const gameState = buildGameStateAnalysis();
     
     // Step 2: Generate strategic action (question or guess)
-    const action = await generateStrategicAction(gameState, agentPersonality);
+    const currentPersonality = getCurrentPersonality();
+    const currentRoom = getCurrentRoom();
+    
+    if (!currentPersonality || !currentRoom) {
+      return;
+    }
+    
+    const action = await generateStrategicAction({ 
+      gameState, 
+      personality: currentPersonality, 
+      language: currentRoom.settings.language, 
+    });
     
     let questionToAsk: string;
     
@@ -247,54 +252,32 @@ export const takeTurn = async () => {
     }
 
     // Step 4: Submit the question
-    if (currentRoom?.id) {
-      await submitQuestion(currentRoom.id, questionToAsk);
+    const roomForSubmission = getCurrentRoom();
+    
+    if (roomForSubmission?.id) {
+      await submitQuestion(roomForSubmission.id, questionToAsk);
     }
   } catch {
     // Ultimate fallback if everything fails
-    if (currentRoom?.id) {
+    const roomForFallback = getCurrentRoom();
+    
+    if (roomForFallback?.id) {
       const fallbackQuestion = getSimpleFallbackQuestion();
       
-      await submitQuestion(currentRoom.id, fallbackQuestion);
+      await submitQuestion(roomForFallback.id, fallbackQuestion);
     }
   }
 };
 
 // ✅ Copy frontend onRoomUpdate pattern exactly  
-export const updateAgentState = (roomState: ExtendedRoomState) => {
-  if (!agentConfig) {
+// This function will be called after room state updates to handle turn logic
+export const handleRoomStateChange = () => {
+  if (!getAgentConfig()) {
     return;
   }
-  
-  // Reset turnIsMade flag when it's no longer my turn (same as disabling input box)
-  const wasMyTurn = currentRoom?.currentRound?.turnPlayerId === mySocketId;
-  const isNowMyTurn = roomState.currentRound?.turnPlayerId === mySocketId;
-  
-  // Debug turn changes
-  if (wasMyTurn !== isNowMyTurn) {
-    const debugLog = (message: string) => {
-      const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
-
-      // eslint-disable-next-line no-console
-      console.log(`[${timestamp}] ${message}`);
-    };
-
-    debugLog(`🔄 Turn change detected: wasMyTurn=${wasMyTurn}, isNowMyTurn=${isNowMyTurn}`);
-  }
-
-  if (wasMyTurn && !isNowMyTurn) {
-    turnIsMade = false;
-  }
-
-  // ✅ EXACT same as frontend: setCurrentRoom(room)
-  setCurrentRoom(roomState);
   
   // ✅ Copy frontend's simple turn check
   checkIfMyTurn();
 };
 
-// Get current agent config (for debugging/monitoring)
-export const getAgentConfig = () => agentConfig;
-
-// Check if agent is initialized
-export const isAgentInitialized = () => agentConfig !== null;
+// Note: getAgentConfig and isAgentInitialized are now in state.ts

@@ -1,5 +1,4 @@
-import { getSocket } from './connection.js';
-import { getCurrentRoom } from './agentPlayer.js';
+import { getSocket, getCurrentRoom } from './state.js';
 import type {
   JoinRoomArgs,
   JoinRoomResult,

@@ -4,14 +4,13 @@ import {
 } from 'socket.io-client';
 import type { MCPAgentConfig } from './types.js';
 import {
-  updateAgentState,
-  isAgentInitialized,
+  setSocket,
+  setConfig,
+  getSocket,
   setMySocketId,
-} from './agentPlayer.js';
-
-// Module state - private to this module
-let currentSocket: Socket | null = null;
-let currentConfig: MCPAgentConfig | null = null;
+  isAgentInitialized,
+  updateRoomState,
+} from './state.js';
 
 // Connect to game server
 export const connect = async (config: MCPAgentConfig) => {
@@ -22,8 +21,8 @@ export const connect = async (config: MCPAgentConfig) => {
     });
 
     socket.on('connect', () => {
-      currentSocket = socket;
-      currentConfig = config;
+      setSocket(socket);
+      setConfig(config);
       
       // ✅ Set socket ID like frontend
       if (socket.id) {
@@ -44,10 +43,12 @@ export const connect = async (config: MCPAgentConfig) => {
 
 // Disconnect from game server
 export const disconnect = () => {
-  if (currentSocket) {
-    currentSocket.disconnect();
-    currentSocket = null;
-    currentConfig = null;
+  const socket = getSocket();
+  
+  if (socket) {
+    socket.disconnect();
+    setSocket(null);
+    setConfig(null);
   }
 };
 
@@ -58,48 +59,48 @@ export const setupEventHandlers = (socket: Socket) => {
     // Agent disconnected
   });
 
-  // ✅ Copy frontend socket.on pattern exactly - ALL events call updateAgentState
+  // ✅ Copy frontend socket.on pattern exactly - ALL events call updateRoomState
   socket.on('player:joined', (data) => {
     if (isAgentInitialized()) {
-      updateAgentState(data.room);
+      updateRoomState(data.room);
     }
   });
 
   socket.on('player:left', (data) => {
     if (isAgentInitialized()) {
-      updateAgentState(data.room);
+      updateRoomState(data.room);
     }
   });
 
   socket.on('round:started', (data) => {
     if (data.success) {
       if (isAgentInitialized()) {
-        updateAgentState(data.room);
+        updateRoomState(data.room);
       }
     }
   });
 
   socket.on('room:updated', (room) => {
     if (isAgentInitialized()) {
-      updateAgentState(room);
+      updateRoomState(room);
     }
   });
 
   socket.on('room:status_changed', (data) => {
     if (isAgentInitialized()) {
-      updateAgentState(data.room);
+      updateRoomState(data.room);
     }
   });
 
   socket.on('turn:advanced', (data) => {
     if (isAgentInitialized()) {
-      updateAgentState(data.room);
+      updateRoomState(data.room);
     }
   });
 
   socket.on('question:answered', (data) => {
     if (isAgentInitialized()) {
-      updateAgentState(data.room);
+      updateRoomState(data.room);
     }
   });
 
@@ -113,14 +114,14 @@ export const setupEventHandlers = (socket: Socket) => {
 
   socket.on('round:ended', (data) => {
     if (isAgentInitialized()) {
-      updateAgentState(data.room);
+      updateRoomState(data.room);
     }
   });
 
   socket.on('round:reset', (data) => {
     if (data.success) {
       if (isAgentInitialized()) {
-        updateAgentState(data.room);
+        updateRoomState(data.room);
       }
     }
   });
@@ -128,16 +129,10 @@ export const setupEventHandlers = (socket: Socket) => {
   // ✅ Set socket ID when it becomes available
   socket.on('room:joined', (data) => {
     if (data.room && isAgentInitialized()) {
-      updateAgentState(data.room);
+      updateRoomState(data.room);
     }
   });
 };
 
-// Get current socket connection
-export const getSocket = () => currentSocket;
-
-// Get current agent configuration
-export const getConfig = () => currentConfig;
-
 // Check if agent is connected
-export const isConnected = () => currentSocket?.connected ?? false;
+export const isConnected = () => getSocket()?.connected ?? false;

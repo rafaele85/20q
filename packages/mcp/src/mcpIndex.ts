@@ -22,8 +22,6 @@ export {
 export {
   connect,
   disconnect,
-  getSocket,
-  getConfig,
   isConnected,
 } from './connection.js';
 
@@ -51,11 +49,15 @@ export {
   initializeAgentPlayer,
   joinGameAsAgent,
   takeTurn,
-  updateAgentState,
+  handleRoomStateChange,
+} from './agentPlayer.js';
+
+// Export state functions
+export {
   getAgentConfig,
   isAgentInitialized,
   type AgentPlayerConfig,
-} from './agentPlayer.js';
+} from './state.js';
 
 // Package version
 export const MCP_VERSION = '0.1.0';
