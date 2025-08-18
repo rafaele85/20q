@@ -88,9 +88,13 @@ export class GameService {
       
       debugLog(`🎯 GAME STEP 4 COMPLETED: Lose processing (${Date.now() - startLoseProcessing}ms)`);
       
+      if (!result.answer) {
+        throw new Error('No answer provided for lose condition');
+      }
+      
       return {
         type: 'lose',
-        answer: result.answer!,
+        answer: result.answer,
         secretWord: result.secretWord,
         room: updatedRoom,
       };
@@ -99,9 +103,13 @@ export class GameService {
     // Normal question - continue game
     debugLog('🎯 GAME COMPLETED: Returning continue result');
     
+    if (!result.answer) {
+      throw new Error('No answer provided for continue condition');
+    }
+    
     return {
       type: 'continue',
-      answer: result.answer!,
+      answer: result.answer,
     };
   }
 

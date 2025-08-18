@@ -168,6 +168,17 @@ const Home = () => {
     </div>
   );
 
+  const userAvatar = currentRoom ? userService.getCurrentUserAvatar(currentRoom) : null;
+  const topRightDropdown = userAvatar ? (
+    <div className="absolute top-6 right-6">
+      <TopRightDropdown 
+        show={true} 
+        onQuit={handleQuitGame}
+        userAvatar={userAvatar}
+      />
+    </div>
+  ) : null;
+
   return (
     <div className="h-screen bg-gradient-to-br from-blue-900 to-purple-900 overflow-hidden">
       <div className="flex h-full">
@@ -188,15 +199,7 @@ const Home = () => {
                 {t('landing.challenge')}
               </p>
             </div>
-            {currentRoom && userService.getCurrentUserAvatar(currentRoom) && (
-              <div className="absolute top-6 right-6">
-                <TopRightDropdown 
-                  show={true} 
-                  onQuit={handleQuitGame}
-                  userAvatar={userService.getCurrentUserAvatar(currentRoom)!}
-                />
-              </div>
-            )}
+            {topRightDropdown}
           </div>
 
           <MainContent>

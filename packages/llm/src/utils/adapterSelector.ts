@@ -11,7 +11,7 @@ const debugLog = (message: string) => {
 
 // Check if mock mode is enabled via environment variable
 const isMockMode = (): boolean => {
-  // eslint-disable-next-line no-process-env, dot-notation
+  // eslint-disable-next-line no-process-env
   const mockEnv = process.env['MOCK_LLM'];
   
   return mockEnv === 'true' || mockEnv === '1';
@@ -30,12 +30,4 @@ export const getLLMAdapter = (): LLMAdaptor => {
   debugLog('🧠 Using OpenAI adapter - tokens will be consumed');
   
   return openAIAdaptor;
-};
-
-// Helper to check if currently using mock mode
-export const isUsingMockLLM = (): boolean => isMockMode();
-
-// Helper to get current adapter name for debugging
-export const getCurrentAdapterName = (): string => {
-  return isMockMode() ? 'Mock' : 'OpenAI';
 };

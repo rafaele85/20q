@@ -5,6 +5,7 @@ import type {
   AgentPersonality,
   StrategicActionResult,
 } from './agent.js';
+import { DEFAULT_CONFIDENCE } from './agent.js';
 
 const debugLog = (message: string) => {
   const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
@@ -13,25 +14,35 @@ const debugLog = (message: string) => {
   console.log(`[${timestamp}] ${message}`);
 };
 
-export async function generateStrategicAction(
-  gameState: GameStateAnalysis,
-  personality: AgentPersonality,
-): Promise<StrategicActionResult> {
+export async function generateStrategicAction(params: {
+  gameState: GameStateAnalysis;
+  personality: AgentPersonality;
+  language: string;
+}): Promise<StrategicActionResult> {
+  const {
+    gameState,
+    personality,
+    language,
+  } = params;
+  
   try {
     debugLog('🎯 LLM START: Strategic action generation request');
     
-    const promptTemplate = loadPrompt('strategicAction.prompt.txt');
+    const promptTemplate = loadPrompt(`strategicAction.${language}.prompt.txt`);
     
     // Build question history without player names
     const questionHistory = gameState.questionsAsked
       .map((entry, index) => `Q${index + 1}: "${entry.question}" → ${entry.answer}`)
       .join('\n');
     
-    // Determine game phase
+    // Determine game phase based on game settings
     const totalQuestions = gameState.questionsAsked.length;
-    const EARLY_GAME_THRESHOLD = 5;
-    const LATE_GAME_THRESHOLD = 15;
-    const gamePhase = totalQuestions < EARLY_GAME_THRESHOLD ? 'early' : totalQuestions < LATE_GAME_THRESHOLD ? 'mid' : 'late';
+    const totalQuestionsLimit = totalQuestions + gameState.questionsRemaining;
+    const EARLY_GAME_THRESHOLD_PERCENT = 0.25; // 25% of total questions
+    const LATE_GAME_THRESHOLD_PERCENT = 0.75;  // 75% of total questions
+    const earlyGameThreshold = Math.floor(totalQuestionsLimit * EARLY_GAME_THRESHOLD_PERCENT);
+    const lateGameThreshold = Math.floor(totalQuestionsLimit * LATE_GAME_THRESHOLD_PERCENT);
+    const gamePhase = totalQuestions < earlyGameThreshold ? 'early' : totalQuestions < lateGameThreshold ? 'mid' : 'late';
     
     // Replace placeholders in the prompt
     const prompt = promptTemplate
@@ -109,7 +120,7 @@ export async function generateStrategicAction(
       actionType: parsedResponse.actionType,
       question: parsedResponse.question,
       reasoning: parsedResponse.reasoning || 'No reasoning provided',
-      confidence: parsedResponse.confidence || 0.5,
+      confidence: parsedResponse.confidence || DEFAULT_CONFIDENCE,
     };
   } catch (error) {
     return {

@@ -10,7 +10,7 @@ export type SupportedLanguage = typeof SUPPORTED_LANGUAGES[number];
 export const SupportedLanguageSchema = z.enum(SUPPORTED_LANGUAGES);
 
 // Language display configuration
-export type LanguageConfig = {
+type LanguageConfig = {
   code: SupportedLanguage;
   name: string;
   flag: string;
@@ -28,17 +28,6 @@ name: 'Русский',
 flag: '🇷🇺', 
 },
 ];
-
-// Helper function to get language config by code
-export const getLanguageConfig = (code: SupportedLanguage): LanguageConfig => {
-  const config = LANGUAGE_CONFIGS.find((lang) => lang.code === code);
-
-  if (!config) {
-    throw new Error(`Language config not found for: ${code}`);
-  }
-
-  return config;
-};
 
 // Default language
 export const DEFAULT_LANGUAGE: SupportedLanguage = 'en';

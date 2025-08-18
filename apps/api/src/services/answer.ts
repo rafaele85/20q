@@ -22,8 +22,26 @@ export class AnswerService {
     };
   }
 
-  async generateAnswer(secretWord: string, question: string): Promise<{ success: boolean; answer?: 'yes' | 'no' | 'unknown' | 'irrelevant'; error?: string; issues?: string[] }> {
-    const result = await answerQuestion(secretWord, question);
+  async generateAnswer(params: {
+    secretWord: string;
+    question: string;
+    language: string;
+  }): Promise<{
+    success: boolean;
+    answer?: 'yes' | 'no' | 'unknown' | 'irrelevant';
+    error?: string;
+    issues?: string[];
+  }> {
+    const {
+      secretWord,
+      question,
+      language,
+    } = params;
+    const result = await answerQuestion({
+      secretWord,
+      question,
+      language,
+    });
     
     if (!result.success) {
       const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
@@ -49,9 +67,16 @@ export class AnswerService {
       };
     }
     
+    if (!result.result) {
+      return {
+        success: false,
+        error: 'No result in successful LLM response',
+      };
+    }
+
     return {
       success: true,
-      answer: result.result!.answer,
+      answer: result.result.answer,
     };
   }
 
@@ -66,16 +91,32 @@ export class AnswerService {
     // Check for win condition first
     const { isWin, secretWord } = this.checkForWinCondition(roomId, question);
 
-    if (isWin) {
+    if (isWin && secretWord) {
       return {
         answer: 'yes' as const,
         isWin: true,
-        secretWord: secretWord!,
+        secretWord,
       };
     }
 
+    // Get room and validate it exists
+    const room = roomService.getRoomById(roomId);
+
+    if (!room) {
+      throw new Error('Room not found');
+    }
+
+    // Validate secretWord exists for regular questions
+    if (!secretWord) {
+      throw new Error('No active round or secret word found');
+    }
+
     // Generate regular answer for non-winning questions
-    const answerResult = await this.generateAnswer(secretWord!, question);
+    const answerResult = await this.generateAnswer({
+      secretWord,
+      question,
+      language: room.settings.language,
+    });
     
     // Check if validation failed
     if (!answerResult.success) {
@@ -84,14 +125,14 @@ export class AnswerService {
         error: answerResult.error,
         issues: answerResult.issues,
         isWin: false,
-        secretWord: secretWord!,
+        secretWord: secretWord,
       };
     }
     
     return {
-      answer: answerResult.answer!,
+      answer: answerResult.answer as 'yes' | 'no' | 'unknown' | 'irrelevant',
       isWin: false,
-      secretWord: secretWord!,
+      secretWord: secretWord,
     };
   }
 }

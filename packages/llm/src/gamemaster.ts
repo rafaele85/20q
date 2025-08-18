@@ -1,5 +1,6 @@
 import { getLLMAdapter } from './utils/adapterSelector.js';
 import { loadPrompt } from './utils/promptLoader.js';
+import { normalizeAnswerToEnglish } from './utils/i18nUtils.js';
 
 export type GameMasterResponse = {
   isValid: boolean;
@@ -29,14 +30,21 @@ const debugLog = (message: string) => {
   console.log(`[${timestamp}] ${message}`);
 };
 
-export async function answerQuestion(
-  secretWord: string,
-  question: string,
-): Promise<AnswerQuestionResult> {
+export async function answerQuestion(params: {
+  secretWord: string;
+  question: string;
+  language: string;
+}): Promise<AnswerQuestionResult> {
+  const {
+ secretWord, question, language, 
+} = params;
+
   try {
     debugLog('🧠 LLM START: Question answering request');
     
-    const promptTemplate = loadPrompt('answerQuestion.prompt.txt');
+    // Construct prompt filename based on language
+    const promptFile = `answerQuestion.${language}.prompt.txt`;
+    const promptTemplate = loadPrompt(promptFile);
     
     // Replace placeholders in the prompt
     const prompt = promptTemplate
@@ -101,6 +109,9 @@ export async function answerQuestion(
       };
     }
 
+    // Normalize answer from any language to English using shared translations
+    const normalizedAnswer = normalizeAnswerToEnglish(parsedResponse.answer, language);
+
     // Validate answer type
     const validAnswers = [
       'yes',
@@ -109,10 +120,10 @@ export async function answerQuestion(
       'irrelevant',
     ];
 
-    if (!validAnswers.includes(parsedResponse.answer)) {
+    if (!validAnswers.includes(normalizedAnswer)) {
       return {
         success: false,
-        error: `Invalid answer type: ${parsedResponse.answer}`,
+        error: `Invalid answer type: ${parsedResponse.answer} (normalized: ${normalizedAnswer})`,
       };
     }
 
@@ -120,7 +131,7 @@ export async function answerQuestion(
       success: true,
       isValid: true,
       result: {
-        answer: parsedResponse.answer,
+        answer: normalizedAnswer as 'yes' | 'no' | 'unknown' | 'irrelevant',
         reasoning: parsedResponse.reasoning,
       },
     };

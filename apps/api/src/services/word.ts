@@ -8,32 +8,15 @@ const debugLog = (message: string) => {
 };
 
 export class WordService {
-  private readonly fallbackWords = [
-    'car',
-'apple',
-'banana',
-'orange',
-'sky', 
-    'sun',
-'pliers',
-'paper clip',
-'janitor',
-'father',
-'fish',
-  ];
-
-  async generateSecretWord(): Promise<string> {
+  async generateSecretWord(language: string): Promise<string> {
     debugLog('🎯 CALLING: LLM word generation service');
     
-    const result = await generateSecretWord();
+    const result = await generateSecretWord({ language });
     
     debugLog('🎯 COMPLETED: LLM word generation service');
     
     if (!result.success) {
-      // Use fallback word if LLM generation fails
-      const randomIndex = Math.floor(Math.random() * this.fallbackWords.length);
-
-      return this.fallbackWords[randomIndex]!;
+      throw new Error(`Failed to generate secret word: ${result.error || 'Unknown error'}`);
     }
     
     return result.result.word;

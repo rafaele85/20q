@@ -69,7 +69,7 @@ export const baseConfig = [
       
       // Spacing rules
       'comma-spacing': ['error', { 'before': false, 'after': true }],
-      'dot-notation': 'error',
+      'dot-notation': 'off', // Disabled: conflicts with TypeScript index signature requirements
       'func-call-spacing': ['error', 'never'],
       'key-spacing': ['error', { 'beforeColon': false, 'afterColon': true }],
       'keyword-spacing': 'error',
@@ -166,6 +166,7 @@ export const baseConfig = [
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       '@typescript-eslint/no-unnecessary-type-assertion': 'error',
+      '@typescript-eslint/no-non-null-assertion': 'error',
       'no-restricted-syntax': [
         'error',
         {

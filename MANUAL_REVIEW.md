@@ -39,6 +39,24 @@ The following coding style rules are **NOT automatically enforced** by ESLint or
 2. Is it safe? (Does runtime data actually match the asserted type?)
 3. Could runtime validation be added for safety?
 
+### No Non-Null Assertions
+**Rule**: Avoid non-null assertions (`!`) - use proper null checking instead
+- ❌ `const result = getValue()!.property`
+- ❌ `const user = users.find(u => u.id === id)!`
+- ✅ `const value = getValue(); if (value) { const result = value.property; }`
+- ✅ `const user = users.find(u => u.id === id); if (!user) throw new Error('User not found');`
+
+**Rationale**: Non-null assertions bypass TypeScript's null safety and can cause runtime errors.
+
+### No Import Aliasing
+**Rule**: Avoid import aliasing unless there are genuine naming conflicts
+- ❌ `import { getUserData as fetchUserInfo } from './api'` (unnecessary)
+- ❌ `import { Component as MyComponent } from 'react'` (unnecessary)
+- ✅ `import { getUserData } from './api'` (clear naming)
+- ✅ `import { Button as MUIButton } from '@mui/material'; import { Button } from './Button'` (genuine conflict)
+
+**Rationale**: Import aliasing makes code harder to understand and can cause confusion about what functions actually do.
+
 ### No Conditions in Template Strings  
 **Rule**: Avoid conditional expressions within template strings for CSS classes
 - ❌ `className={\`base-class ${condition ? 'active' : 'inactive'}\`}`

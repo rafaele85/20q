@@ -48,6 +48,58 @@ rg -n -A2 -B2 "className.*text|placeholder|title|aria-label" --glob "*.tsx"
 #### Phase 3: Systematic File Review
 For critical UI components, perform manual validation:
 - Form labels and placeholders
+
+## TypeScript Best Practices
+
+### Index Signature Property Access
+**Rule**: When accessing properties on objects with index signatures (e.g., `Record<string, T>`), ALWAYS use bracket notation instead of dot notation.
+
+**Reason**: TypeScript requires bracket notation for properties accessed via index signatures to ensure type safety.
+
+**Examples**:
+```typescript
+// ❌ WRONG - TypeScript error with index signatures
+const AGENT_PERSONALITIES: Record<string, AgentPersonality> = { ... };
+const personality = AGENT_PERSONALITIES.sherlock; // Error: must use bracket notation
+
+// ✅ CORRECT - Use bracket notation
+const personality = AGENT_PERSONALITIES['sherlock'];
+```
+
+**When this applies**:
+- `Record<string, T>` types
+- Objects with `[key: string]: T` index signatures
+- Any object type where properties are accessed dynamically by string keys
+
+### Non-Null Assertions and Import Aliasing
+**Rule**: Avoid non-null assertions (`!`) and import aliasing unless absolutely necessary.
+
+**Rationale**: 
+- Non-null assertions bypass TypeScript's null safety and can cause runtime errors
+- Import aliasing makes code harder to understand and can cause naming confusion
+
+**Examples**:
+```typescript
+// ❌ WRONG - Non-null assertion bypasses safety
+const result = someFunction()!.property;
+
+// ✅ CORRECT - Proper null checking
+const result = someFunction();
+if (result) {
+  const property = result.property;
+}
+
+// ❌ WRONG - Unnecessary import aliasing
+import { getUserData as fetchUserInfo } from './api';
+
+// ✅ CORRECT - Clear, descriptive naming
+import { getUserData } from './api';
+// Or if naming conflict, rename the function itself
+```
+
+**Exceptions**:
+- Import aliasing is acceptable only when there are genuine naming conflicts between modules
+- Non-null assertions are acceptable only when you have absolute certainty (e.g., after explicit null checks)
 - Status messages and notifications
 - Button text and navigation labels
 - Modal titles and descriptions

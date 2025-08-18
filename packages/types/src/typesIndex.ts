@@ -2,10 +2,13 @@ import { z } from 'zod';
 import { SupportedLanguage, SupportedLanguageSchema } from './languages';
 
 // Re-export language types and configurations
-export type { SupportedLanguage, LanguageConfig } from './languages';
+export type { SupportedLanguage } from './languages';
 export {
- SUPPORTED_LANGUAGES, LANGUAGE_CONFIGS, SupportedLanguageSchema, getLanguageConfig, DEFAULT_LANGUAGE, 
+ SUPPORTED_LANGUAGES, LANGUAGE_CONFIGS, SupportedLanguageSchema, DEFAULT_LANGUAGE, 
 } from './languages';
+
+// I18n exports
+export { translations } from './i18n';
 
 // Core game entities
 export type Player = {
@@ -65,75 +68,10 @@ export type RoundState = {
   winnerUserId: string | null;
 }
 
-export type Word = {
-  id: string;
-  text: string;
-  sourceUrl?: string;
-  facts: Record<string, unknown>;
-  snippet?: string;
-}
-
-// Zod schemas for validation
-export const PlayerSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  isHost: z.boolean(),
-  avatar: z.string(),
-});
-
 export const RoomSettingsSchema = z.object({
   maxPlayers: z.number(),
   questionsLimit: z.number(),
   language: SupportedLanguageSchema,
-});
-
-export const RoomStateSchema = z.object({
-  id: z.string(),
-  code: z.string(),
-  isPublic: z.boolean(),
-  hostId: z.string(),
-  players: z.array(PlayerSchema),
-  spectators: z.array(PlayerSchema),
-  settings: RoomSettingsSchema,
-  createdAt: z.string(),
-});
-
-export const QuestionAnswerSchema = z.object({
-  id: z.string(),
-  question: z.string(),
-  answer: z.enum([
-    'yes',
-    'no',
-    'unknown',
-    'irrelevant',
-    '',
-  ]),
-  note: z.string().optional(),
-  playerId: z.string(),
-  playerName: z.string(),
-  timestamp: z.string(),
-});
-
-export const RoundStateSchema = z.object({
-  id: z.string(),
-  roomId: z.string(),
-  wordId: z.string(),
-  secretWord: z.string(),
-  status: z.enum([
-    'idle',
-    'preloading',
-    'active',
-    'concluded',
-  ]),
-  currentTurn: z.number(),
-  turnPlayerId: z.string().nullable(),
-  questionsUsed: z.number(),
-  questionsRemaining: z.number(),
-  questionLog: z.array(QuestionAnswerSchema),
-  guesses: z.array(z.string()),
-  startedAt: z.string().nullable(),
-  endedAt: z.string().nullable(),
-  winnerUserId: z.string().nullable(),
 });
 
 // WebSocket event schemas
@@ -165,11 +103,3 @@ export const WSRoundStartSchema = z.object({
   event: z.literal('round.start'),
   data: z.object({ settings: RoomSettingsSchema }),
 });
-
-// WebSocket event types
-export type WSJoinRoom = z.infer<typeof WSJoinRoomSchema>;
-export type WSQuestionSubmit = z.infer<typeof WSQuestionSubmitSchema>;
-export type WSGuessSubmit = z.infer<typeof WSGuessSubmitSchema>;
-export type WSRoundStart = z.infer<typeof WSRoundStartSchema>;
-
-export type WSClientEvent = WSJoinRoom | WSQuestionSubmit | WSGuessSubmit | WSRoundStart;
