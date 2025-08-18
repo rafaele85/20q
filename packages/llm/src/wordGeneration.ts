@@ -1,17 +1,17 @@
 import { getLLMAdapter } from './utils/adapterSelector.js';
 import { loadPrompt } from './utils/promptLoader.js';
 
-export type SecretWordResult = {
+type SecretWordResult = {
   word: string;
   reasoning: string;
 }
 
-export type WordGenerationError = {
+type WordGenerationError = {
   success: false;
   error: string;
 }
 
-export type WordGenerationSuccess = {
+type WordGenerationSuccess = {
   success: true;
   result: SecretWordResult;
 }

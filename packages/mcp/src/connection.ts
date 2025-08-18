@@ -5,7 +5,6 @@ import {
 import type { MCPAgentConfig } from './types.js';
 import {
   setSocket,
-  setConfig,
   getSocket,
   setMySocketId,
   isAgentInitialized,
@@ -22,7 +21,6 @@ export const connect = async (config: MCPAgentConfig) => {
 
     socket.on('connect', () => {
       setSocket(socket);
-      setConfig(config);
       
       // ✅ Set socket ID like frontend
       if (socket.id) {
@@ -48,12 +46,11 @@ export const disconnect = () => {
   if (socket) {
     socket.disconnect();
     setSocket(null);
-    setConfig(null);
   }
 };
 
 // ✅ Copy frontend setupEventListeners pattern exactly
-export const setupEventHandlers = (socket: Socket) => {
+const setupEventHandlers = (socket: Socket) => {
   // Connection events
   socket.on('disconnect', () => {
     // Agent disconnected

@@ -15,13 +15,13 @@ export type LLMResponse = {
   };
 }
 
-export type LLMError = {
+type LLMError = {
   success: false;
   error: string;
   originalError?: unknown;
 }
 
-export type LLMSuccess = {
+type LLMSuccess = {
   success: true;
   response: LLMResponse;
 }

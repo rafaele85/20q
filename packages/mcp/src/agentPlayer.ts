@@ -9,7 +9,6 @@ import {
 import { submitQuestion, joinRoom } from './tools.js';
 import type {
   QuestionAnswer,
-  Player,
 } from '@20q/types';
 import {
   getCurrentRoom,
@@ -61,7 +60,7 @@ export const initializeAgentPlayer = (config: AgentPlayerConfig) => {
 };
 
 // ✅ Copy frontend turn detection exactly
-export const isMyTurn = (): boolean => {
+const isMyTurn = (): boolean => {
   const currentRoom = getCurrentRoom();
   
   if (!currentRoom || !currentRoom.currentRound) {
@@ -73,39 +72,20 @@ export const isMyTurn = (): boolean => {
 };
 
 // ✅ Copy frontend condition: can only act when it's my turn AND not processing
-export const canTakeAction = (): boolean => {
+const canTakeAction = (): boolean => {
   // ✅ EXACT same condition as frontend RoomPanel
   return isMyTurn() && getCurrentRoom()?.processingStatus !== 'processing-question';
 };
 
-export const getCurrentTurnPlayerName = (): string => {
-  const currentRoom = getCurrentRoom();
-  
-  if (!currentRoom || !currentRoom.currentRound) {
-    return 'Unknown';
-  }
-
-  const turnPlayerId = getCurrentRoom()?.currentRound?.turnPlayerId;
-  
-  // ✅ EXACT same logic as frontend  
-  return getCurrentRoom()?.players?.find((p: Player) => p.id === turnPlayerId)?.name || 'Unknown';
-};
-
 // ✅ Copy frontend direct access pattern
-export const getQuestionHistory = (): QuestionAnswer[] => {
+const getQuestionHistory = (): QuestionAnswer[] => {
   // ✅ EXACT same access as frontend QuestionHistory component
   return getCurrentRoom()?.currentRound?.questionLog || [];
 };
 
-export const getAskedQuestions = (): string[] => {
+const getAskedQuestions = (): string[] => {
   // ✅ Same filtering logic as agent's current implementation but simpler
   return getQuestionHistory().map((entry) => entry.question.toLowerCase());
-};
-
-export const hasQuestionBeenAsked = (question: string): boolean => {
-  const askedQuestions = getAskedQuestions();
-
-  return askedQuestions.includes(question.toLowerCase());
 };
 
 // Join a game room as an agent player
@@ -142,7 +122,7 @@ export const joinGameAsAgent = async () => {
 };
 
 // ✅ Copy frontend turn handling pattern
-export const checkIfMyTurn = () => {
+const checkIfMyTurn = () => {
   if (!canTakeAction()) {
     // ✅ EXACT same condition check as frontend
     if (isMyTurn() && getCurrentRoom()?.processingStatus === 'processing-question') {

@@ -3,7 +3,7 @@
 export const DEFAULT_CONFIDENCE = 0.5;
 
 // Question history entry from game state
-export type QuestionHistoryEntry = {
+type QuestionHistoryEntry = {
   question: string;
   answer: 'yes' | 'no' | 'unknown' | 'irrelevant';
   playerName: string;

@@ -2,7 +2,7 @@ import { getLLMAdapter } from './utils/adapterSelector.js';
 import { loadPrompt } from './utils/promptLoader.js';
 import { normalizeAnswerToEnglish } from './utils/i18nUtils.js';
 
-export type GameMasterResponse = {
+type GameMasterResponse = {
   isValid: boolean;
   answer?: 'yes' | 'no' | 'unknown' | 'irrelevant';
   reasoning?: string;
