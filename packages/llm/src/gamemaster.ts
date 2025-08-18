@@ -51,6 +51,14 @@ export async function answerQuestion(params: {
       .replace('{secretWord}', secretWord)
       .replace('{question}', question);
 
+    // Debug logging
+    debugLog('🧠 ANSWER DEBUG: Prompt file used: ' + `"${promptFile}"`);
+    debugLog('🧠 ANSWER DEBUG: Prompt template length: ' + promptTemplate.length + ' chars');
+    debugLog('🧠 ANSWER DEBUG: Full prompt content:');
+    debugLog('==== PROMPT START ====');
+    debugLog(prompt);
+    debugLog('==== PROMPT END ====');
+
     const adapter = getLLMAdapter();
     const response = await adapter.generateCompletion({
       prompt,

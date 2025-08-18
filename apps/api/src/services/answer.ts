@@ -60,10 +60,10 @@ export class AnswerService {
         };
       }
 
-      // Other LLM error - return unknown
+      // Other LLM error - do not fallback, return failure
       return {
-        success: true,
-        answer: 'unknown',
+        success: false,
+        error: result.error || 'LLM generation failed',
       };
     }
     

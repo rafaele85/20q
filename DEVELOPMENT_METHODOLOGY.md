@@ -194,10 +194,11 @@ npm run dev
 ```
 This runs both the API server (port 3000) and web frontend (port 5173+) simultaneously.
 
-**IMPORTANT**: Always use standard ports:
-- API Server: http://localhost:3000 
-- Frontend: http://localhost:5173
-- If ports are in use, kill existing processes instead of using alternative ports
+**CRITICAL RULE**: NEVER run services on non-standard ports:
+- API Server: http://localhost:3000 (ONLY)
+- Frontend: http://localhost:5173 (ONLY) 
+- If ports are in use, ALWAYS kill existing processes instead of using alternative ports
+- Using non-standard ports breaks Socket.IO connections and causes configuration issues
 
 **Alternative - Start Individually:**
 ```bash
