@@ -4,9 +4,8 @@ import { readFileSync } from 'fs';
 
 // Load environment variables from root .env file
 config();
-import { initializeAgentPlayer, joinGameAsAgent, updateAgentState } from './packages/mcp/dist/agentPlayer.js';
-import { connect } from './packages/mcp/dist/connection.js';
-import type { AgentPlayerConfig } from './packages/mcp/src/agentPlayer.js';
+import { initializeAgentPlayer, joinGameAsAgent, connect } from '@20q/mcp';
+import type { AgentPlayerConfig } from '@20q/mcp';
 
 // Read configuration from file and command line arguments
 const loadConfig = (): AgentPlayerConfig => {

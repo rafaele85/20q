@@ -194,6 +194,32 @@ npm run dev
 ```
 This runs both the API server (port 3000) and web frontend (port 5173+) simultaneously.
 
+**Development vs Production Modes:**
+
+The project supports two distinct runtime modes through conditional exports:
+
+**Development Mode** (Default):
+- Imports resolve to source files (src/) for instant changes
+- No manual rebuilds needed when changing package dependencies
+- Debug logging changes appear immediately
+- Uses `tsx --conditions=development` for TypeScript execution
+
+**Production Mode**:
+- Imports resolve to compiled files (dist/) for optimized performance
+- Requires build step before starting
+- Uses `node` for JavaScript execution
+- Production-ready with type checking and optimization
+
+**Mode Switching:**
+```bash
+# Development (instant changes, source files)
+npm run dev
+
+# Production (optimized, compiled files)
+npm run build  # First compile all packages
+npm run start  # Then start production server
+```
+
 **CRITICAL RULE**: NEVER run services on non-standard ports:
 - API Server: http://localhost:3000 (ONLY)
 - Frontend: http://localhost:5173 (ONLY) 

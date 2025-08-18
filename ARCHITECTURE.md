@@ -75,6 +75,38 @@ npm run dev      # Starts development servers with watch mode
 - `allowImportingTsExtensions` should be disabled for type checking
 - Clean rebuilds reveal these configuration mismatches that incremental builds mask
 
+### Development vs Production Module Resolution
+
+**Problem**: Currently development mode imports compiled dist files from packages, requiring manual rebuilds when changing dependencies. This slows development iteration and prevents instant debugging.
+
+**Solution**: Conditional exports with TypeScript project references enable dual-mode resolution:
+- **Development Mode**: Package imports resolve to source files (src/) for instant changes
+- **Production Mode**: Package imports resolve to compiled files (dist/) for optimized performance
+
+**Implementation Strategy**:
+```json
+// Package exports configuration
+"exports": {
+  ".": {
+    "types": "./dist/index.d.ts",
+    "development": "./src/index.ts",    // Development condition
+    "import": "./dist/index.js"         // Production default
+  }
+}
+```
+
+**Development Workflow**:
+- Start with `tsx --conditions=development` to activate development condition
+- Package imports automatically resolve to source files
+- Changes in any package are immediately available without rebuilds
+- TypeScript project references handle build ordering
+
+**Production Workflow**:
+- Build with `tsc -b` using project references for dependency order
+- Start with `node` (no development condition)
+- All imports resolve to optimized compiled files
+- No source file dependencies in production
+
 ## Packages & Libraries (TypeScript-First)
 
 ### Backend

@@ -167,6 +167,19 @@ export const baseConfig = [
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       '@typescript-eslint/no-unnecessary-type-assertion': 'error',
       '@typescript-eslint/no-non-null-assertion': 'error',
+      
+      // Import restrictions
+      'no-restricted-imports': [
+        'error',
+        {
+          'patterns': [
+            {
+              'group': ['**/dist/**', '*/dist/*'],
+              'message': 'Do not import from dist directories. Import from source files instead.'
+            }
+          ]
+        }
+      ],
       'no-restricted-syntax': [
         'error',
         {

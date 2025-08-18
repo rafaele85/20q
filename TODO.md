@@ -470,6 +470,243 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] **Question Validation Loading State**: ~~Show loading spinner during LLM validation~~ **COMPLETED** - ActiveRound.tsx:34 hides question input when roomStatus is 'processing-question'
 - [x] **Auto-hide Scrollbar**: Implement scrollbar that only appears on mouse hover for cleaner UI appearance in question history
 
+## Development Scripts & Automation
+
+### 🔧 Backend Restart Script
+**Goal**: Create reliable backend restart script for development
+**Acceptance Criteria**: Single command reliably kills and restarts backend with verification
+- [ ] Create package.json script `restart:backend` that:
+  1. Find process ID listening to port 3000 (`netstat -ano | findstr ":3000.*LISTENING"`)
+  2. If found, kill it and verify it's gone (`taskkill /PID <pid> /F` then recheck)
+  3. Start backend (`cd apps/api && npm run dev`)
+  4. Verify backend is listening on port 3000 (`netstat -ano | findstr ":3000.*LISTENING"`)
+  5. Fail the whole script if any of the 4 steps fails
+- [ ] Add similar script for web client on port 5173
+- [ ] Add combined script `restart:all` for both services
+
+### 🔧 Conditional Exports for Development/Production Mode Switching
+**Goal**: Implement conditional exports to enable instant development changes without manual rebuilds
+**Problem**: Currently dev mode imports compiled dist files, so debug logging changes require manual package rebuilds
+**Solution**: Use conditional exports with "development" condition to import source files directly in dev mode
+
+**Acceptance Criteria**: 
+1. **Development Mode**: `npm run dev` resolves package imports to source files (src/), changes appear instantly
+2. **Production Mode**: `npm run start` resolves package imports to compiled files (dist/), requires build step
+3. **Debug Logging Test**: Changes to `packages/llm/src/gamemaster.ts` debug logging appear immediately in dev mode
+4. **No Source Changes**: Same import statements work in both modes, only package.json exports differ
+5. **Build Validation**: Production builds use only compiled files, no source file dependencies
+
+**Implementation Steps**:
+
+#### Phase 1: TypeScript Project References Setup
+- [ ] **Create `tsconfig.build.json`** with project references in dependency order:
+  - Root references: `packages/types`, `packages/llm`, `packages/mcp`, `apps/api`, `apps/web`
+  - Each package references only its direct dependencies
+- [ ] **Update `tsconfig.base.json`** with composite compilation settings:
+  - Add `"composite": true`, `"declaration": true`, `"declarationMap": true`
+  - Set `"rootDir": "src"` and `"outDir": "dist"` as defaults
+- [ ] **Update package tsconfig files** to reference dependencies:
+  - `packages/llm/tsconfig.json` references `packages/types`
+  - `packages/mcp/tsconfig.json` references `packages/types`
+  - `apps/api/tsconfig.json` references `packages/types`, `packages/llm`
+  - `apps/web/tsconfig.json` references `packages/types`
+
+#### Phase 2: Conditional Exports Configuration
+- [ ] **Update `packages/types/package.json`** exports:
+  ```json
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "development": "./src/index.ts",
+      "import": "./dist/index.js"
+    }
+  }
+  ```
+- [ ] **Update `packages/llm/package.json`** exports with same pattern
+- [ ] **Update `packages/mcp/package.json`** exports with same pattern
+- [ ] **Keep `apps/*/package.json`** unchanged (they don't export, only consume)
+
+#### Phase 3: Development Scripts Update
+- [ ] **Update root `package.json` scripts**:
+  - `"dev": "tsx --watch --conditions=development apps/api/src/server.ts"`
+  - `"build": "tsc -b -v -p tsconfig.build.json"`
+  - `"start": "node apps/api/dist/server.js"`
+- [ ] **Update `apps/api/package.json` scripts**:
+  - `"dev": "tsx --watch --conditions=development src/server.ts"`
+  - `"start": "node dist/server.js"`
+- [ ] **Update `apps/web/package.json` scripts**:
+  - `"dev": "vite --mode development"`
+  - Keep existing build/preview scripts unchanged
+
+#### Phase 4: Testing & Validation
+- [ ] **Test Development Mode**:
+  1. Start API with `npm run dev` in root directory
+  2. Modify debug logging in `packages/llm/src/gamemaster.ts`
+  3. Ask a question in the game, verify new debug output appears immediately
+  4. Confirm no rebuild was needed
+- [ ] **Test Production Mode**:
+  1. Run `npm run build` to compile all packages
+  2. Start with `npm run start`
+  3. Verify all imports resolve to dist files (check with debugger/logs)
+  4. Confirm no source files are loaded in production
+- [ ] **Validate Build Dependencies**:
+  1. Clean all dist folders: `find . -name "dist" -type d -not -path "./node_modules/*" -exec rm -rf {} +`
+  2. Run `npm run build` - should build in correct dependency order
+  3. Verify types package builds first, then llm/mcp, then apps
+
+#### Phase 5: Documentation Updates
+- [ ] **Update `ARCHITECTURE.md`** with new section:
+  - Document conditional exports approach and benefits  
+  - Explain development vs production resolution differences
+  - Update build system documentation with project references
+- [ ] **Update `DEVELOPMENT_METHODOLOGY.md`**:
+  - Add development/production mode switching instructions
+  - Document the instant-change development workflow
+  - Update troubleshooting section for build issues
+
+#### Phase 6: Comprehensive Testing & Validation
+
+**Dev Mode Testing (Instant Changes)**:
+- [ ] **Test Cross-Package Instant Updates**:
+  1. Start API in dev mode: `npm run dev`
+  2. Add debug log to `packages/types/src/index.ts`: `console.log('TYPES DEBUG: exported types loaded')`
+  3. Verify log appears immediately in API startup (no rebuild)
+  4. Add debug log to `packages/llm/src/gamemaster.ts`: `debugLog('🧠 INSTANT DEBUG: This should appear immediately')`
+  5. Ask question in game, verify new debug message appears in logs
+  6. Add debug log to `packages/mcp/src/connection.ts`: `console.log('MCP DEBUG: connection module loaded')`
+  7. Start MCP agent, verify log appears immediately
+- [ ] **Test API Source Changes**:
+  1. Add debug log to `apps/api/src/server.ts`: `console.log('API DEBUG: server starting with instant changes')`
+  2. Verify log appears on next file save (tsx watch reload)
+- [ ] **Test Web Client Changes** (if applicable):
+  1. Add debug log to web client source files
+  2. Verify Vite hot reload picks up changes instantly
+
+**Production Mode Testing (Deployment Simulation)**:
+- [ ] **Build All Packages**: 
+  ```bash
+  # Clean all build artifacts
+  find . -name "dist" -type d -not -path "./node_modules/*" -exec rm -rf {} +
+  find . -name "*.tsbuildinfo" -type f -delete
+  
+  # Build in dependency order
+  npm run build
+  
+  # Verify all packages have dist folders
+  ls -la packages/*/dist apps/*/dist
+  ```
+- [ ] **Create Production Deployment Directory**:
+  ```bash
+  mkdir -p ../20q-prod-test
+  cd ../20q-prod-test
+  
+  # Copy only necessary files for production
+  mkdir -p apps/api apps/web packages/types packages/llm packages/mcp
+  
+  # Copy dist folders and package.json files
+  cp -r ../20q/apps/api/dist apps/api/
+  cp ../20q/apps/api/package.json apps/api/
+  cp -r ../20q/apps/web/dist apps/web/
+  cp ../20q/apps/web/package.json apps/web/
+  
+  # Copy package dist folders
+  cp -r ../20q/packages/types/dist packages/types/
+  cp ../20q/packages/types/package.json packages/types/
+  cp -r ../20q/packages/llm/dist packages/llm/
+  cp ../20q/packages/llm/package.json packages/llm/
+  cp -r ../20q/packages/mcp/dist packages/mcp/
+  cp ../20q/packages/mcp/package.json packages/mcp/
+  
+  # Copy root package.json and node_modules
+  cp ../20q/package.json .
+  cp ../20q/package-lock.json .
+  
+  # Install production dependencies only
+  npm ci --only=production --workspaces
+  ```
+- [ ] **Test Production API Startup**:
+  ```bash
+  cd ../20q-prod-test
+  
+  # Start API in production mode
+  node apps/api/dist/server.js
+  
+  # Verify:
+  # 1. API starts without errors
+  # 2. All imports resolve to dist files only
+  # 3. Health endpoint responds: curl http://localhost:3000/health
+  # 4. No source file references in logs
+  ```
+- [ ] **Test Production Web Client**:
+  ```bash
+  # Serve built web client
+  cd apps/web && npx serve dist -p 5173
+  
+  # Verify:
+  # 1. Web client loads without errors
+  # 2. Can create/join games
+  # 3. Socket.IO connection works
+  # 4. No TypeScript compilation happening
+  ```
+- [ ] **Test MCP Agent in Production**:
+  ```bash
+  # Test MCP agent can start and connect
+  node packages/mcp/dist/server.js
+  
+  # Verify:
+  # 1. MCP server starts without errors
+  # 2. Can connect to API server
+  # 3. All dependencies resolved from dist files
+  ```
+- [ ] **Verify No Source Dependencies**:
+  ```bash
+  # Search for any .ts imports in compiled files (should find none)
+  grep -r "\.ts['\"]" apps/*/dist packages/*/dist
+  
+  # Search for src/ path references (should find none)  
+  grep -r "src/" apps/*/dist packages/*/dist
+  
+  # Expected result: No matches found
+  ```
+
+**Rollback Testing**:
+- [ ] **Test Reverting to Original Setup**:
+  1. Git stash all conditional export changes
+  2. Verify system still works with original dist-only imports
+  3. Re-apply changes and confirm they work again
+  4. This ensures we have a safe fallback path
+
+**Performance Testing**:
+- [ ] **Development Mode Performance**:
+  1. Measure API startup time in dev mode vs original
+  2. Measure time for changes to take effect (should be <1 second)
+  3. Verify memory usage is acceptable
+- [ ] **Production Mode Performance**:
+  1. Measure API startup time in prod mode
+  2. Compare performance with original build system
+  3. Ensure no performance regression
+
+**Files to Modify**:
+- `tsconfig.base.json` (add composite settings)
+- `tsconfig.build.json` (new file with project references)
+- `packages/types/package.json` (add conditional exports)
+- `packages/llm/package.json` (add conditional exports)  
+- `packages/mcp/package.json` (add conditional exports)
+- `packages/*/tsconfig.json` (add project references)
+- `package.json` (update dev/build scripts)
+- `apps/api/package.json` (update dev script)
+- `ARCHITECTURE.md` (document new system)
+- `DEVELOPMENT_METHODOLOGY.md` (update workflows)
+
+**Success Metrics**:
+- ✅ Debug logging changes in LLM package appear instantly in dev mode (<1 second)
+- ✅ Production deployment works with only dist files (no source dependencies)
+- ✅ Build process respects dependency order via project references
+- ✅ No manual rebuilds needed during development
+- ✅ Single command switches between dev/prod modes
+- ✅ Production simulation runs without any source file access
+- ✅ All services (API, Web, MCP) work in both dev and prod modes
+
 ## Future Enhancements
 
 ## Current Status
