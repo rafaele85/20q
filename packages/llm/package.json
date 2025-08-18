@@ -6,8 +6,9 @@
   "types": "dist/llmIndex.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/llmIndex.js",
-      "types": "./dist/llmIndex.d.ts"
+      "types": "./dist/llmIndex.d.ts",
+      "development": "./src/llmIndex.ts",
+      "import": "./dist/llmIndex.js"
     }
   },
   "files": [

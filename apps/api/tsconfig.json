@@ -4,8 +4,13 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "module": "NodeNext",
-    "moduleResolution": "NodeNext"
+    "moduleResolution": "NodeNext",
+    "composite": true
   },
+  "references": [
+    { "path": "../../packages/types" },
+    { "path": "../../packages/llm" }
+  ],
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]
 }

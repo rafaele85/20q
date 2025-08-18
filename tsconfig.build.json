@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true
+  },
+  "references": [
+    // Foundation packages (no dependencies)
+    { "path": "./packages/config" },
+    { "path": "./packages/types" },
+    
+    // Packages with dependencies
+    { "path": "./packages/llm" },
+    { "path": "./packages/mcp" },
+    
+    // Applications (depend on packages)
+    { "path": "./apps/api" },
+    { "path": "./apps/web" }
+  ],
+  "files": [],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build"
+  ]
+}

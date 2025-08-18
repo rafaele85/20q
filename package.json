@@ -9,8 +9,9 @@
     "__tests__"
   ],
   "scripts": {
-    "build": "npm run -ws build",
-    "dev": "npm run -ws dev",
+    "build": "tsc -b -v tsconfig.build.json",
+    "dev": "tsx --watch --conditions=development apps/api/src/server.ts",
+    "start": "node apps/api/dist/server.js",
     "lint": "npm run -ws lint",
     "lint:fix": "npm run -ws lint:fix",
     "typecheck": "npm run -ws typecheck",
@@ -29,6 +30,7 @@
     "eslint": "^9.33.0",
     "madge": "^8.0.0",
     "ts-prune": "^0.10.3",
+    "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   },
   "engines": {

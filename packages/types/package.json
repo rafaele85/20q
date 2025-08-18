@@ -6,8 +6,9 @@
   "types": "dist/typesIndex.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/typesIndex.js",
-      "types": "./dist/typesIndex.d.ts"
+      "types": "./dist/typesIndex.d.ts",
+      "development": "./src/typesIndex.ts",
+      "import": "./dist/typesIndex.js"
     }
   },
   "files": [

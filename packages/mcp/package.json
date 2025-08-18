@@ -6,8 +6,9 @@
   "types": "dist/mcpIndex.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/mcpIndex.js",
-      "types": "./dist/mcpIndex.d.ts"
+      "types": "./dist/mcpIndex.d.ts",
+      "development": "./src/mcpIndex.ts",
+      "import": "./dist/mcpIndex.js"
     }
   },
   "files": [

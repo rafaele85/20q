@@ -316,3 +316,49 @@ npm run check-all
 - Modular, extensible codebase
 - Clean separation of concerns
 - Avoid using classes; prefer modules and arrow functions over classes and methods
+
+---
+
+## Development Mode Testing Methodology
+
+### ❌ Invalid Testing Approaches
+
+**Never create standalone JS test scripts** to test development mode functionality. Examples of invalid approaches:
+
+```javascript
+// ❌ INVALID - This does NOT test dev mode
+import { someFunction } from '@20q/package';
+someFunction(); // This just runs once, doesn't test running services
+```
+
+**Why this is wrong:**
+- Standalone scripts don't test running services
+- They don't prove instant changes work in actual running applications
+- They test import resolution once, not ongoing development workflow
+
+### ✅ Valid Development Mode Testing
+
+**Correct approach**: Test changes in **running services** only:
+
+1. **Start the actual service** (API server, web client, MCP agent)
+2. **Make a source code change** to a dependency package
+3. **Verify the change appears in the running service's logs**
+4. **This proves dev mode instant changes work**
+
+**Example valid test flow:**
+```bash
+# 1. Start API server in dev mode
+npm run dev
+
+# 2. Modify packages/llm/src/gamemaster.ts (add debug log)
+# 3. Trigger LLM usage through the RUNNING API server 
+#    (create game room, ask question via web client)
+# 4. Verify new debug log appears in API server output
+```
+
+**Valid test triggers:**
+- Web client actions (create room, ask questions)
+- API endpoints (health checks, Socket.IO events)  
+- Agent connections (start MCP agent)
+
+**The key principle**: Always test changes within **running services**, never isolated scripts.

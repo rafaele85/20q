@@ -53,7 +53,7 @@ export async function answerQuestion(params: {
 
     // Debug logging
     debugLog('🧠 ANSWER DEBUG: Prompt file used: ' + `"${promptFile}"`);
-    debugLog('🧠 ANSWER DEBUG: Prompt template length: ' + promptTemplate.length + ' chars');
+    debugLog(`🧠 ANSWER DEBUG: Prompt template length: ${promptTemplate.length} chars`);
     debugLog('🧠 ANSWER DEBUG: Full prompt content:');
     debugLog('==== PROMPT START ====');
     debugLog(prompt);
