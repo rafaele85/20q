@@ -138,20 +138,6 @@ export const disconnect = () => {
   }
 };
 
-export const ping = () => {
-  if (socket) {
-    const startTime = Date.now();
-
-    socket.emit('ping', startTime);
-    
-    socket.once('pong', (timestamp: number) => {
-      const latency = Date.now() - timestamp;
-
-      console.log(`Ping/pong latency: ${latency}ms`);
-    });
-  }
-};
-
 export const createRoom = async (params: { hostNickname: string; avatar: string; hostId?: string; language?: SupportedLanguage }) => {
   const {
  hostNickname, avatar, hostId, language = DEFAULT_LANGUAGE, 

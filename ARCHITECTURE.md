@@ -25,6 +25,56 @@ Client → WS → Game Orchestrator → (retrieve snippet/facts from cache) → 
 - Round-trip (EU): 50–100 ms
 - Target: ≤400–800 ms per answer.
 
+## Build & Dependency Order
+
+### Package Dependencies
+
+The monorepo uses npm workspaces with the following dependency hierarchy:
+
+```
+packages/types (foundation)
+├── packages/llm (depends on: types)
+├── packages/mcp (depends on: types)
+├── apps/api (depends on: types, llm)
+└── apps/web (depends on: types)
+```
+
+### Build Order
+
+For clean rebuilds, packages must be built in dependency order:
+
+```bash
+# 1. Clean all build artifacts
+find . -name "dist" -type d -exec rm -rf {} + 2>/dev/null || true
+find . -name "*.tsbuildinfo" -type f -delete 2>/dev/null || true
+
+# 2. Build in dependency order
+cd packages/types && npm run build      # Foundation types
+cd ../llm && npm run build             # LLM utilities
+cd ../../apps/api && npm run build     # API server
+cd ../web && npm run build             # React frontend
+cd ../../packages/mcp && npm run build # MCP agents (if functioning)
+```
+
+### Incremental Builds
+
+For development, TypeScript's incremental compilation handles dependencies:
+
+```bash
+npm run build    # Builds all packages in correct order
+npm run dev      # Starts development servers with watch mode
+```
+
+### TypeScript Configuration Issues
+
+**Module Resolution**: The web app uses `moduleResolution: "node"` instead of `"bundler"` in tsconfig.json. While Vite supports bundler resolution at runtime, TypeScript's type checker requires node resolution to properly find module declarations like `react-router-dom`. This is a common issue in Vite projects where build-time and type-check configurations diverge.
+
+**Key Points:**
+- Vite handles bundler resolution during development/build
+- TypeScript type checker needs node resolution for external packages
+- `allowImportingTsExtensions` should be disabled for type checking
+- Clean rebuilds reveal these configuration mismatches that incremental builds mask
+
 ## Packages & Libraries (TypeScript-First)
 
 ### Backend

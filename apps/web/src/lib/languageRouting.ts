@@ -57,10 +57,3 @@ export const useLanguageChanger = () => {
 currentLanguage, 
 };
 };
-
-// Create a language-prefixed URL
-export const createLanguageUrl = (language: SupportedLanguage, path: string): string => {
-  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-
-  return `/${language}/${cleanPath}`;
-};

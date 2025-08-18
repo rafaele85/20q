@@ -1,5 +1,4 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { McpServer, StdioServerTransport } from '@modelcontextprotocol/sdk/server';
 import { connect } from './connection.js';
 import type { MCPAgentConfig } from './types.js';
 import {
@@ -36,7 +35,7 @@ export const createMCPServer = () => {
     roomCode,
     agentName,
     avatar,
-  }) => {
+  }: { roomCode: string; agentName: string; avatar: string }) => {
     const result = await joinRoom({
  roomCode,
 agentName,
@@ -63,7 +62,7 @@ avatar,
   }, async ({
     roomId,
     question,
-  }) => {
+  }: { roomId: string; question: string }) => {
     const result = await askQuestion({
  roomId,
 question, 
@@ -83,7 +82,7 @@ question,
     title: 'Get Game State',
     description: 'Get the current state of the game room',
     inputSchema: { roomId: GetGameStateArgsSchema.shape.roomId },
-  }, async ({ roomId }) => {
+  }, async ({ roomId }: { roomId: string }) => {
     const result = await getGameState({ roomId });
     
     return {

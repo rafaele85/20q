@@ -12,16 +12,6 @@ export const getCurrentUserAvatar = (room: ExtendedRoomState | null) => {
   return currentUser?.avatar;
 };
 
-export const getCurrentUser = (room: ExtendedRoomState | null) => {
-  if (!room) {
-    return null;
-  }
-  
-  const mySocketId = socketService.getSocket()?.id;
-
-  return room.players.find((p) => p.id === mySocketId) || null;
-};
-
 export const isCurrentUser = (playerId: string) => {
   const mySocketId = socketService.getSocket()?.id;
 
@@ -29,7 +19,12 @@ export const isCurrentUser = (playerId: string) => {
 };
 
 export const getCurrentUserName = (room: ExtendedRoomState | null) => {
-  const currentUser = getCurrentUser(room);
+  if (!room) {
+    return '';
+  }
+  
+  const mySocketId = socketService.getSocket()?.id;
+  const currentUser = room.players.find((p) => p.id === mySocketId);
 
   return currentUser?.name || '';
 };

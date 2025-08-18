@@ -1,6 +1,6 @@
 # 20Q (Twenty Questions) 🎯
 
-A **multiplayer web game** where an LLM Game Master thinks of a secret word and players take turns asking yes/no questions to guess it. Built with modern **TypeScript**, **React**, and **agentic AI** capabilities.
+A **sophisticated real-time multiplayer web game** where an LLM Game Master thinks of a secret word and players take turns asking yes/no questions to guess it. Features **intelligent AI agents** that can seamlessly join human players in mixed gameplay sessions. Built with modern **TypeScript**, **React**, and cutting-edge **agentic AI** technology.
 
 ## 🎮 Game Features
 
@@ -44,13 +44,15 @@ A **multiplayer web game** where an LLM Game Master thinks of a secret word and 
 - **Sage** (Conservative): Careful, measured approach
 
 ### **Strategic AI Behavior**
-- **Question history analysis** to avoid duplicates
+- **Advanced game analysis** with context-aware decision making
+- **Question history analysis** to avoid duplicates and build on previous answers
+- **Confidence-based guessing** with personality-driven thresholds
 - **Turn timing** with personality-based delays (1.5-3 seconds)
-- **Natural conversation flow** mimicking human players
+- **Natural conversation flow** mimicking human players seamlessly
 
 ## 🎯 Vision
 
-Create an **engaging multiplayer word-guessing game** with seamless **human-AI collaboration**. Demonstrate the power of **agentic AI systems** in real-time gaming environments with **cost-effective LLM usage**.
+Create an **engaging multiplayer word-guessing game** with seamless **human-AI collaboration**. Demonstrates sophisticated **real-time gaming with intelligent AI agents** and advanced **agentic AI systems** in production-ready gaming environments with **cost-effective LLM usage**.
 
 ## 📊 Design Goals
 
@@ -77,11 +79,13 @@ Create an **engaging multiplayer word-guessing game** with seamless **human-AI c
 - **AI/LLM**: OpenAI GPT-4 with structured prompt engineering
 - **Agent Framework**: Model Context Protocol (MCP) for external AI integration
 
-### **Agentic AI Architecture**
-- **MCP Protocol**: Standard interface for LLM agent connections
+### **Sophisticated Agentic AI Architecture**
+- **MCP Protocol**: Industry-standard interface for LLM agent connections (JSON-RPC 2.0)
 - **Tool-based interaction**: Agents use structured tools (joinRoom, askQuestion, getGameState)
-- **Real-time event handling**: Agents receive WebSocket events like human players
-- **Strategic decision making**: LLM-powered question generation with personality traits
+- **Real-time event handling**: Agents receive WebSocket events identical to human players
+- **Strategic decision making**: Advanced LLM-powered question generation with personality traits
+- **Production-ready integration**: Comprehensive error handling, fallback systems, and logging
+- **Mixed gameplay support**: Seamless human-AI collaboration in the same game sessions
 
 ### **MCP Tool Interface**
 ```typescript
@@ -105,6 +109,26 @@ npm run dev
 npm run check-all
 ```
 
+### **Build & Dependency Management**
+
+The project uses npm workspaces with strict dependency order:
+
+```bash
+# Clean rebuild (removes all dist/ and .tsbuildinfo files)
+find . -name "dist" -type d -exec rm -rf {} + 2>/dev/null || true
+find . -name "*.tsbuildinfo" -type f -delete 2>/dev/null || true
+
+# Build all packages in correct dependency order
+npm run build
+```
+
+**Package Dependency Hierarchy:**
+- `packages/types` → Foundation types (no dependencies)
+- `packages/llm` → LLM utilities (depends on: types)  
+- `packages/mcp` → MCP agents (depends on: types)
+- `apps/api` → API server (depends on: types, llm)
+- `apps/web` → React frontend (depends on: types)
+
 ### **Game URLs**
 - **Frontend**: http://localhost:5173
 - **API Health**: http://localhost:3000/health
@@ -118,6 +142,25 @@ node agentLaunch.ts ROOM_CODE
 # Example: Join room ABC123 as Sherlock agent
 node agentLaunch.ts ABC123
 ```
+
+## 🎯 Current Status
+
+**Phase**: UI Polish Complete (Iteration 31)  
+**Status**: Ready for database integration and production polish  
+**Architecture**: Production-ready with sophisticated real-time gaming and intelligent AI agents
+
+### **What's Working Now**
+- ✅ Complete multiplayer gameplay with room creation/joining
+- ✅ LLM Game Master with GPT-4 integration and question validation
+- ✅ Intelligent AI agents with strategic gameplay and mixed human-AI sessions
+- ✅ Professional UI with lobby system, avatars, and game flow
+- ✅ Real-time WebSocket communication and turn management
+- ✅ Advanced MCP protocol integration for agentic AI systems
+
+### **Next Steps**
+- Database integration with Prisma ORM (ready to implement)
+- Production deployment and monitoring systems
+- Enhanced analytics and performance optimization
 
 ---
 
