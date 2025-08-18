@@ -24,7 +24,6 @@
     "socket.io": "^4.8.1"
   },
   "devDependencies": {
-    "@20q/config": "*",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   }

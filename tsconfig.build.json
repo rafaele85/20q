@@ -7,7 +7,6 @@
   },
   "references": [
     // Foundation packages (no dependencies)
-    { "path": "./packages/config" },
     { "path": "./packages/types" },
     
     // Packages with dependencies
