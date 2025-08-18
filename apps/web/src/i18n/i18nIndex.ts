@@ -1,19 +1,12 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@20q/types';
+import {
+ DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, translations, 
+} from '@20q/types';
 
-import enTranslations from './locales/en.json';
-import ruTranslations from './locales/ru.json';
-
-// Map languages to their translation files
-const translationMap = {
-  en: enTranslations,
-  ru: ruTranslations,
-} as const;
-
-// Build resources object dynamically from supported languages
+// Build resources object dynamically from supported languages using shared translations
 const resources = Object.fromEntries(
-  SUPPORTED_LANGUAGES.map((lang) => [lang, { translation: translationMap[lang] }]),
+  SUPPORTED_LANGUAGES.map((lang) => [lang, { translation: translations[lang] }]),
 );
 
 void i18n

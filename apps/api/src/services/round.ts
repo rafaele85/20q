@@ -27,7 +27,7 @@ export class RoundService {
     
     debugLog('🎯 CALLING: wordService.generateSecretWord()');
     
-    const secretWord = await wordService.generateSecretWord();
+    const secretWord = await wordService.generateSecretWord(room.settings.language);
     
     debugLog('🎯 COMPLETED: wordService.generateSecretWord() - Secret word generated');
 
