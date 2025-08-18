@@ -23,7 +23,6 @@ export const NewGame = () => {
       const room = await socketService.createRoom({
  hostNickname: nickname.trim(),
 avatar: selectedAvatar,
-hostId: undefined,
 language: currentLanguage, 
 });
       
