@@ -152,6 +152,39 @@ echo "<span>HOST</span>" | rg ">[^<{}]*[A-Za-z]{2,}[^<{}]*<"
 
 ## Development Environment
 
+### Full Clean Rebuild Process
+
+**CRITICAL**: When performing clean rebuilds, only delete project `dist` folders, never `node_modules/*/dist` folders.
+
+**Correct Clean Build Process:**
+```bash
+# ❌ WRONG - Deletes node_modules dist folders, breaks packages like Socket.IO
+find . -name "dist" -type d -exec rm -rf {} + 2>/dev/null || true
+
+# ✅ CORRECT - Only deletes project dist folders
+find . -name "dist" -type d -not -path "./node_modules/*" -exec rm -rf {} + 2>/dev/null || true
+find . -name "*.tsbuildinfo" -type f -delete 2>/dev/null || true
+
+# Build in dependency order
+cd packages/types && npm run build
+cd ../llm && npm run build  
+cd ../../apps/api && npm run build
+cd ../web && npm run build
+```
+
+**Why This Matters:**
+- Many npm packages (Socket.IO, Vite, etc.) ship with pre-compiled `dist` folders
+- Deleting `node_modules/*/dist` breaks these packages and causes "Cannot find declaration file" errors
+- These packages don't have build scripts and won't recreate missing `dist` folders
+- Only project `dist` folders should be cleaned for rebuilds
+
+**If You Accidentally Delete node_modules Dist Folders:**
+```bash
+# Complete reinstall required
+rm -rf node_modules
+npm install
+```
+
 ### Starting Development Environment
 
 **Primary Method - Start Both Services:**
