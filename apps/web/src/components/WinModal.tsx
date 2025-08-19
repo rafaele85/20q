@@ -38,7 +38,7 @@ export const WinModal = ({
 
           <button
             onClick={onContinue}
-            className="w-full bg-white/20 hover:bg-white/30 text-white font-semibold py-3 px-6 rounded-lg transition-colors border border-white/20 hover:border-white/30"
+            className="w-full bg-white/20 hover:bg-white/30 text-white font-semibold py-3 px-6 rounded-lg border border-white/20 hover:border-white/30 shadow-lg hover:shadow-xl hover:shadow-white/25 transform hover:scale-105 hover:-translate-y-0.5 transition-all duration-300"
           >
             {t('common.continue')}
           </button>

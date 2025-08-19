@@ -50,7 +50,7 @@ export const GameHeader = ({
         ) : (
           <button
             onClick={onQuit}
-            className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
+            className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white shadow-md hover:shadow-lg hover:shadow-white/20 transform hover:scale-105 hover:-translate-y-0.5 transition-all duration-300"
             title={t('common.quit')}
           >
             ✕

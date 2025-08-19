@@ -8,7 +8,7 @@ export const HowToPlaySection = () => {
 
   return (
     <Disclosure as="div" className="mb-12" defaultOpen={true}>
-      <Disclosure.Button className="flex items-center justify-between w-full bg-white/5 backdrop-blur-sm rounded-2xl p-6 text-left border border-white/10 hover:bg-white/10 transition-colors">
+      <Disclosure.Button className="flex items-center justify-between w-full bg-white/5 backdrop-blur-sm rounded-2xl p-6 text-left border border-white/10 hover:bg-white/10 shadow-md hover:shadow-lg hover:shadow-white/15 transform hover:scale-[1.02] hover:-translate-y-0.5 transition-all duration-300">
         <h3 className="font-display text-title text-white">{t('landing.howToPlay')}</h3>
         <svg className="w-5 h-5 text-white/60 ui-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />

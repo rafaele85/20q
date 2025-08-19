@@ -63,8 +63,8 @@ export const PlayerSetup = ({
               onClick={() => onAvatarChange(avatar)}
               className={`w-12 h-12 rounded-lg text-2xl flex items-center justify-center transition-all duration-200 ${
                 selectedAvatar === avatar
-                  ? 'bg-green-600 border-2 border-green-400 scale-110'
-                  : 'bg-white/10 border border-white/20 hover:bg-white/20'
+                  ? 'bg-green-600 border-2 border-green-400 scale-110 shadow-lg shadow-green-500/50'
+                  : 'bg-white/10 border border-white/20 hover:bg-white/20 shadow-md hover:shadow-lg hover:shadow-white/25 transform hover:scale-105 hover:-translate-y-0.5'
               }`}
             >
               {avatar}

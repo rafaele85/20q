@@ -19,7 +19,7 @@ export const TopLanguageSelector = () => {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg px-3 py-2 text-white transition-colors"
+        className="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg px-3 py-2 text-white shadow-md hover:shadow-lg hover:shadow-white/20 transform hover:scale-105 hover:-translate-y-0.5 transition-all duration-300"
       >
         <svg className="w-4 h-4 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="10"/>
@@ -44,7 +44,7 @@ export const TopLanguageSelector = () => {
               key={option.code}
               type="button"
               onClick={() => handleSelect(option.code)}
-              className="w-full px-3 py-2 text-left flex items-center gap-2 hover:bg-white/10 transition-colors first:rounded-t-lg last:rounded-b-lg"
+              className="w-full px-3 py-2 text-left flex items-center gap-2 hover:bg-white/10 hover:shadow-md hover:shadow-white/10 transition-all duration-200 first:rounded-t-lg last:rounded-b-lg"
             >
               <svg className="w-4 h-4 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="10"/>
