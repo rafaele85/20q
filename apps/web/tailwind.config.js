@@ -21,6 +21,10 @@ export default {
       letterSpacing: {
         'tight': '-0.02em',
         'snug': '-0.01em',
+      },
+      animation: {
+        'ping-delayed-500': 'ping 1s cubic-bezier(0, 0, 0.2, 1) 0.5s infinite',
+        'ping-delayed-1000': 'ping 1s cubic-bezier(0, 0, 0.2, 1) 1s infinite',
       }
     },
   },

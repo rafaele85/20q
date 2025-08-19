@@ -1,6 +1,7 @@
 import { useLanguageNavigation } from '../lib/languageRouting';
 import { TopLanguageSelector } from '../components/TopLanguageSelector';
 import { HowToPlaySection } from '../components/HowToPlaySection';
+import { AnimatedMagnifyingGlass } from '../components/AnimatedMagnifyingGlass';
 import { useTranslation } from '../i18n/useTranslation';
 
 export const Landing = () => {
@@ -38,9 +39,15 @@ export const Landing = () => {
             {/* Content wrapper */}
             <div className="relative z-10">
               {/* Game Title and Description */}
-              <h1 className="font-display text-8xl font-black text-white mb-8 tracking-tight">
-                {t('landing.title')}
-              </h1>
+              <div className="relative">
+                <h1 className="font-display text-8xl font-black text-white mb-8 tracking-tight">
+                  {t('landing.title')}
+                </h1>
+                {/* Animated mascot positioned near title */}
+                <div className="absolute -top-4 -right-8 opacity-80">
+                  <AnimatedMagnifyingGlass />
+                </div>
+              </div>
               <div className="text-body text-white/70 mb-12 space-y-3 font-sans">
                 <p className="leading-relaxed">{t('landing.challenge')}</p>
                 <p className="leading-relaxed">{t('landing.description')}</p>

@@ -470,11 +470,11 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] **Hero Card Design**: Implement glassmorphism with backdrop-blur, subtle border, 16-24px padding/radius
 - [x] **Visual Effects**: Add modern gradient darker at edges with faint radial glow behind hero card
 - [x] **Typography System**: Implement consistent font hierarchy - display weight for brand, clean sans (Inter/Geist) for body
-- [ ] **Button Enhancement**: Add soft shadow on hover effects
-- [ ] **Translation Completeness**: Add Russian translations for "Step 1", "Step 2", "Step 3" and audit all English labels without Russian translations
-- [ ] **Element Alignment**: Fix alignment inconsistencies across pages - main frame with language selector, language selector with quit button and header, consistent margins and positioning
-- [ ] **Personality Elements**: Add small mascot or looping Lottie animation (magnifying glass/guessing theme)
-- [ ] **Layout & Spacing**: Increase vertical rhythm and white space to let hero section breathe
+- [x] **Button Enhancement**: Add soft shadow on hover effects
+- [x] **Translation Completeness**: Add Russian translations for "Step 1", "Step 2", "Step 3" and audit all English labels without Russian translations
+- [x] **Element Alignment**: Fix alignment inconsistencies across pages - main frame with language selector, language selector with quit button and header, consistent margins and positioning
+- [x] **Personality Elements**: Add small mascot or looping Lottie animation (magnifying glass/guessing theme)
+- [x] **Layout & Spacing**: Increase vertical rhythm and white space to let hero section breathe
 - [ ] **Iconography**: Create 3 simple outline icons for "How it works" steps
 - [ ] **Accessibility**: Ensure contrast ≥ 4.5:1 for all text over gradient backgrounds
 - [ ] **Focus States**: Add visible focus rings (2-3px, offset) on all interactive elements
