@@ -464,11 +464,11 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] Make sure the game is not reset when the user refreshes the page
 
 ### Landing Page UX Improvements
-- [ ] **Header Optimization**: Remove duplicate title ("20Q" + "Twenty Questions") to save space and reduce redundancy
-- [ ] **Language Switcher Enhancement**: Replace "US EN" with globe icon + "EN" for cleaner, less noisy appearance
+- [x] **Header Optimization**: Remove duplicate title ("20Q" + "Twenty Questions") to save space and reduce redundancy
+- [x] **Language Switcher Enhancement**: Replace "US EN" with globe icon + "EN" for cleaner, less noisy appearance
 - [ ] **How to Play Section**: Restructure as collapsible 3-step row with icons; expand for details on demand
-- [ ] **Hero Card Design**: Implement glassmorphism with backdrop-blur, subtle border, 16-24px padding/radius
-- [ ] **Visual Effects**: Add modern gradient darker at edges with faint radial glow behind hero card
+- [x] **Hero Card Design**: Implement glassmorphism with backdrop-blur, subtle border, 16-24px padding/radius
+- [x] **Visual Effects**: Add modern gradient darker at edges with faint radial glow behind hero card
 - [ ] **Typography System**: Implement consistent font hierarchy - display weight for brand, clean sans (Inter/Geist) for body
 - [ ] **Button Enhancement**: Large, full-width on mobile with soft shadow on hover effects
 - [ ] **Personality Elements**: Add small mascot or looping Lottie animation (magnifying glass/guessing theme)
