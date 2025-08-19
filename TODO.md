@@ -463,6 +463,55 @@ Before building advanced UI, need to implement basic game completion logic.
 ## UI Enhancements
 - [ ] Make sure the game is not reset when the user refreshes the page
 
+### Landing Page UX Improvements
+- [ ] **Header Optimization**: Remove duplicate title ("20Q" + "Twenty Questions") to save space and reduce redundancy
+- [ ] **Language Switcher Enhancement**: Replace "US EN" with globe icon + "EN" for cleaner, less noisy appearance
+- [ ] **How to Play Section**: Restructure as collapsible 3-step row with icons; expand for details on demand
+- [ ] **Hero Card Design**: Implement glassmorphism with backdrop-blur, subtle border, 16-24px padding/radius
+- [ ] **Visual Effects**: Add modern gradient darker at edges with faint radial glow behind hero card
+- [ ] **Typography System**: Implement consistent font hierarchy - display weight for brand, clean sans (Inter/Geist) for body
+- [ ] **Button Enhancement**: Large, full-width on mobile with soft shadow on hover effects
+- [ ] **Personality Elements**: Add small mascot or looping Lottie animation (magnifying glass/guessing theme)
+- [ ] **Layout & Spacing**: Increase vertical rhythm and white space to let hero section breathe
+- [ ] **Iconography**: Create 3 simple outline icons for "How it works" steps
+- [ ] **Accessibility**: Ensure contrast ≥ 4.5:1 for all text over gradient backgrounds
+- [ ] **Focus States**: Add visible focus rings (2-3px, offset) on all interactive elements
+
+### New Game Page UX Improvements
+- [ ] **Preset Game Type Chips**: Add preset buttons above settings - Classic (20), Speed (10), Endless - selecting updates all fields automatically
+- [ ] **Segmented Controls**: Replace dropdowns with segmented controls for faster selection:
+  - Question limit: 10 | 15 | 20 | 25
+  - Difficulty: Easy | Medium | Hard (with tooltip "AI picks rarer words on Hard")
+- [ ] **Player Card Design**: Combine nickname & avatar into single "player card" showing chosen avatar + nickname together
+- [ ] **LocalStorage Persistence**: Remember user choices (nickname, avatar) between sessions
+- [ ] **Glass Design Enhancement**: Reduce inner card opacity, add backdrop-blur and 1px light border for glassmorphism feel
+- [ ] **Tighter Spacing**: Optimize vertical rhythm - title → 8px kicker ("Create a room…") → 20px to settings grid
+
+### New Game & Join Game Pages Layout System
+- [ ] **Hero Section Optimization**: Replace large top padding with slimmer hero; keep form centered with 560-640px max width
+- [ ] **Consistent Design Language**: Apply 16-20px corner radius & soft shadows on hover with strong focus rings across all elements
+- [ ] **Grid System Implementation**: Use 12-column grid with 24px gutters for all pages
+- [ ] **Page Container Structure**: 
+  - Page container max-width: 1200px (centered)
+  - Inner card/dialog max-width: 560-640px
+  - Left sidebar: fixed 256px width
+  - Content container to right of sidebar with constrained max-width
+- [ ] **Spacing Scale Standardization**: Use 8px base scale (8/16/24/32/48) for all vertical rhythm consistency
+- [ ] **Typography System**: 
+  - Single font family across all pages
+  - Type scale: 32/24/20/16/14 (H1/H2/H3/body/small)
+  - Heading line-height: 1.2-1.3; body: 1.5
+  - Letter-spacing ≤0.5px on headings
+  - Consistent casing for all H1s (Title Case or Sentence case)
+- [ ] **Controls Standardization**:
+  - Button height: 48px desktop / 44px mobile
+  - Equal heights for Back, Join, Create, Start buttons
+  - Input height: 44-48px with identical padding and borders
+- [ ] **Alignment Discipline**:
+  - Left-align all labels and inputs inside cards
+  - Don't center labels above left-aligned fields
+  - Maintain shared left edge for all fields (single column layout)
+
 ## Bug Fixes
 
 ### 🐛 **Player Disconnect & Rejoin Bug**

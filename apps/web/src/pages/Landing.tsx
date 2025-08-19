@@ -25,12 +25,9 @@ export const Landing = () => {
         {/* Main Content with Border */}
         <div className="bg-white/5 backdrop-blur-sm border border-white/20 rounded-xl p-8 shadow-lg">
           {/* Game Title and Description */}
-          <h1 className="text-8xl font-bold text-white mb-4">
+          <h1 className="text-8xl font-bold text-white mb-8">
             {t('landing.title')}
           </h1>
-          <h2 className="text-3xl text-white/80 mb-8">
-            {t('landing.subtitle')}
-          </h2>
           <div className="text-base text-white/70 mb-12 leading-relaxed space-y-2">
             <p>{t('landing.challenge')}</p>
             <p>{t('landing.description')}</p>

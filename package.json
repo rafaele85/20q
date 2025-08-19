@@ -11,6 +11,8 @@
   "scripts": {
     "build": "tsc -b -v tsconfig.build.json && powershell -Command \"Copy-Item 'packages/llm/src/prompts' 'packages/llm/dist/' -Recurse -Force\" && cd apps/web && npm run build",
     "dev": "tsx --watch --conditions=development apps/api/src/server.ts",
+    "dev:web": "cd apps/web && npm run dev",
+    "dev:all": "concurrently \"npm run dev\" \"npm run dev:web\"",
     "start": "concurrently \"node apps/api/dist/server.js\" \"cd apps/web && npm run preview\"",
     "lint": "npm run -ws lint",
     "lint:fix": "npm run -ws lint:fix",
@@ -24,6 +26,7 @@
     "check-all-nocache": "npm run clear-tsc-cache && npm run typecheck && npm run lint && npm run check-unused && npm run check-circular",
     "agent": "npm run agent:kill && node packages/mcp/dist/agentLaunch.js",
     "agent:dev": "npm run agent:kill && npx tsx packages/mcp/src/agentLaunch.ts",
+    "kill:all": "powershell -Command \"$ports = @(3000, 4173, 5173); foreach ($port in $ports) { $procs = netstat -ano | findstr LISTENING | findstr :$port; if ($procs) { $processIds = ($procs | ForEach-Object { ($_ -split '\\s+')[-1] }) | Sort-Object -Unique; foreach ($processId in $processIds) { try { Stop-Process -Id $processId -Force; Write-Host \\\"Killed process $processId on port $port\\\" } catch { Write-Host \\\"Could not kill process $processId\\\" } } } else { Write-Host \\\"No process found on port $port\\\" } }\"",
     "agent:kill": "powershell -Command \"Get-Process | Where-Object { $_.ProcessName -eq 'node' -and $_.CommandLine -like '*agentLaunch*' } | Stop-Process -Force; if ($?) { Write-Host 'Killed existing agents' } else { Write-Host 'No agent processes found' }\"",
     "cleanup": "powershell -Command \"Get-ChildItem -Path 'apps', 'packages' -Recurse -Directory -Name 'dist' | Where-Object { $_.FullName -notmatch 'node_modules' } | Remove-Item -Recurse -Force\"",
     "rebuild": "npm run cleanup && npm run build",
