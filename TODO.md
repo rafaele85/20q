@@ -466,11 +466,12 @@ Before building advanced UI, need to implement basic game completion logic.
 ### Landing Page UX Improvements
 - [x] **Header Optimization**: Remove duplicate title ("20Q" + "Twenty Questions") to save space and reduce redundancy
 - [x] **Language Switcher Enhancement**: Replace "US EN" with globe icon + "EN" for cleaner, less noisy appearance
-- [ ] **How to Play Section**: Restructure as collapsible 3-step row with icons; expand for details on demand
+- [x] **How to Play Section**: Restructure as collapsible 3-step row with icons; expand for details on demand
 - [x] **Hero Card Design**: Implement glassmorphism with backdrop-blur, subtle border, 16-24px padding/radius
 - [x] **Visual Effects**: Add modern gradient darker at edges with faint radial glow behind hero card
-- [ ] **Typography System**: Implement consistent font hierarchy - display weight for brand, clean sans (Inter/Geist) for body
-- [ ] **Button Enhancement**: Large, full-width on mobile with soft shadow on hover effects
+- [x] **Typography System**: Implement consistent font hierarchy - display weight for brand, clean sans (Inter/Geist) for body
+- [ ] **Button Enhancement**: Add soft shadow on hover effects
+- [ ] **Translation Completeness**: Add Russian translations for "Step 1", "Step 2", "Step 3" and audit all English labels without Russian translations
 - [ ] **Personality Elements**: Add small mascot or looping Lottie animation (magnifying glass/guessing theme)
 - [ ] **Layout & Spacing**: Increase vertical rhythm and white space to let hero section breathe
 - [ ] **Iconography**: Create 3 simple outline icons for "How it works" steps
@@ -843,3 +844,6 @@ Ready to proceed with database integration and production polish features from P
   - [ ] Add difficulty selection to room settings UI
   - [ ] Modify LLM word generation to filter by difficulty level
   - [ ] Create difficulty-specific word validation criteria
+
+## Mobile UX Enhancements
+- [ ] **Button Full-Width on Mobile**: Make action buttons full-width on mobile devices for better touch accessibility
