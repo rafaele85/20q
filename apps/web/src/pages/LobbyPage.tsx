@@ -37,7 +37,7 @@ export const LobbyPage = () => {
     console.log('🏠 LOBBY: currentRoom:', currentRoom ? `${currentRoom.code} (${currentRoom.id})` : 'null');
     console.log('🏠 LOBBY: state.room:', state?.room ? `${state.room.code} (${state.room.id})` : 'null');
 
-    if (state?.room && !currentRoom) {
+    if (state?.room) {
       console.log('🏠 LOBBY: Setting room from navigation state');
       setCurrentRoom(state.room);
     } else if (params.roomId && !currentRoom) {
@@ -73,12 +73,16 @@ params.roomId,
   };
 
   if (!currentRoom) {
+    // Check if we have room data in navigation state
+    const state = location.state as { room?: ExtendedRoomState };
+    const hasRoomInState = Boolean(state?.room);
+    
     return (
       <GameLayout
-        currentRoom={null}
+        currentRoom={state?.room || null}
         connected={connected}
         onQuit={handleQuitGame}
-        showSidebar={false}
+        showSidebar={hasRoomInState}
       >
         <div className="flex-1 flex items-center justify-center">
           <div className="text-white text-xl">{t('lobby.loadingRoom')}</div>

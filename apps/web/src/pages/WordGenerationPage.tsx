@@ -30,22 +30,22 @@ export const WordGenerationPage = () => {
     // Set room from navigation state if available
     const state = location.state as { room?: ExtendedRoomState };
 
-    if (state?.room && !currentRoom) {
+    if (state?.room) {
       setCurrentRoom(state.room);
     }
-  }, [
-    location.state,
-    currentRoom,
-    setCurrentRoom,
-  ]);
+  }, [location.state, setCurrentRoom]);
 
   if (!currentRoom) {
+    // Check if we have room data in navigation state
+    const state = location.state as { room?: ExtendedRoomState };
+    const hasRoomInState = Boolean(state?.room);
+    
     return (
       <GameLayout
-        currentRoom={null}
+        currentRoom={state?.room || null}
         connected={connected}
         onQuit={handleQuitGame}
-        showSidebar={false}
+        showSidebar={hasRoomInState}
       >
         <div className="flex-1 flex items-center justify-center">
           <div className="text-white text-xl">{t('lobby.loadingRoom')}</div>
