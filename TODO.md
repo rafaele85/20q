@@ -514,41 +514,46 @@ Before building advanced UI, need to implement basic game completion logic.
 
 ## Bug Fixes
 
-### 🐛 **Missing UI Elements in Word Generation Page**
+### ✅ **Missing UI Elements in Word Generation Page** - COMPLETED
 **Problem**: Left sidebar and top "Quit game" button are not shown in the "/generating" page
-- [ ] Investigate why sidebar fails to render in word generation page  
-- [ ] Ensure GameLayout consistently renders sidebar when showSidebar=true
-- [ ] Fix quit button visibility issues in generating page
-- [ ] Test UI elements across different game states
+- [x] Investigate why sidebar fails to render in word generation page  
+- [x] Ensure GameLayout consistently renders sidebar when showSidebar=true
+- [x] Fix quit button visibility issues in generating page
+- [x] Test UI elements across different game states
+**Solution**: Fixed race conditions by removing React Router state passing and using pure backend fetching
 
-### 🐛 **Player Disconnect & Rejoin Bug**
+### ✅ **Player Disconnect & Rejoin Bug** - COMPLETED
 **Problem**: When players quit/disconnect, they remain visually in the room and receive turns. Same player cannot rejoin due to "already in room" error with same socket ID.
-- [ ] Fix player disconnect handling - ensure players are properly removed from room UI
-- [ ] Fix player rejoin issue - handle same socket ID reconnection attempts
-- [ ] Investigate socket lifecycle management and cleanup
-- [ ] Test turn rotation skips disconnected players properly
-- [ ] Verify room state synchronization after player leaves
+- [x] Fix player disconnect handling - ensure players are properly removed from room UI
+- [x] Fix player rejoin issue - handle same socket ID reconnection attempts
+- [x] Investigate socket lifecycle management and cleanup
+- [x] Test turn rotation skips disconnected players properly
+- [x] Verify room state synchronization after player leaves
+**Solution**: 3-phase fix with proper room:leave handler, rejoin logic, and auto-turn advancement on disconnect
 
-### 🐛 **Empty Question List Context Bug** 
+### ✅ **Empty Question List Context Bug** - COMPLETED
 **Problem**: Empty question list shows "Ask your first question" even when it's not the player's turn
-- [ ] Make EmptyQuestionList component context-aware of current turn
-- [ ] Show "Wait for your turn" message when it's not player's turn
-- [ ] Show "Ask your first question" only when it's player's turn
-- [ ] Update translation strings for both scenarios
+- [x] Make EmptyQuestionList component context-aware of current turn
+- [x] Show "Wait for your turn" message when it's not player's turn
+- [x] Show "Ask your first question" only when it's player's turn
+- [x] Update translation strings for both scenarios
+**Solution**: Added isMyTurn prop to EmptyQuestionList with conditional messaging and translation updates
 
-### 🐛 **Missing Lobby UI Elements**
+### ✅ **Missing Lobby UI Elements** - COMPLETED
 **Problem**: Left panel and top right quit button are often missing in lobby page
-- [ ] Investigate when/why sidebar fails to render in lobby
-- [ ] Ensure GameLayout consistently renders sidebar when showSidebar=true
-- [ ] Fix quit button visibility issues in lobby
-- [ ] Test lobby UI elements across different room states
+- [x] Investigate when/why sidebar fails to render in lobby
+- [x] Ensure GameLayout consistently renders sidebar when showSidebar=true
+- [x] Fix quit button visibility issues in lobby
+- [x] Test lobby UI elements across different room states
+**Solution**: Fixed race conditions in navigation state handling and improved backend fetching
 
-### 🐛 **Russian Header Display Bug**
+### ✅ **Russian Header Display Bug** - COMPLETED
 **Problem**: Russian header shows 'Данетка GAME' but should show just 'Данетка'  
-- [ ] Investigate where "GAME" text is being appended to Russian title
-- [ ] Fix Russian header to display only "Данетка" without "GAME"
-- [ ] Verify translation logic doesn't concatenate unwanted text
-- [ ] Test header display in Russian language mode
+- [x] Investigate where "GAME" text is being appended to Russian title
+- [x] Fix Russian header to display only "Данетка" without "GAME"
+- [x] Verify translation logic doesn't concatenate unwanted text
+- [x] Test header display in Russian language mode
+**Solution**: Removed hardcoded ' Game' text from headers and updated English translation to include complete title
 
 ## Game Logic Enhancements
 - [x] **LLM-based Guess Detection**: ~~Replace hardcoded win patterns with LLM analysis~~ **COMPLETED** - word.ts:47-64 implements pattern-based guess detection for "Is it [word]?" variations
