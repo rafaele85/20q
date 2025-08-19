@@ -1,6 +1,5 @@
-import { useLocation, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useEffect } from 'react';
-import type { ExtendedRoomState } from '@20q/types';
 import * as socketService from '../lib/socket';
 import { WaitingForRoundStart } from '../components/WaitingForRoundStart';
 import { GameLayout } from '../components/GameLayout';
@@ -11,11 +10,10 @@ import { useTranslation } from '../i18n/useTranslation';
 export const LobbyPage = () => {
   const { t } = useTranslation();
   const { navigateWithLanguage } = useLanguageNavigation();
-  const location = useLocation();
   const params = useParams<{ roomId: string }>();
   
   const {
- connected, currentRoom, setCurrentRoom, handleQuitGame, 
+ connected, currentRoom, handleQuitGame, 
 } = useGameSocket({
     onRoomUpdate: (room) => {
       // Navigate to word generation when round starts
@@ -29,27 +27,18 @@ export const LobbyPage = () => {
   });
 
   useEffect(() => {
-    // Set room from navigation state if available (for immediate display)
-    const state = location.state as { room?: ExtendedRoomState };
-    
+    // Fetch room state from backend using roomId from URL
     console.log('🏠 LOBBY: useEffect triggered');
     console.log('🏠 LOBBY: params.roomId:', params.roomId);
     console.log('🏠 LOBBY: currentRoom:', currentRoom ? `${currentRoom.code} (${currentRoom.id})` : 'null');
-    console.log('🏠 LOBBY: state.room:', state?.room ? `${state.room.code} (${state.room.id})` : 'null');
 
-    if (state?.room) {
-      console.log('🏠 LOBBY: Setting room from navigation state');
-      setCurrentRoom(state.room);
-    } else if (params.roomId && !currentRoom) {
-      // If we have roomId but no room state, fetch it from backend
+    if (params.roomId && !currentRoom) {
       console.log('🏠 LOBBY: Fetching room state from backend for room:', params.roomId);
       socketService.fetchRoomState(params.roomId);
     }
   }, [
-location.state,
-currentRoom,
-setCurrentRoom,
 params.roomId,
+currentRoom,
 ]);
 
   const handleStartRound = async () => {
@@ -73,16 +62,12 @@ params.roomId,
   };
 
   if (!currentRoom) {
-    // Check if we have room data in navigation state
-    const state = location.state as { room?: ExtendedRoomState };
-    const hasRoomInState = Boolean(state?.room);
-    
     return (
       <GameLayout
-        currentRoom={state?.room || null}
+        currentRoom={null}
         connected={connected}
         onQuit={handleQuitGame}
-        showSidebar={hasRoomInState}
+        showSidebar={false}
       >
         <div className="flex-1 flex items-center justify-center">
           <div className="text-white text-xl">{t('lobby.loadingRoom')}</div>

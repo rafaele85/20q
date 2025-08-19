@@ -1,21 +1,20 @@
-import { useLocation } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useEffect } from 'react';
-import type { ExtendedRoomState } from '@20q/types';
 import { WaitingForWordGeneration } from '../components/WaitingForWordGeneration';
 import { GameLayout } from '../components/GameLayout';
 import { useGameSocket } from '../hooks/useGameSocket';
 import { useLanguageNavigation } from '../lib/languageRouting';
 import { useTranslation } from '../i18n/useTranslation';
+import * as socketService from '../lib/socket';
 
 export const WordGenerationPage = () => {
   const { t } = useTranslation();
   const { navigateWithLanguage } = useLanguageNavigation();
-  const location = useLocation();
+  const params = useParams<{ roomId: string }>();
   
   const {
     connected,
     currentRoom,
-    setCurrentRoom,
     handleQuitGame,
   } = useGameSocket({
     onRoomUpdate: (room) => {
@@ -27,25 +26,19 @@ export const WordGenerationPage = () => {
   });
 
   useEffect(() => {
-    // Set room from navigation state if available
-    const state = location.state as { room?: ExtendedRoomState };
-
-    if (state?.room) {
-      setCurrentRoom(state.room);
+    // Fetch room state from backend using roomId from URL
+    if (params.roomId && !currentRoom) {
+      socketService.fetchRoomState(params.roomId);
     }
-  }, [location.state, setCurrentRoom]);
+  }, [params.roomId, currentRoom]);
 
   if (!currentRoom) {
-    // Check if we have room data in navigation state
-    const state = location.state as { room?: ExtendedRoomState };
-    const hasRoomInState = Boolean(state?.room);
-    
     return (
       <GameLayout
-        currentRoom={state?.room || null}
+        currentRoom={null}
         connected={connected}
         onQuit={handleQuitGame}
-        showSidebar={hasRoomInState}
+        showSidebar={false}
       >
         <div className="flex-1 flex items-center justify-center">
           <div className="text-white text-xl">{t('lobby.loadingRoom')}</div>

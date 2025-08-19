@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import type { ExtendedRoomState } from '@20q/types';
+import { useParams } from 'react-router-dom';
 import { ActiveRound } from '../components/ActiveRound';
 import { GameLayout } from '../components/GameLayout';
 import { useGameSocket } from '../hooks/useGameSocket';
@@ -13,8 +12,8 @@ import { useTranslation } from '../i18n/useTranslation';
 
 export const ActiveGamePage = () => {
   const { t } = useTranslation();
+  const params = useParams<{ roomId: string }>();
   const { navigateWithLanguage } = useLanguageNavigation();
-  const location = useLocation();
   const [question, setQuestion] = useState('');
   const [validationError, setValidationError] = useState<{ 
     error: string; 
@@ -27,7 +26,7 @@ export const ActiveGamePage = () => {
   } | null>(null);
 
   const {
- connected, currentRoom, setCurrentRoom, handleQuitGame, 
+ connected, currentRoom, handleQuitGame, 
 } = useGameSocket({
     onRoomUpdate: (room) => {
       // Navigate back to lobby if round ends
@@ -67,16 +66,13 @@ export const ActiveGamePage = () => {
   });
 
   useEffect(() => {
-    // Set room from navigation state if available
-    const state = location.state as { room?: ExtendedRoomState };
-
-    if (state?.room && !currentRoom) {
-      setCurrentRoom(state.room);
+    // Fetch room state from backend using roomId from URL
+    if (params.roomId && !currentRoom) {
+      socketService.fetchRoomState(params.roomId);
     }
   }, [
-location.state,
+params.roomId,
 currentRoom,
-setCurrentRoom,
 ]);
 
   const handleQuestionChange = (value: string) => {

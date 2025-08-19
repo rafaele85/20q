@@ -18,7 +18,7 @@ export const useLanguageNavigation = () => {
   const navigate = useNavigate();
   const currentLanguage = useCurrentLanguage();
 
-  const navigateWithLanguage = (path: string, options?: { replace?: boolean; state?: unknown }) => {
+  const navigateWithLanguage = (path: string, options?: { replace?: boolean }) => {
     const cleanPath = path.startsWith('/') ? path.slice(1) : path;
     const fullPath = `/${currentLanguage}/${cleanPath}`;
 
