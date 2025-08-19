@@ -19,6 +19,10 @@ class WordService {
       throw new Error(`Failed to generate secret word: ${result.error || 'Unknown error'}`);
     }
     
+    if (!result.result) {
+      throw new Error('No result returned from word generation');
+    }
+    
     return result.result.word;
   }
 

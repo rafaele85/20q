@@ -107,6 +107,12 @@ npm run dev      # Starts development servers with watch mode
 - All imports resolve to optimized compiled files
 - No source file dependencies in production
 
+**Frontend Port Configuration**:
+- **Development Mode**: Vite dev server runs on port 5173 (`vite dev`)
+- **Production Mode**: Vite preview server runs on port 4173 (`vite preview`)
+- **API Server**: Always runs on port 3000 (both development and production)
+- This port separation allows running both dev and production modes simultaneously for testing
+
 ## Packages & Libraries (TypeScript-First)
 
 ### Backend

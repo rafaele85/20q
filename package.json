@@ -9,9 +9,9 @@
     "__tests__"
   ],
   "scripts": {
-    "build": "tsc -b -v tsconfig.build.json",
+    "build": "tsc -b -v tsconfig.build.json && powershell -Command \"Copy-Item 'packages/llm/src/prompts' 'packages/llm/dist/' -Recurse -Force\" && cd apps/web && npm run build",
     "dev": "tsx --watch --conditions=development apps/api/src/server.ts",
-    "start": "node apps/api/dist/server.js",
+    "start": "concurrently \"node apps/api/dist/server.js\" \"cd apps/web && npm run preview\"",
     "lint": "npm run -ws lint",
     "lint:fix": "npm run -ws lint:fix",
     "typecheck": "npm run -ws typecheck",
@@ -20,16 +20,19 @@
     "check-unused": "npx knip",
     "check-circular": "madge --circular --extensions ts,tsx apps packages",
     "check-all": "npm run typecheck && npm run lint && npm run check-unused && npm run check-circular",
+    "clear-tsc-cache": "powershell -Command \"Get-ChildItem -Path 'apps', 'packages', '.' -Recurse -Name 'tsconfig.tsbuildinfo' 2>$null | Where-Object { $_.FullName -notmatch 'node_modules' } | Remove-Item -Force 2>$null; exit 0\"",
+    "check-all-nocache": "npm run clear-tsc-cache && npm run typecheck && npm run lint && npm run check-unused && npm run check-circular",
     "agent": "npm run agent:kill && npx tsx agentLaunch.ts",
     "agent:kill": "powershell -Command \"Get-Process | Where-Object { $_.ProcessName -eq 'node' -and $_.CommandLine -like '*agentLaunch*' } | Stop-Process -Force; if ($?) { Write-Host 'Killed existing agents' } else { Write-Host 'No agent processes found' }\"",
     "cleanup": "powershell -Command \"Get-ChildItem -Path 'apps', 'packages' -Recurse -Directory -Name 'dist' | Where-Object { $_.FullName -notmatch 'node_modules' } | Remove-Item -Recurse -Force\"",
     "rebuild": "npm run cleanup && npm run build",
-    "deploy": "npm run build && powershell -Command \"if (Test-Path 'tmp') { Remove-Item 'tmp' -Recurse -Force }; New-Item -ItemType Directory -Path 'tmp'; Copy-Item 'package.json' 'tmp/'; Copy-Item 'package-lock.json' 'tmp/'; New-Item -ItemType Directory -Path 'tmp/apps/api', 'tmp/apps/web', 'tmp/packages/types', 'tmp/packages/llm', 'tmp/packages/mcp' -Force; Copy-Item 'apps/api/dist' 'tmp/apps/api/' -Recurse; Copy-Item 'apps/api/package.json' 'tmp/apps/api/'; Copy-Item 'apps/web/dist' 'tmp/apps/web/' -Recurse; Copy-Item 'apps/web/package.json' 'tmp/apps/web/'; Copy-Item 'packages/types/dist' 'tmp/packages/types/' -Recurse; Copy-Item 'packages/types/package.json' 'tmp/packages/types/'; Copy-Item 'packages/llm/dist' 'tmp/packages/llm/' -Recurse; Copy-Item 'packages/llm/package.json' 'tmp/packages/llm/'; Copy-Item 'packages/mcp/dist' 'tmp/packages/mcp/' -Recurse; Copy-Item 'packages/mcp/package.json' 'tmp/packages/mcp/'\" && cd tmp && npm install"
+    "deploy": "npm run build && powershell -Command \"if (Test-Path 'tmp') { Remove-Item 'tmp' -Recurse -Force }; New-Item -ItemType Directory -Path 'tmp'; Copy-Item 'package.json' 'tmp/'; Copy-Item 'package-lock.json' 'tmp/'; if (Test-Path '.env') { Copy-Item '.env' 'tmp/' }; New-Item -ItemType Directory -Path 'tmp/apps/api', 'tmp/apps/web', 'tmp/packages/types', 'tmp/packages/llm', 'tmp/packages/mcp' -Force; Copy-Item 'apps/api/dist' 'tmp/apps/api/' -Recurse; Copy-Item 'apps/api/package.json' 'tmp/apps/api/'; Copy-Item 'apps/web/dist' 'tmp/apps/web/' -Recurse; Copy-Item 'apps/web/package.json' 'tmp/apps/web/'; Copy-Item 'packages/types/dist' 'tmp/packages/types/' -Recurse; Copy-Item 'packages/types/package.json' 'tmp/packages/types/'; Copy-Item 'packages/llm/dist' 'tmp/packages/llm/' -Recurse; Copy-Item 'packages/llm/package.json' 'tmp/packages/llm/'; Copy-Item 'packages/mcp/dist' 'tmp/packages/mcp/' -Recurse; Copy-Item 'packages/mcp/package.json' 'tmp/packages/mcp/'\" && cd tmp && npm install"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
     "@typescript-eslint/eslint-plugin": "^8.39.1",
     "@typescript-eslint/parser": "^8.39.1",
+    "concurrently": "^9.2.0",
     "eslint": "^9.33.0",
     "knip": "^5.62.0",
     "madge": "^8.0.0",
