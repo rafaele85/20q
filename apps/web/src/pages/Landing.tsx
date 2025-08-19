@@ -35,13 +35,13 @@ export const Landing = () => {
           {/* Content wrapper */}
           <div className="relative z-10">
           {/* Game Title and Description */}
-          <h1 className="text-8xl font-bold text-white mb-8">
+          <h1 className="font-display text-8xl font-black text-white mb-8 tracking-tight">
             {t('landing.title')}
           </h1>
-          <div className="text-base text-white/70 mb-12 leading-relaxed space-y-2">
-            <p>{t('landing.challenge')}</p>
-            <p>{t('landing.description')}</p>
-            <p>{t('landing.mystery')}</p>
+          <div className="text-body text-white/70 mb-12 space-y-3 font-sans">
+            <p className="leading-relaxed">{t('landing.challenge')}</p>
+            <p className="leading-relaxed">{t('landing.description')}</p>
+            <p className="leading-relaxed">{t('landing.mystery')}</p>
           </div>
 
         {/* How to Play Section */}
@@ -51,13 +51,13 @@ export const Landing = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
               onClick={handleNewGame}
-              className="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-12 rounded-2xl text-xl shadow-lg transform hover:scale-105 transition-all duration-200"
+              className="font-sans text-body font-semibold bg-green-600 hover:bg-green-700 text-white py-4 px-12 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-200"
             >
               {t('landing.newGame')}
             </button>
             <button
               onClick={handleJoinGame}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-2xl text-xl shadow-lg transform hover:scale-105 transition-all duration-200"
+              className="font-sans text-body font-semibold bg-blue-600 hover:bg-blue-700 text-white py-4 px-12 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-200"
             >
               {t('landing.joinGame')}
             </button>

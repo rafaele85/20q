@@ -13,8 +13,8 @@ export const HowToPlayStep = ({ icon, stepNumber, description, colorClass }: How
       <div className={`w-12 h-12 mx-auto rounded-full ${colorClass} flex items-center justify-center mb-4`}>
         {icon}
       </div>
-      <h4 className="text-lg font-semibold text-white mb-2">Step {stepNumber}</h4>
-      <p className="text-white/80 text-sm">{description}</p>
+      <h4 className="font-display text-title text-white mb-2">Step {stepNumber}</h4>
+      <p className="text-white/80 font-sans text-small">{description}</p>
     </div>
   );
 };
