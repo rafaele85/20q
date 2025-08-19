@@ -1,7 +1,7 @@
 import { useTranslation as useI18nTranslation } from 'react-i18next';
 import { useCurrentLanguage } from '../lib/languageRouting';
 import { useEffect } from 'react';
-import i18n from './i18nIndex';
+import i18n from './i18nIndex.js';
 
 export const useTranslation = () => {
   const currentLanguage = useCurrentLanguage();

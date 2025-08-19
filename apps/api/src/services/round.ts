@@ -10,7 +10,7 @@ const debugLog = (message: string) => {
   console.log(`[${timestamp}] ${message}`);
 };
 
-export class RoundService {
+class RoundService {
   async startRound(roomId: string) {
     const room = roomService.getRoomById(roomId);
     

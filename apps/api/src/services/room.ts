@@ -6,14 +6,14 @@ import { DEFAULT_LANGUAGE } from '@20q/types';
 
 type RoundStatus = 'idle' | 'active' | 'concluded';
 
-export type InMemoryRoom = {
+type InMemoryRoom = {
   currentRound: RoundState | null;
   roundStatus: RoundStatus;
   processingStatus: 'idle' | 'generating-word' | 'processing-question';
 } & RoomState
 
-export class RoomService {
-  private static readonly ROOM_CODE_LENGTH = 6; // eslint-disable-line no-magic-numbers
+class RoomService {
+  private static readonly ROOM_CODE_LENGTH = 6;
 
   private rooms = new Map<string, InMemoryRoom>();
 

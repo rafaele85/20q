@@ -2,7 +2,6 @@
 import type { Socket } from 'socket.io-client';
 import type { ExtendedRoomState } from '@20q/types';
 import type { AgentPersonality } from '@20q/llm';
-import type { MCPAgentConfig } from './types.js';
 
 // Agent player configuration
 export type AgentPlayerConfig = {
@@ -15,7 +14,6 @@ export type AgentPlayerConfig = {
 
 // Centralized state
 let currentSocket: Socket | null = null;
-let currentConfig: MCPAgentConfig | null = null;
 let currentRoom: ExtendedRoomState | null = null;
 let mySocketId: string | null = null;
 let agentConfig: AgentPlayerConfig | null = null;
@@ -29,11 +27,6 @@ export const setSocket = (socket: Socket | null) => {
 
 export const getSocket = () => currentSocket;
 
-export const setConfig = (config: MCPAgentConfig | null) => {
-  currentConfig = config;
-};
-
-export const getConfig = () => currentConfig;
 
 // Agent state management
 export const setMySocketId = (socketId: string) => {
@@ -41,10 +34,6 @@ export const setMySocketId = (socketId: string) => {
 };
 
 export const getMySocketId = () => mySocketId;
-
-export const setCurrentRoom = (roomState: ExtendedRoomState | null) => {
-  currentRoom = roomState;
-};
 
 export const getCurrentRoom = () => currentRoom;
 

@@ -1,6 +1,6 @@
 import { roomService } from './room.js';
 
-export class PlayerService {
+class PlayerService {
   addPlayerToRoom({
     roomId,
     playerId,

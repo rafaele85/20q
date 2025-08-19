@@ -1,23 +1,20 @@
 export { 
   generateSecretWord, 
-  type SecretWordResult, 
-  type WordGenerationResponse, 
-  type WordGenerationError, 
-  type WordGenerationSuccess, 
 } from './wordGeneration.js';
 
 export { 
   answerQuestion, 
-  type GameMasterResponse, 
-  type AnswerQuestionResult, 
 } from './gamemaster.js';
 
 export {
   getAgentPersonality,
-  type QuestionHistoryEntry,
-  type GameStateAnalysis,
-  type AgentPersonality,
-  type StrategicActionResult,
+  DEFAULT_CONFIDENCE,
+  AGENT_PERSONALITIES,
+} from './agent.js';
+
+export type {
+  AgentPersonality,
+  GameStateAnalysis,
 } from './agent.js';
 
 export { generateStrategicAction } from './strategicAction.js';

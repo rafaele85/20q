@@ -4,6 +4,57 @@ This document defines systematic processes, best practices, and methodological g
 
 ## Code Analysis & Search Methodology
 
+### Unused Export Detection for Monorepos
+
+**Problem**: Traditional tools like ts-prune and ts-unused-exports have poor monorepo support, causing false positives on cross-package imports and missing unused exports within individual packages.
+
+**Solution**: Use Knip for monorepo-aware unused export detection, with fallback rules for ts-prune when needed.
+
+#### Primary Tool: Knip (Recommended)
+```bash
+# Install knip for monorepo analysis
+npm install --save-dev knip
+
+# Run knip to find unused exports across entire monorepo
+npx knip
+
+# Run knip with auto-fix (review changes before committing)
+npx knip --fix
+```
+
+**Advantages**:
+- Native npm workspace support
+- Understands cross-package dependencies
+- Per-workspace configuration
+- Auto-fix capability
+- Actively maintained
+
+#### Fallback Tool: ts-prune (Intra-Package Only)
+When Knip is unavailable, use ts-prune with strict validation rules:
+
+```bash
+# Run from individual package directories
+cd packages/types && npx ts-prune
+cd packages/llm && npx ts-prune
+```
+
+**Validation Rules for ts-prune Results**:
+1. **Check barrel exports first**: Before removing any export flagged as unused, verify it's not re-exported in the package's main export file (e.g., `llmIndex.ts`, `typesIndex.ts`)
+2. **Verify cross-package usage**: Search for imports across the entire monorepo using `grep -r "import.*ExportName" apps packages`
+3. **Library API consideration**: Exports in library packages (`types`, `llm`, `mcp`) may be intentional API surface area
+4. **Manual validation required**: Never auto-remove exports based solely on ts-prune output
+
+#### Unused Export Removal Process
+1. Run detection tool (Knip preferred)
+2. For each flagged export:
+   - Check if re-exported in barrel files
+   - Search for cross-package usage
+   - Verify not part of intentional API
+   - Consider future usage plans
+3. Remove only confirmed unused exports
+4. Run tests and type-check after removal
+5. Update package exports if needed
+
 ### Systematic Hard-coded String Detection
 
 **Problem**: Initial searches for hard-coded strings in React/TypeScript components often miss obvious user-facing text due to inadequate search patterns and over-reliance on high-level automated tools.
@@ -308,6 +359,21 @@ npm run check-all
 - ✅ `function createPlayer(name: string) { ... }`
 
 **Rationale**: Defaults mask real issues, hide missing data validation, and create unpredictable behavior. Business properties should be explicitly provided or the code should handle the absence properly.
+
+### Never Export "For Future Use"
+**Rule**: NEVER export functions, types, or variables with the justification "if needed in future" or "might be useful later".
+
+- ❌ `export const getConfig = () => config; // Export for future use`
+- ❌ `export interface FutureInterface { ... } // Might be needed later`
+- ✅ Only export what is currently used or part of a documented public API
+
+**Rationale**: 
+- "Future exports" become dead code that accumulates over time
+- They create false positives in unused export detection
+- They violate YAGNI (You Aren't Gonna Need It) principle
+- If truly needed in future, they can be exported when actually required
+
+**Process**: If you find yourself about to export something "just in case", stop and remove it. Export only when there's immediate, concrete usage.
 
 ---
 

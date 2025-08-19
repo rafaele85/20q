@@ -17,19 +17,22 @@
     "typecheck": "npm run -ws typecheck",
     "test": "npm run -ws test",
     "e2e": "npm run -ws e2e",
-    "check-unused": "cd apps/api && npx ts-prune && cd ../web && npx ts-prune && cd ../../packages/types && npx ts-prune",
+    "check-unused": "npx knip",
     "check-circular": "madge --circular --extensions ts,tsx apps packages",
     "check-all": "npm run typecheck && npm run lint && npm run check-unused && npm run check-circular",
     "agent": "npm run agent:kill && npx tsx agentLaunch.ts",
-    "agent:kill": "powershell -Command \"Get-Process | Where-Object { $_.ProcessName -eq 'node' -and $_.CommandLine -like '*agentLaunch*' } | Stop-Process -Force; if ($?) { Write-Host 'Killed existing agents' } else { Write-Host 'No agent processes found' }\""
+    "agent:kill": "powershell -Command \"Get-Process | Where-Object { $_.ProcessName -eq 'node' -and $_.CommandLine -like '*agentLaunch*' } | Stop-Process -Force; if ($?) { Write-Host 'Killed existing agents' } else { Write-Host 'No agent processes found' }\"",
+    "cleanup": "powershell -Command \"Get-ChildItem -Path 'apps', 'packages' -Recurse -Directory -Name 'dist' | Where-Object { $_.FullName -notmatch 'node_modules' } | Remove-Item -Recurse -Force\"",
+    "rebuild": "npm run cleanup && npm run build",
+    "deploy": "npm run build && powershell -Command \"if (Test-Path 'tmp') { Remove-Item 'tmp' -Recurse -Force }; New-Item -ItemType Directory -Path 'tmp'; Copy-Item 'package.json' 'tmp/'; Copy-Item 'package-lock.json' 'tmp/'; New-Item -ItemType Directory -Path 'tmp/apps/api', 'tmp/apps/web', 'tmp/packages/types', 'tmp/packages/llm', 'tmp/packages/mcp' -Force; Copy-Item 'apps/api/dist' 'tmp/apps/api/' -Recurse; Copy-Item 'apps/api/package.json' 'tmp/apps/api/'; Copy-Item 'apps/web/dist' 'tmp/apps/web/' -Recurse; Copy-Item 'apps/web/package.json' 'tmp/apps/web/'; Copy-Item 'packages/types/dist' 'tmp/packages/types/' -Recurse; Copy-Item 'packages/types/package.json' 'tmp/packages/types/'; Copy-Item 'packages/llm/dist' 'tmp/packages/llm/' -Recurse; Copy-Item 'packages/llm/package.json' 'tmp/packages/llm/'; Copy-Item 'packages/mcp/dist' 'tmp/packages/mcp/' -Recurse; Copy-Item 'packages/mcp/package.json' 'tmp/packages/mcp/'\" && cd tmp && npm install"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
     "@typescript-eslint/eslint-plugin": "^8.39.1",
     "@typescript-eslint/parser": "^8.39.1",
     "eslint": "^9.33.0",
+    "knip": "^5.62.0",
     "madge": "^8.0.0",
-    "ts-prune": "^0.10.3",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   },

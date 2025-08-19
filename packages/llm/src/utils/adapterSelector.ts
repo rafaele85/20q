@@ -11,7 +11,6 @@ const debugLog = (message: string) => {
 
 // Check if mock mode is enabled via environment variable
 const isMockMode = (): boolean => {
-  // eslint-disable-next-line no-process-env
   const mockEnv = process.env['MOCK_LLM'];
   
   return mockEnv === 'true' || mockEnv === '1';
