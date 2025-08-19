@@ -28,11 +28,15 @@ export const LobbyPage = () => {
 
   useEffect(() => {
     // Fetch room state from backend using roomId from URL
+    // eslint-disable-next-line no-console
     console.log('🏠 LOBBY: useEffect triggered');
+    // eslint-disable-next-line no-console
     console.log('🏠 LOBBY: params.roomId:', params.roomId);
+    // eslint-disable-next-line no-console
     console.log('🏠 LOBBY: currentRoom:', currentRoom ? `${currentRoom.code} (${currentRoom.id})` : 'null');
 
     if (params.roomId && !currentRoom) {
+      // eslint-disable-next-line no-console
       console.log('🏠 LOBBY: Fetching room state from backend for room:', params.roomId);
       socketService.fetchRoomState(params.roomId);
     }
@@ -42,21 +46,27 @@ currentRoom,
 ]);
 
   const handleStartRound = async () => {
+    // eslint-disable-next-line no-console
     console.log('🚀 START ROUND: handleStartRound called');
+    // eslint-disable-next-line no-console
     console.log('🚀 START ROUND: currentRoom:', currentRoom);
     
     if (!currentRoom) {
+      // eslint-disable-next-line no-console
       console.error('🚀 START ROUND: No currentRoom available!');
 
       return;
     }
 
+    // eslint-disable-next-line no-console
     console.log('🚀 START ROUND: Calling socketService.startRound with roomId:', currentRoom.id);
     try {
       await socketService.startRound(currentRoom.id);
+      // eslint-disable-next-line no-console
       console.log('🚀 START ROUND: socketService.startRound completed successfully');
       // Navigation will happen via onRoomUpdate when round starts
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('🚀 START ROUND: Failed to start round:', error);
     }
   };

@@ -22,68 +22,84 @@ const setupEventListeners = () => {
   }
 
   socket.on('connect', () => {
+    // eslint-disable-next-line no-console
     console.log('🔌 SOCKET: Connected to server', socket?.id);
+    // eslint-disable-next-line no-console
     console.trace('🔌 SOCKET: Connect trace');
     callbacks.onConnect?.();
   });
 
   socket.on('disconnect', () => {
+    // eslint-disable-next-line no-console
     console.log('🔌 SOCKET: Disconnected from server');
+    // eslint-disable-next-line no-console
     console.trace('🔌 SOCKET: Disconnect trace');
     callbacks.onDisconnect?.();
   });
 
   socket.on('player:joined', (data) => {
+    // eslint-disable-next-line no-console
     console.log('Player joined:', data.player.name);
     callbacks.onRoomUpdate?.(data.room);
   });
 
   socket.on('player:left', (data) => {
+    // eslint-disable-next-line no-console
     console.log('Player left');
     callbacks.onRoomUpdate?.(data.room);
   });
 
   socket.on('round:started', (data) => {
     if (data.success) {
+      // eslint-disable-next-line no-console
       console.log('Round started');
       callbacks.onRoomUpdate?.(data.room);
     }
   });
 
   socket.on('room:updated', (room) => {
+    // eslint-disable-next-line no-console
     console.log('🔄 FRONTEND: Room updated:', room.code);
     callbacks.onRoomUpdate?.(room);
   });
 
   socket.on('room:status_changed', (data) => {
+    // eslint-disable-next-line no-console
     console.log('🔄 FRONTEND: Room status changed to:', data.status, 'Room:', data.room.code);
     callbacks.onRoomUpdate?.(data.room);
   });
 
   socket.on('turn:advanced', (data) => {
+    // eslint-disable-next-line no-console
     console.log('Turn advanced to:', data.currentTurnPlayer.name);
     callbacks.onRoomUpdate?.(data.room);
   });
 
   socket.on('question:answered', (data) => {
+    // eslint-disable-next-line no-console
     console.log('📡 FRONTEND RECEIVED: question:answered event');
+    // eslint-disable-next-line no-console
     console.log('Question answered:', data.questionEntry.question, '→', data.questionEntry.answer);
     callbacks.onRoomUpdate?.(data.room);
     callbacks.onQuestionAnswered?.(data);
+    // eslint-disable-next-line no-console
     console.log('📡 FRONTEND UPDATED: Room state updated in UI');
   });
 
   socket.on('question:validation_error', (data) => {
+    // eslint-disable-next-line no-console
     console.log('Question validation failed:', data.error, data.issues);
     callbacks.onQuestionValidationError?.(data);
   });
 
   socket.on('question:error', (data) => {
+    // eslint-disable-next-line no-console
     console.error('Question submission error:', data.error);
     callbacks.onQuestionError?.(data);
   });
 
   socket.on('round:ended', (data) => {
+    // eslint-disable-next-line no-console
     console.log('Round ended:', data.result, 'Secret word:', data.secretWord);
     callbacks.onRoomUpdate?.(data.room);
     callbacks.onRoundEnded?.(data);
@@ -91,6 +107,7 @@ const setupEventListeners = () => {
 
   socket.on('round:reset', (data) => {
     if (data.success) {
+      // eslint-disable-next-line no-console
       console.log('Round reset to lobby');
       callbacks.onRoomUpdate?.(data.room);
     }
@@ -98,9 +115,11 @@ const setupEventListeners = () => {
 
   socket.on('room:state', (response) => {
     if (response.success && response.room) {
+      // eslint-disable-next-line no-console
       console.log('🔄 FRONTEND: Room state fetched:', response.room.code);
       callbacks.onRoomUpdate?.(response.room);
     } else {
+      // eslint-disable-next-line no-console
       console.error('Failed to fetch room state:', response.error);
     }
   });
@@ -157,9 +176,11 @@ export const createRoom = async (params: { hostNickname: string; avatar: string;
   return new Promise<ExtendedRoomState>((resolve, reject) => {
     socket?.once('room:created', (response) => {
       if (response.success && response.room) {
+        // eslint-disable-next-line no-console
         console.log('Room created:', response.room.code);
         resolve(response.room);
       } else {
+        // eslint-disable-next-line no-console
         console.error('Failed to create room:', response.error);
         reject(new Error(response.error));
       }
@@ -185,9 +206,11 @@ export const joinRoom = async (params: { roomCode: string; playerName: string; a
   return new Promise<ExtendedRoomState>((resolve, reject) => {
     socket?.once('room:joined', (response) => {
       if (response.success && response.room) {
+        // eslint-disable-next-line no-console
         console.log('Joined room:', response.room.code);
         resolve(response.room);
       } else {
+        // eslint-disable-next-line no-console
         console.error('Failed to join room:', response.error);
         reject(new Error(response.error));
       }
@@ -205,9 +228,11 @@ export const startRound = async (roomId: string) => {
   return new Promise<ExtendedRoomState>((resolve, reject) => {
     socket?.once('round:started', (response) => {
       if (response.success && response.room) {
+        // eslint-disable-next-line no-console
         console.log('Round started in room:', response.room.code);
         resolve(response.room);
       } else {
+        // eslint-disable-next-line no-console
         console.error('Failed to start round:', response.error);
         reject(new Error(response.error));
       }
@@ -225,9 +250,11 @@ export const resetRound = async (roomId: string) => {
   return new Promise<ExtendedRoomState>((resolve, reject) => {
     socket?.once('round:reset', (response) => {
       if (response.success && response.room) {
+        // eslint-disable-next-line no-console
         console.log('Round reset to lobby in room:', response.room.code);
         resolve(response.room);
       } else {
+        // eslint-disable-next-line no-console
         console.error('Failed to reset round:', response.error);
         reject(new Error(response.error));
       }

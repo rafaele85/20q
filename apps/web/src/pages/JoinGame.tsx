@@ -29,6 +29,7 @@ avatar: selectedAvatar,
       // Navigate to the lobby page for the joined room
       navigateWithLanguage(`room/${room.id}/lobby`);
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('❌ Failed to join game:', error);
     } finally {
       setIsLoading(false);

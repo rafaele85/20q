@@ -44,6 +44,7 @@ export const useGameSocket = (callbacks?: SocketCallbacks) => {
         // Notify server that we're leaving the room
         await socketService.leaveRoom(currentRoom.id);
       } catch (error) {
+        // eslint-disable-next-line no-console
         console.error('Failed to leave room:', error);
         // Continue with navigation even if server call fails
       }

@@ -178,11 +178,13 @@ export class SocketService {
 } = data as { hostId?: string; hostNickname?: string; avatar?: string; language?: SupportedLanguage };
       
       // Debug logging to see what language is received
+      // eslint-disable-next-line no-console
       console.log(`🌐 ROOM CREATE DEBUG: Received language="${language}", DEFAULT_LANGUAGE="${DEFAULT_LANGUAGE}"`);
       
       const actualHostId = hostId || socket.id;
       const actualLanguage = language || DEFAULT_LANGUAGE;
       
+      // eslint-disable-next-line no-console
       console.log(`🌐 ROOM CREATE: Using language="${actualLanguage}" for room creation`);
       
       if (!hostNickname || !avatar) {

@@ -27,9 +27,11 @@ language: currentLanguage,
 });
       
       // Navigate to the lobby page for the created room
+      // eslint-disable-next-line no-console
       console.log('🧭 NAVIGATION: NewGame -> Lobby, room:', room.code, room.id);
       navigateWithLanguage(`room/${room.id}/lobby`);
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Failed to create game:', error);
     } finally {
       setIsLoading(false);

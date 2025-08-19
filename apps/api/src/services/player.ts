@@ -27,6 +27,7 @@ class PlayerService {
       room = roomService.updateRoom(roomId, { players: updatedPlayers });
       
       // Log the reconnection for debugging
+      // eslint-disable-next-line no-console
       console.log(`🔄 RECONNECTION: Player ${playerId} (${playerName}) reconnecting to room ${room.code}, removed old entry (was: ${existingPlayer.name})`);
     }
 

@@ -88,6 +88,7 @@ const Home = () => {
 
       setCurrentRoom(room);
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Failed to start round:', error);
     }
   };
@@ -109,6 +110,7 @@ const Home = () => {
 
       setQuestion('');
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Failed to submit question:', error);
     }
   };
@@ -137,6 +139,7 @@ const Home = () => {
       setCurrentRoom(resetRoom);
       setGameResult(null);
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Failed to reset round:', error);
       // Still close the modal even if reset fails
       setGameResult(null);

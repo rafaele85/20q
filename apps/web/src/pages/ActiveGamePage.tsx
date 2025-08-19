@@ -91,6 +91,7 @@ currentRoom,
       await socketService.submitQuestion(currentRoom.id, question.trim());
       setQuestion('');
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Failed to submit question:', error);
     }
   };
@@ -118,6 +119,7 @@ currentRoom,
       setGameResult(null);
       // Navigation to lobby will happen via onRoomUpdate
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Failed to reset round:', error);
       // Still close the modal even if reset fails
       setGameResult(null);
