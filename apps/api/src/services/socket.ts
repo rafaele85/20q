@@ -46,15 +46,32 @@ export class SocketService {
       const wasInRoom = room.players.some((p) => p.id === socket.id);
       
       if (wasInRoom) {
+        // Check if the disconnecting player was the current turn player
+        const wasCurrentTurnPlayer = room.currentRound?.turnPlayerId === socket.id;
+        
         const updatedRoom = playerService.removePlayerFromRoom(room.id, socket.id);
         
         if (updatedRoom) {
+          // If the disconnected player was the current turn player, advance the turn
+          let finalRoom = updatedRoom;
+          if (wasCurrentTurnPlayer && updatedRoom.currentRound && updatedRoom.players.length > 0) {
+            try {
+              const turnResult = playerService.advanceTurn(updatedRoom.id);
+              finalRoom = turnResult.room;
+              
+              this.logger.info(`Turn advanced automatically after player ${socket.id} disconnected during their turn`);
+            } catch (error) {
+              this.logger.error(`Failed to advance turn after disconnect: ${String(error)}`);
+              // Continue with player removal even if turn advance fails
+            }
+          }
+          
           socket.to(room.id).emit('player:left', {
             playerId: socket.id,
-            room: updatedRoom,
+            room: finalRoom,
           });
           
-          this.logger.info(`Player ${socket.id} left room ${room.code}`);
+          this.logger.info(`Player ${socket.id} left room ${room.code}${wasCurrentTurnPlayer ? ' (was current turn player)' : ''}`);
         } else {
           this.logger.info(`Room ${room.code} deleted (empty)`);
         }
@@ -100,17 +117,34 @@ export class SocketService {
         return;
       }
 
+      // Check if the leaving player was the current turn player
+      const wasCurrentTurnPlayer = room.currentRound?.turnPlayerId === socket.id;
+      
       // Remove player from room (same logic as disconnect)
       const updatedRoom = playerService.removePlayerFromRoom(room.id, socket.id);
       
       if (updatedRoom) {
+        // If the leaving player was the current turn player, advance the turn
+        let finalRoom = updatedRoom;
+        if (wasCurrentTurnPlayer && updatedRoom.currentRound && updatedRoom.players.length > 0) {
+          try {
+            const turnResult = playerService.advanceTurn(updatedRoom.id);
+            finalRoom = turnResult.room;
+            
+            this.logger.info(`Turn advanced automatically after player ${socket.id} left during their turn`);
+          } catch (error) {
+            this.logger.error(`Failed to advance turn after voluntary leave: ${String(error)}`);
+            // Continue with player removal even if turn advance fails
+          }
+        }
+        
         // Notify other players in the room
         socket.to(room.id).emit('player:left', {
           playerId: socket.id,
-          room: updatedRoom,
+          room: finalRoom,
         });
         
-        this.logger.info(`Player ${socket.id} left room ${room.code} (voluntary)`);
+        this.logger.info(`Player ${socket.id} left room ${room.code} (voluntary)${wasCurrentTurnPlayer ? ' (was current turn player)' : ''}`);
       } else {
         this.logger.info(`Room ${room.code} deleted (empty after voluntary leave)`);
       }

@@ -12,15 +12,22 @@ class PlayerService {
     playerName: string;
     avatar: string;
   }) {
-    const room = roomService.getRoomById(roomId);
+    let room = roomService.getRoomById(roomId);
     
     if (!room) {
       throw new Error('Room not found');
     }
 
     // Check if player is already in room
-    if (room.players.find((p) => p.id === playerId)) {
-      throw new Error('Player already in room');
+    const existingPlayer = room.players.find((p) => p.id === playerId);
+    if (existingPlayer) {
+      // If player already exists with same socket ID, this is likely a reconnection
+      // Remove the old player entry and allow re-adding with updated info
+      const updatedPlayers = room.players.filter((p) => p.id !== playerId);
+      room = roomService.updateRoom(roomId, { players: updatedPlayers });
+      
+      // Log the reconnection for debugging
+      console.log(`🔄 RECONNECTION: Player ${playerId} (${playerName}) reconnecting to room ${room.code}, removed old entry (was: ${existingPlayer.name})`);
     }
 
     // Check room capacity
