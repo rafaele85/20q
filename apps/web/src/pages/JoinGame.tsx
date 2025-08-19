@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import * as socketService from '../lib/socket';
 import { PlayerSetup } from '../components/PlayerSetup';
-import { TopLanguageSelector } from '../components/TopLanguageSelector';
+import { TopNavigation } from '../components/TopNavigation';
 import { useLanguageNavigation } from '../lib/languageRouting';
 import { useTranslation } from '../i18n/useTranslation';
 
@@ -40,14 +40,19 @@ avatar: selectedAvatar,
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
-      {/* Language selector in top right */}
-      <div className="absolute top-4 right-4">
-        <TopLanguageSelector />
-      </div>
-      
-      <div className="text-center max-w-md mx-auto px-6">
-        <div className="bg-white/5 backdrop-blur-sm border border-white/20 rounded-xl p-8 shadow-lg">
+    <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900">
+      {/* Main layout with TopNavigation */}
+      <div className="min-h-screen flex flex-col">
+        {/* Top navigation bar */}
+        <TopNavigation 
+          showTitle={false}
+          showLanguageSelector={true}
+        />
+
+        {/* Main content centered */}
+        <div className="flex-1 flex items-center justify-center p-6">
+          <div className="text-center max-w-xl mx-auto px-6">
+        <div className="bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl p-8 shadow-2xl">
           {/* Header */}
           <h1 className="text-4xl font-bold text-white mb-2">{t('joinGame.title')}</h1>
           <p className="text-white/70 mb-8">{t('joinGame.description')}</p>
@@ -89,6 +94,8 @@ avatar: selectedAvatar,
             >
               {isLoading ? t('joinGame.joining') : t('joinGame.join')}
             </button>
+          </div>
+        </div>
           </div>
         </div>
       </div>

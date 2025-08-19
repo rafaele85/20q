@@ -8,12 +8,10 @@ import { WinModal } from '../components/WinModal';
 import { LoseModal } from '../components/LoseModal';
 import { MainContent } from '../components/MainContent';
 import { LeftSidebar } from '../components/LeftSidebar';
-import { TopRightDropdown } from '../components/TopRightDropdown';
+import { TopNavigation } from '../components/TopNavigation';
 import * as userService from '../services/userService';
-import { useTranslation } from '../i18n/useTranslation';
 
 const Home = () => {
-  const { t } = useTranslation();
   const location = useLocation();
   const [connected, setConnected] = useState(() => socketService.isConnected());
   const [currentRoom, setCurrentRoom] = useState<ExtendedRoomState | null>(null);
@@ -169,15 +167,6 @@ const Home = () => {
   );
 
   const userAvatar = currentRoom ? userService.getCurrentUserAvatar(currentRoom) : null;
-  const topRightDropdown = userAvatar ? (
-    <div className="absolute top-6 right-6">
-      <TopRightDropdown 
-        show={true} 
-        onQuit={handleQuitGame}
-        userAvatar={userAvatar}
-      />
-    </div>
-  ) : null;
 
   return (
     <div className="h-screen bg-gradient-to-br from-blue-900 to-purple-900 overflow-hidden">
@@ -185,22 +174,12 @@ const Home = () => {
         <LeftSidebar show={currentRoom !== null} room={currentRoom} />
 
         <div className="flex-1 flex flex-col">
-          <div className="relative flex justify-between items-start p-6">
-            <div className="flex-1 flex flex-col items-center">
-              <div className="flex items-center mb-2">
-                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">{t('landing.title')}</h1>
-                {connected ? (
-                  <div className="ml-3 md:ml-4 w-2.5 h-2.5 md:w-3 md:h-3 bg-green-500 rounded-full animate-pulse"></div>
-                ) : (
-                  <div className="ml-3 md:ml-4 w-2.5 h-2.5 md:w-3 md:h-3 bg-red-500 rounded-full"></div>
-                )}
-              </div>
-              <p className="text-base md:text-lg lg:text-xl text-gray-200 text-center max-w-md">
-                {t('landing.challenge')}
-              </p>
-            </div>
-            {topRightDropdown}
-          </div>
+          <TopNavigation 
+            connected={connected}
+            userAvatar={userAvatar}
+            onQuit={handleQuitGame}
+            showTitle={true}
+          />
 
           <MainContent>
             {currentRoom ? statusSection : <Header connected={connected} />}
