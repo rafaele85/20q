@@ -10,18 +10,6 @@ type GameMasterResponse = {
   issues?: string[];
 }
 
-export type AnswerQuestionResult = {
-  success: boolean;
-  // If validation fails
-  isValid?: boolean;
-  error?: string;
-  issues?: string[];
-  // If validation passes and answer is provided
-  result?: {
-    answer: string; // Allow any language answer (да/нет/yes/no/etc)
-    reasoning: string;
-  };
-}
 
 const debugLog = (message: string) => {
   const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
@@ -34,7 +22,7 @@ export async function answerQuestion(params: {
   secretWord: string;
   question: string;
   language: string;
-}): Promise<AnswerQuestionResult> {
+}) {
   const {
  secretWord, question, language, 
 } = params;

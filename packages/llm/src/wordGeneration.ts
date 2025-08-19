@@ -6,17 +6,6 @@ type SecretWordResult = {
   reasoning: string;
 }
 
-type WordGenerationError = {
-  success: false;
-  error: string;
-}
-
-type WordGenerationSuccess = {
-  success: true;
-  result: SecretWordResult;
-}
-
-export type WordGenerationResponse = WordGenerationSuccess | WordGenerationError;
 
 // Word validation constants
 const MAX_WORD_LENGTH = 50;
@@ -29,7 +18,7 @@ const debugLog = (message: string) => {
   console.log(`[${timestamp}] ${message}`);
 };
 
-export const generateSecretWord = async (params: { language: string }): Promise<WordGenerationResponse> => {
+export const generateSecretWord = async (params: { language: string }) => {
   const { language } = params;
 
   try {
