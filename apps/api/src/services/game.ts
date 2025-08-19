@@ -4,9 +4,9 @@ import { answerService } from './answer.js';
 import { playerService } from './player.js';
 
 type QuestionResult = 
-  | { type: 'continue'; answer: 'yes' | 'no' | 'unknown' | 'irrelevant' }
+  | { type: 'continue'; answer: string } // Allow any language answer
   | { type: 'win'; secretWord: string; room: ReturnType<typeof roundService.endRound> }
-  | { type: 'lose'; answer: 'yes' | 'no' | 'unknown' | 'irrelevant'; secretWord: string; room: ReturnType<typeof roundService.endRound> }
+  | { type: 'lose'; answer: string; secretWord: string; room: ReturnType<typeof roundService.endRound> } // Allow any language answer
   | { type: 'validation_error'; error: string; issues?: string[] };
 
 const debugLog = (message: string) => {
@@ -16,7 +16,7 @@ const debugLog = (message: string) => {
   console.log(`[${timestamp}] ${message}`);
 };
 
-export class GameService {
+class GameService {
   async processQuestion({
     roomId,
     question,
@@ -149,7 +149,7 @@ export class GameService {
   }: {
     roomId: string;
     questionId: string;
-    answer: 'yes' | 'no' | 'unknown' | 'irrelevant';
+    answer: string;
   }) {
     // Update the existing question with the answer
     const questionEntry = questionService.updateQuestionAnswer({

@@ -1,14 +1,13 @@
-import { z } from 'zod';
-import { SupportedLanguage, SupportedLanguageSchema } from './languages';
+import { SupportedLanguage } from './languages.js';
 
 // Re-export language types and configurations
-export type { SupportedLanguage } from './languages';
+export type { SupportedLanguage } from './languages.js';
 export {
  SUPPORTED_LANGUAGES, LANGUAGE_CONFIGS, SupportedLanguageSchema, DEFAULT_LANGUAGE, 
-} from './languages';
+} from './languages.js';
 
 // I18n exports
-export { translations } from './i18n';
+export { translations } from './i18n/index.js';
 
 // Core game entities
 export type Player = {
@@ -44,7 +43,7 @@ export type ExtendedRoomState = RoomState & {
 export type QuestionAnswer = {
   id: string;
   question: string;
-  answer: 'yes' | 'no' | 'unknown' | 'irrelevant' | '';
+  answer: string; // Allow any language answer (да/нет/yes/no/etc) or empty string
   note?: string;
   playerId: string;
   playerName: string;
@@ -68,38 +67,4 @@ export type RoundState = {
   winnerUserId: string | null;
 }
 
-export const RoomSettingsSchema = z.object({
-  maxPlayers: z.number(),
-  questionsLimit: z.number(),
-  language: SupportedLanguageSchema,
-});
 
-// WebSocket event schemas
-export const WSJoinRoomSchema = z.object({
-  event: z.literal('room.join'),
-  data: z.object({
-    roomCode: z.string(),
-    playerName: z.string(),
-  }),
-});
-
-export const WSQuestionSubmitSchema = z.object({
-  event: z.literal('question.submit'),
-  data: z.object({
-    question: z.string(),
-    playerId: z.string(),
-  }),
-});
-
-export const WSGuessSubmitSchema = z.object({
-  event: z.literal('guess.submit'),
-  data: z.object({
-    guess: z.string(),
-    playerId: z.string(),
-  }),
-});
-
-export const WSRoundStartSchema = z.object({
-  event: z.literal('round.start'),
-  data: z.object({ settings: RoomSettingsSchema }),
-});

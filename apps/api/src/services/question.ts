@@ -1,7 +1,7 @@
 import { randomUUID } from 'crypto';
 import { roomService } from './room.js';
 
-export class QuestionService {
+class QuestionService {
   addQuestionToRound(roomId: string, questionData: {
     question: string;
     answer: 'yes' | 'no' | 'unknown' | 'irrelevant' | '';
@@ -38,7 +38,7 @@ export class QuestionService {
     return questionEntry;
   }
 
-  updateQuestionAnswer(params: { roomId: string; questionId: string; answer: 'yes' | 'no' | 'unknown' | 'irrelevant' }) {
+  updateQuestionAnswer(params: { roomId: string; questionId: string; answer: string }) {
     const {
  roomId, questionId, answer, 
 } = params;

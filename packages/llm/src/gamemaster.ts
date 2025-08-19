@@ -18,7 +18,7 @@ export type AnswerQuestionResult = {
   issues?: string[];
   // If validation passes and answer is provided
   result?: {
-    answer: 'yes' | 'no' | 'unknown' | 'irrelevant';
+    answer: string; // Allow any language answer (да/нет/yes/no/etc)
     reasoning: string;
   };
 }
@@ -117,10 +117,10 @@ export async function answerQuestion(params: {
       };
     }
 
-    // Normalize answer from any language to English using shared translations
-    const normalizedAnswer = normalizeAnswerToEnglish(parsedResponse.answer, language);
-
-    // Validate answer type
+    // Keep the LLM response in original language for frontend display
+    // Validate answer type by normalizing for validation only
+    const normalizedForValidation = normalizeAnswerToEnglish(parsedResponse.answer, language);
+    
     const validAnswers = [
       'yes',
       'no',
@@ -128,10 +128,10 @@ export async function answerQuestion(params: {
       'irrelevant',
     ];
 
-    if (!validAnswers.includes(normalizedAnswer)) {
+    if (!validAnswers.includes(normalizedForValidation)) {
       return {
         success: false,
-        error: `Invalid answer type: ${parsedResponse.answer} (normalized: ${normalizedAnswer})`,
+        error: `Invalid answer type: ${parsedResponse.answer} (normalized: ${normalizedForValidation})`,
       };
     }
 
@@ -139,7 +139,7 @@ export async function answerQuestion(params: {
       success: true,
       isValid: true,
       result: {
-        answer: normalizedAnswer as 'yes' | 'no' | 'unknown' | 'irrelevant',
+        answer: parsedResponse.answer, // Keep original language answer
         reasoning: parsedResponse.reasoning,
       },
     };

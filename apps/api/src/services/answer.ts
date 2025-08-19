@@ -2,7 +2,7 @@ import { roomService } from './room.js';
 import { wordService } from './word.js';
 import { answerQuestion } from '@20q/llm';
 
-export class AnswerService {
+class AnswerService {
   checkForWinCondition(roomId: string, question: string) {
     const room = roomService.getRoomById(roomId);
     
@@ -28,7 +28,7 @@ export class AnswerService {
     language: string;
   }): Promise<{
     success: boolean;
-    answer?: 'yes' | 'no' | 'unknown' | 'irrelevant';
+    answer?: string; // Allow any language answer
     error?: string;
     issues?: string[];
   }> {
@@ -130,7 +130,7 @@ export class AnswerService {
     }
     
     return {
-      answer: answerResult.answer as 'yes' | 'no' | 'unknown' | 'irrelevant',
+      answer: answerResult.answer, // Keep original language answer
       isWin: false,
       secretWord: secretWord,
     };
