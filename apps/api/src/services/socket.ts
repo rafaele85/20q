@@ -30,6 +30,7 @@ export class SocketService {
     socket.on('ping', (timestamp) => this.handlePing(socket, timestamp));
     socket.on('room:create', (data) => this.handleRoomCreate(socket, data));
     socket.on('room:join', (data) => this.handleRoomJoin(socket, data));
+    socket.on('room:leave', (data) => this.handleRoomLeave(socket, data));
     socket.on('room:get_state', (data) => this.handleRoomGetState(socket, data));
     socket.on('round:start', (data) => this.handleRoundStart(socket, data));
     socket.on('round:reset', (data) => this.handleRoundReset(socket, data));
@@ -60,6 +61,75 @@ export class SocketService {
         
         break;
       }
+    }
+  }
+
+  private handleRoomLeave(socket: Socket, data: unknown) {
+    try {
+      const { roomId } = data as { roomId?: string };
+      
+      if (!roomId) {
+        socket.emit('room:left', {
+          success: false,
+          error: 'Room ID is required',
+        });
+        
+        return;
+      }
+
+      const room = roomService.getRoomById(roomId);
+      
+      if (!room) {
+        socket.emit('room:left', {
+          success: false,
+          error: 'Room not found',
+        });
+        
+        return;
+      }
+
+      // Check if player is actually in the room
+      const wasInRoom = room.players.some((p) => p.id === socket.id);
+      
+      if (!wasInRoom) {
+        socket.emit('room:left', {
+          success: false,
+          error: 'Player not in room',
+        });
+        
+        return;
+      }
+
+      // Remove player from room (same logic as disconnect)
+      const updatedRoom = playerService.removePlayerFromRoom(room.id, socket.id);
+      
+      if (updatedRoom) {
+        // Notify other players in the room
+        socket.to(room.id).emit('player:left', {
+          playerId: socket.id,
+          room: updatedRoom,
+        });
+        
+        this.logger.info(`Player ${socket.id} left room ${room.code} (voluntary)`);
+      } else {
+        this.logger.info(`Room ${room.code} deleted (empty after voluntary leave)`);
+      }
+
+      // Confirm to the leaving player
+      socket.emit('room:left', {
+        success: true,
+        message: 'Successfully left room',
+      });
+
+      // Leave the socket room
+      void socket.leave(room.id);
+      
+    } catch (error) {
+      this.logger.error(`Error leaving room: ${String(error)}`);
+      socket.emit('room:left', {
+        success: false,
+        error: 'Failed to leave room',
+      });
     }
   }
 

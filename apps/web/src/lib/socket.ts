@@ -263,4 +263,37 @@ export const fetchRoomState = (roomId: string) => {
   socket.emit('room:get_state', { roomId });
 };
 
+export const leaveRoom = async (roomId: string): Promise<{ success: boolean; error?: string }> => {
+  if (!socket) {
+    throw new Error('Socket not connected');
+  }
+
+  // Store socket reference so TypeScript knows it's not null
+  const socketRef = socket;
+
+  return new Promise((resolve) => {
+    // Set up one-time listener for the response
+    const handleResponse = (response: { success: boolean; error?: string; message?: string }) => {
+      resolve({
+        success: response.success,
+        ...(response.error && { error: response.error }),
+      });
+    };
+
+    socketRef.once('room:left', handleResponse);
+
+    // Emit the leave room event
+    socketRef.emit('room:leave', { roomId });
+
+    // Set a timeout in case server doesn't respond
+    setTimeout(() => {
+      socketRef.off('room:left', handleResponse);
+      resolve({
+        success: false,
+        error: 'Request timeout',
+      });
+    }, 5000);
+  });
+};
+
 // Socket will be initialized by App.tsx useEffect

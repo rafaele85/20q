@@ -38,7 +38,18 @@ export const useGameSocket = (callbacks?: SocketCallbacks) => {
     socketService.updateCallbacks(callbacksToUpdate);
   }, [callbacks]);
 
-  const handleQuitGame = () => {
+  const handleQuitGame = async () => {
+    if (currentRoom) {
+      try {
+        // Notify server that we're leaving the room
+        await socketService.leaveRoom(currentRoom.id);
+      } catch (error) {
+        console.error('Failed to leave room:', error);
+        // Continue with navigation even if server call fails
+      }
+    }
+    
+    // Clear local state and navigate away
     setCurrentRoom(null);
     navigateWithLanguage('');
   };
