@@ -463,6 +463,37 @@ Before building advanced UI, need to implement basic game completion logic.
 ## UI Enhancements
 - [ ] Make sure the game is not reset when the user refreshes the page
 
+## Bug Fixes
+
+### 🐛 **Player Disconnect & Rejoin Bug**
+**Problem**: When players quit/disconnect, they remain visually in the room and receive turns. Same player cannot rejoin due to "already in room" error with same socket ID.
+- [ ] Fix player disconnect handling - ensure players are properly removed from room UI
+- [ ] Fix player rejoin issue - handle same socket ID reconnection attempts
+- [ ] Investigate socket lifecycle management and cleanup
+- [ ] Test turn rotation skips disconnected players properly
+- [ ] Verify room state synchronization after player leaves
+
+### 🐛 **Empty Question List Context Bug** 
+**Problem**: Empty question list shows "Ask your first question" even when it's not the player's turn
+- [ ] Make EmptyQuestionList component context-aware of current turn
+- [ ] Show "Wait for your turn" message when it's not player's turn
+- [ ] Show "Ask your first question" only when it's player's turn
+- [ ] Update translation strings for both scenarios
+
+### 🐛 **Missing Lobby UI Elements**
+**Problem**: Left panel and top right quit button are often missing in lobby page
+- [ ] Investigate when/why sidebar fails to render in lobby
+- [ ] Ensure GameLayout consistently renders sidebar when showSidebar=true
+- [ ] Fix quit button visibility issues in lobby
+- [ ] Test lobby UI elements across different room states
+
+### 🐛 **Russian Header Display Bug**
+**Problem**: Russian header shows 'Данетка GAME' but should show just 'Данетка'  
+- [ ] Investigate where "GAME" text is being appended to Russian title
+- [ ] Fix Russian header to display only "Данетка" without "GAME"
+- [ ] Verify translation logic doesn't concatenate unwanted text
+- [ ] Test header display in Russian language mode
+
 ## Game Logic Enhancements
 - [x] **LLM-based Guess Detection**: ~~Replace hardcoded win patterns with LLM analysis~~ **COMPLETED** - word.ts:47-64 implements pattern-based guess detection for "Is it [word]?" variations
 

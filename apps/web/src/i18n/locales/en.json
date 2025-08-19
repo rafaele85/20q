@@ -8,7 +8,7 @@
     "disconnected": "Disconnected"
   },
   "landing": {
-    "title": "20Q",
+    "title": "20Q Game",
     "subtitle": "Twenty Questions",
     "challenge": "Challenge your mind in this classic guessing game!",
     "description": "An AI Game Master thinks of a secret word, and you have 20 yes/no questions to figure it out.",
@@ -65,6 +65,7 @@
     "questionsAsked": "questions asked",
     "noQuestions": "No questions yet.",
     "startConversation": "Start the conversation by asking your first question!",
+    "waitForTurn": "Wait for your turn to ask a question.",
     "thinking": "Thinking...",
     "generatingWord": "🎲 Generating secret word..."
   },

@@ -26,7 +26,7 @@ export const ActiveRound = ({
       {/* Question History - scrollable area that takes remaining space */}
       {room.currentRound && (
         <div className="flex-1 mb-4 min-h-0">
-          <QuestionHistory questionLog={room.currentRound.questionLog} currentRoom={room} />
+          <QuestionHistory questionLog={room.currentRound.questionLog} currentRoom={room} isMyTurn={isMyTurn()} />
         </div>
       )}
       

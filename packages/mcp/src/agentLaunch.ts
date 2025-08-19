@@ -23,7 +23,7 @@ const loadConfig = (): AgentPlayerConfig => {
   try {
     const filename = fileURLToPath(import.meta.url);
     const dirName = dirname(filename);
-    const configPath = dirName + '/agentConfig.json';
+    const configPath = `${dirName}/agentConfig.json`;
     const configData = readFileSync(configPath, 'utf-8');
     const config = JSON.parse(configData);
     
@@ -55,7 +55,7 @@ const launchAgent = async () => {
     const mcpConfig = {
       id: `agent-${Date.now()}`,
       name: config.agentName,
-      serverUrl: config.serverUrl
+      serverUrl: config.serverUrl,
     };
     await connect(mcpConfig);
     
@@ -69,7 +69,7 @@ const launchAgent = async () => {
     
     if (result.success) {
       console.log('✅ AI agent successfully joined the game!');
-      console.log(`🎯 Agent is now active and will participate when it's their turn`);
+      console.log('🎯 Agent is now active and will participate when it\'s their turn');
       console.log(`💡 Using ${config.personality} personality with strategic question approach`);
       
       // Keep the process running

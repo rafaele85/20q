@@ -11,7 +11,7 @@ export const Header = ({ connected }: HeaderProps) => {
     <>
       <div className="flex items-center justify-center mb-8">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white">
-          {t('landing.title')} Game
+          {t('landing.title')}
         </h1>
         {connected ? (
           <div className="ml-3 md:ml-4 w-3 h-3 md:w-4 md:h-4 bg-green-500 rounded-full animate-pulse"></div>

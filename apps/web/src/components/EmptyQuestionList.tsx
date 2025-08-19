@@ -1,6 +1,10 @@
 import { useTranslation } from '../i18n/useTranslation';
 
-export const EmptyQuestionList = () => {
+type EmptyQuestionListProps = {
+  isMyTurn: boolean;
+};
+
+export const EmptyQuestionList = ({ isMyTurn }: EmptyQuestionListProps) => {
   const { t } = useTranslation();
   
   return (
@@ -8,7 +12,7 @@ export const EmptyQuestionList = () => {
       <div className="flex-1 flex items-center justify-center">
         <p className="text-gray-400 text-sm text-center">
           {t('game.noQuestions')}<br />
-          {t('game.startConversation')}
+          {isMyTurn ? t('game.startConversation') : t('game.waitForTurn')}
         </p>
       </div>
     </div>

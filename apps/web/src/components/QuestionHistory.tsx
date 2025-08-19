@@ -6,11 +6,12 @@ import { QuestionList } from './QuestionList';
 type QuestionHistoryProps = {
   questionLog: QuestionAnswer[];
   currentRoom: ExtendedRoomState | null;
+  isMyTurn: boolean;
 };
 
-export const QuestionHistory = ({ questionLog }: QuestionHistoryProps) => {
+export const QuestionHistory = ({ questionLog, isMyTurn }: QuestionHistoryProps) => {
   if (questionLog.length === 0) {
-    return <EmptyQuestionList />;
+    return <EmptyQuestionList isMyTurn={isMyTurn} />;
   }
 
   return (
