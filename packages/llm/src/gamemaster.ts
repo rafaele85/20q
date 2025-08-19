@@ -46,10 +46,10 @@ export async function answerQuestion(params: {
     const promptFile = `answerQuestion.${language}.prompt.txt`;
     const promptTemplate = loadPrompt(promptFile);
     
-    // Replace placeholders in the prompt
+    // Replace placeholders in the prompt (replaceAll to handle multiple occurrences)
     const prompt = promptTemplate
-      .replace('{secretWord}', secretWord)
-      .replace('{question}', question);
+      .replaceAll('{secretWord}', secretWord)
+      .replaceAll('{question}', question);
 
     // Debug logging
     debugLog('🧠 ANSWER DEBUG: Prompt file used: ' + `"${promptFile}"`);

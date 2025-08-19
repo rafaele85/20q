@@ -7,7 +7,7 @@ const debugLog = (message: string) => {
   console.log(`[${timestamp}] ${message}`);
 };
 
-export class WordService {
+class WordService {
   async generateSecretWord(language: string): Promise<string> {
     debugLog('🎯 CALLING: LLM word generation service');
     
@@ -31,19 +31,8 @@ export class WordService {
     const normalizedQuestion = this.normalizeQuestion(question);
     const secretWordLower = secretWord.toLowerCase();
     
-    // Pattern 1: Direct word submission
-    if (normalizedQuestion === secretWordLower) {
-      return true;
-    }
-
-    // Pattern 2: "Is it [word]" variations
-    const guessPatterns = [
-      `is it ${secretWordLower}`,
-      `is it a ${secretWordLower}`,
-      `is it an ${secretWordLower}`,
-    ];
-
-    return guessPatterns.some((pattern) => normalizedQuestion === pattern);
+    // Check if the secret word appears anywhere in the question
+    return normalizedQuestion.includes(secretWordLower);
   }
 }
 
