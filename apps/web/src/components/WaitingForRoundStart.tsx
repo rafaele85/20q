@@ -20,7 +20,7 @@ export const WaitingForRoundStart = ({
       {canStartRound ? (
         <button
           onClick={onStartRound}
-          className="w-1/2 bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-6 px-8 rounded-lg transition-colors shadow-lg text-xl"
+          className="w-1/2 bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-6 px-8 rounded-lg shadow-lg hover:shadow-2xl hover:shadow-green-500/25 transform hover:scale-105 hover:-translate-y-0.5 transition-all duration-300 text-xl"
         >
           {t('lobby.startRound')}
         </button>

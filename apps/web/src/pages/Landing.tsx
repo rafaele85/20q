@@ -51,13 +51,13 @@ export const Landing = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
               onClick={handleNewGame}
-              className="font-sans text-body font-semibold bg-green-600 hover:bg-green-700 text-white py-4 px-12 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-200"
+              className="font-sans text-body font-semibold bg-green-600 hover:bg-green-700 text-white py-4 px-12 rounded-2xl shadow-lg hover:shadow-2xl hover:shadow-green-500/25 transform hover:scale-105 hover:-translate-y-0.5 transition-all duration-300"
             >
               {t('landing.newGame')}
             </button>
             <button
               onClick={handleJoinGame}
-              className="font-sans text-body font-semibold bg-blue-600 hover:bg-blue-700 text-white py-4 px-12 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-200"
+              className="font-sans text-body font-semibold bg-blue-600 hover:bg-blue-700 text-white py-4 px-12 rounded-2xl shadow-lg hover:shadow-2xl hover:shadow-blue-500/25 transform hover:scale-105 hover:-translate-y-0.5 transition-all duration-300"
             >
               {t('landing.joinGame')}
             </button>

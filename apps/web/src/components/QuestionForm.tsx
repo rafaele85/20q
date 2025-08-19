@@ -57,7 +57,7 @@ export const QuestionForm = ({
         <button
           onClick={onSubmit}
           disabled={disabled}
-          className="flex-shrink-0 w-10 h-10 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white rounded-lg transition-colors flex items-center justify-center"
+          className="flex-shrink-0 w-10 h-10 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white rounded-lg shadow-md hover:shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 hover:-translate-y-0.5 disabled:hover:scale-100 disabled:hover:translate-y-0 disabled:hover:shadow-md transition-all duration-300 flex items-center justify-center"
         >
           {isProcessing ? (
             <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>

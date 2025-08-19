@@ -85,14 +85,14 @@ language: currentLanguage,
           <div className="flex gap-3">
             <button
               onClick={handleBack}
-              className="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+              className="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg shadow-md hover:shadow-lg hover:shadow-gray-500/25 hover:-translate-y-0.5 transition-all duration-300"
             >
               {t('common.back')}
             </button>
             <button
               onClick={handleCreateGame}
               disabled={!nickname.trim() || !selectedAvatar.trim() || isLoading}
-              className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-bold py-3 px-8 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
+              className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:shadow-2xl hover:shadow-green-500/25 transform hover:scale-105 hover:-translate-y-0.5 disabled:hover:scale-100 disabled:hover:translate-y-0 disabled:hover:shadow-lg transition-all duration-300"
             >
               {isLoading ? t('newGame.creating') : t('newGame.createGame')}
             </button>

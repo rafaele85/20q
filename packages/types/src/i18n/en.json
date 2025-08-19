@@ -14,6 +14,7 @@
     "description": "An AI Game Master thinks of a secret word, and you have 20 yes/no questions to figure it out.",
     "mystery": "Can you solve the mystery before running out of questions?",
     "howToPlay": "How to Play:",
+    "step": "Step",
     "rule1": "Ask yes/no questions to narrow down the secret word",
     "rule2": "You have 20 questions maximum per round",
     "rule3": "Make your final guess by asking \"Is it [word]?\"",

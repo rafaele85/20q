@@ -472,6 +472,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] **Typography System**: Implement consistent font hierarchy - display weight for brand, clean sans (Inter/Geist) for body
 - [ ] **Button Enhancement**: Add soft shadow on hover effects
 - [ ] **Translation Completeness**: Add Russian translations for "Step 1", "Step 2", "Step 3" and audit all English labels without Russian translations
+- [ ] **Element Alignment**: Fix alignment inconsistencies across pages - main frame with language selector, language selector with quit button and header, consistent margins and positioning
 - [ ] **Personality Elements**: Add small mascot or looping Lottie animation (magnifying glass/guessing theme)
 - [ ] **Layout & Spacing**: Increase vertical rhythm and white space to let hero section breathe
 - [ ] **Iconography**: Create 3 simple outline icons for "How it works" steps
