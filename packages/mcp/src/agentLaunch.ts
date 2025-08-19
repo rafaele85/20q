@@ -1,11 +1,12 @@
 // Agent Launch - Start AI agent with configuration file
 import { config } from 'dotenv';
 import { readFileSync } from 'fs';
+import { dirname } from 'path';
+import { fileURLToPath } from 'url';
 
 // Load environment variables from root .env file
 config();
-import { initializeAgentPlayer, joinGameAsAgent, connect } from '@20q/mcp';
-import type { AgentPlayerConfig } from '@20q/mcp';
+import { initializeAgentPlayer, joinGameAsAgent, connect, type AgentPlayerConfig } from './mcpIndex.js';
 
 // Read configuration from file and command line arguments
 const loadConfig = (): AgentPlayerConfig => {
@@ -20,7 +21,9 @@ const loadConfig = (): AgentPlayerConfig => {
   }
 
   try {
-    const configPath = './agentConfig.json';
+    const filename = fileURLToPath(import.meta.url);
+    const dirName = dirname(filename);
+    const configPath = dirName + '/agentConfig.json';
     const configData = readFileSync(configPath, 'utf-8');
     const config = JSON.parse(configData);
     
@@ -49,7 +52,12 @@ const launchAgent = async () => {
   try {
     // Initialize connection to game server
     console.log('🔌 Connecting to game server...');
-    await connect(config);
+    const mcpConfig = {
+      id: `agent-${Date.now()}`,
+      name: config.agentName,
+      serverUrl: config.serverUrl
+    };
+    await connect(mcpConfig);
     
     // Initialize agent player
     console.log('🤖 Initializing AI agent...');
