@@ -21,7 +21,11 @@ export const TopLanguageSelector = () => {
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg px-3 py-2 text-white transition-colors"
       >
-        <span className="text-lg">{selectedOption?.flag}</span>
+        <svg className="w-4 h-4 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
         <span className="text-sm font-medium">{selectedOption?.code.toUpperCase()}</span>
         <svg
           className={`w-3 h-3 text-white/60 transition-transform ${isOpen ? 'rotate-180' : ''}`}
@@ -42,7 +46,11 @@ export const TopLanguageSelector = () => {
               onClick={() => handleSelect(option.code)}
               className="w-full px-3 py-2 text-left flex items-center gap-2 hover:bg-white/10 transition-colors first:rounded-t-lg last:rounded-b-lg"
             >
-              <span className="text-lg">{option.flag}</span>
+              <svg className="w-4 h-4 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
               <span className="text-white text-sm">{option.name}</span>
               {option.code === currentLanguage && (
                 <svg

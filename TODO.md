@@ -514,6 +514,13 @@ Before building advanced UI, need to implement basic game completion logic.
 
 ## Bug Fixes
 
+### 🐛 **Missing UI Elements in Word Generation Page**
+**Problem**: Left sidebar and top "Quit game" button are not shown in the "/generating" page
+- [ ] Investigate why sidebar fails to render in word generation page  
+- [ ] Ensure GameLayout consistently renders sidebar when showSidebar=true
+- [ ] Fix quit button visibility issues in generating page
+- [ ] Test UI elements across different game states
+
 ### 🐛 **Player Disconnect & Rejoin Bug**
 **Problem**: When players quit/disconnect, they remain visually in the room and receive turns. Same player cannot rejoin due to "already in room" error with same socket ID.
 - [ ] Fix player disconnect handling - ensure players are properly removed from room UI
