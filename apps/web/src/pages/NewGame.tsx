@@ -55,10 +55,10 @@ language: currentLanguage,
         {/* Main content centered */}
         <div className="flex-1 flex items-center justify-center p-6">
           <div className="text-center max-w-xl mx-auto px-6">
-        <div className="bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl p-8 shadow-2xl">
+        <div className="bg-white/5 backdrop-blur-lg border border-white/20 rounded-2xl p-8 shadow-2xl">
           {/* Header */}
           <h1 className="text-4xl font-bold text-white mb-2">{t('newGame.title')}</h1>
-          <p className="text-white/70 mb-8">{t('newGame.description')}</p>
+          <p className="text-white/70 mb-5">{t('newGame.description')}</p>
 
           {/* Game Settings */}
           <div className="mb-6">

@@ -475,9 +475,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] **Element Alignment**: Fix alignment inconsistencies across pages - main frame with language selector, language selector with quit button and header, consistent margins and positioning
 - [x] **Personality Elements**: Add small mascot or looping Lottie animation (magnifying glass/guessing theme)
 - [x] **Layout & Spacing**: Increase vertical rhythm and white space to let hero section breathe
-- [ ] **Iconography**: Create 3 simple outline icons for "How it works" steps
-- [ ] **Accessibility**: Ensure contrast ≥ 4.5:1 for all text over gradient backgrounds
-- [ ] **Focus States**: Add visible focus rings (2-3px, offset) on all interactive elements
+- [x] **Iconography**: Create 3 simple outline icons for "How it works" steps
 
 ### New Game Page UX Improvements
 - [ ] **Preset Game Type Chips**: Add preset buttons above settings - Classic (20), Speed (10), Endless - selecting updates all fields automatically
