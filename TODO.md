@@ -484,14 +484,14 @@ Before building advanced UI, need to implement basic game completion logic.
   - Difficulty: Easy | Medium | Hard (with tooltip "AI picks rarer words on Hard")
 - [ ] **Player Card Design**: Combine nickname & avatar into single "player card" showing chosen avatar + nickname together
 - [ ] **LocalStorage Persistence**: Remember user choices (nickname, avatar) between sessions
-- [ ] **Glass Design Enhancement**: Reduce inner card opacity, add backdrop-blur and 1px light border for glassmorphism feel
+- [x] **Glass Design Enhancement**: Reduce inner card opacity, add backdrop-blur and 1px light border for glassmorphism feel
 - [ ] **Tighter Spacing**: Optimize vertical rhythm - title → 8px kicker ("Create a room…") → 20px to settings grid
 
 ### New Game & Join Game Pages Layout System
-- [ ] **Hero Section Optimization**: Replace large top padding with slimmer hero; keep form centered with 560-640px max width
-- [ ] **Consistent Design Language**: Apply 16-20px corner radius & soft shadows on hover with strong focus rings across all elements
-- [ ] **Grid System Implementation**: Use 12-column grid with 24px gutters for all pages
-- [ ] **Page Container Structure**: 
+- [x] **Hero Section Optimization**: Replace large top padding with slimmer hero; keep form centered with 560-640px max width
+- [x] **Consistent Design Language**: Apply 16-20px corner radius & soft shadows on hover with strong focus rings across all elements
+- [x] **Grid System Implementation**: Use 12-column grid with 24px gutters for all pages
+- [x] **Page Container Structure**: 
   - Page container max-width: 1200px (centered)
   - Inner card/dialog max-width: 560-640px
   - Left sidebar: fixed 256px width

@@ -6,8 +6,8 @@ type PageHeaderProps = {
 export const PageHeader = ({ title, description }: PageHeaderProps) => {
   return (
     <>
-      <h1 className="text-4xl font-bold text-white mb-2 text-center">{title}</h1>
-      <p className="text-white/70 mb-5 text-center">{description}</p>
+      <h1 className="font-sans text-2xl font-bold text-white mb-2 text-center leading-tight tracking-tight">{title}</h1>
+      <p className="font-sans text-base text-white/70 text-center leading-relaxed">{description}</p>
     </>
   );
 };

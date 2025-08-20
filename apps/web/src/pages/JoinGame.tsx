@@ -52,7 +52,7 @@ avatar: selectedAvatar,
           <div className="col-span-12 lg:col-start-3 lg:col-span-8 xl:col-start-4 xl:col-span-6">
             <div className="w-full max-w-[640px] mx-auto">
               <div className="bg-white/5 backdrop-blur-lg border border-white/20 rounded-xl p-8 shadow-2xl">
-                <div className="space-y-6">
+                <div className="space-y-5">
                   <PageHeader 
                     title={t('joinGame.title')}
                     description={t('joinGame.description')}
