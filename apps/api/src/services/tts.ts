@@ -2,9 +2,9 @@ import { generateSpeech, type TTSRequest, type TTSResult } from '@20q/llm'
 import type { ExtendedRoomState, QuestionAnswer } from '@20q/types'
 
 /**
- * Generate text-to-speech audio for game content
+ * Generate text-to-speech audio for game content (internal use only)
  */
-export const generateTTSAudio = async (request: TTSRequest): Promise<TTSResult> => {
+const generateTTSAudio = async (request: TTSRequest): Promise<TTSResult> => {
   try {
     return await generateSpeech(request)
   } catch (error) {
