@@ -1,8 +1,8 @@
-import type { ExtendedRoomState } from '@20q/types';
-import { TopRightDropdown } from './TopRightDropdown';
-import { TopLanguageSelector } from './TopLanguageSelector';
-import * as userService from '../services/userService';
-import { useTranslation } from '../i18n/useTranslation';
+import type { ExtendedRoomState } from '@20q/types'
+import { TopRightDropdown } from './TopRightDropdown'
+import { TopLanguageSelector } from './TopLanguageSelector'
+import * as userService from '../services/userService'
+import { useTranslation } from '../i18n/useTranslation'
 
 type GameHeaderProps = {
   connected: boolean;
@@ -15,8 +15,8 @@ export const GameHeader = ({
   currentRoom,
   onQuit,
 }: GameHeaderProps) => {
-  const { t } = useTranslation();
-  const userAvatar = currentRoom ? userService.getCurrentUserAvatar(currentRoom) : undefined;
+  const { t } = useTranslation()
+  const userAvatar = currentRoom ? userService.getCurrentUserAvatar(currentRoom) : undefined
   
   return (
     <div className="flex items-start justify-between p-6">
@@ -41,22 +41,12 @@ export const GameHeader = ({
       {/* Right controls area */}
       <div className="flex items-start gap-3">
         <TopLanguageSelector />
-        {currentRoom && userAvatar ? (
-          <TopRightDropdown 
-            show={true} 
-            onQuit={onQuit}
-            userAvatar={userAvatar}
-          />
-        ) : (
-          <button
-            onClick={onQuit}
-            className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white shadow-md hover:shadow-lg hover:shadow-white/20 transform hover:scale-105 hover:-translate-y-0.5 transition-all duration-300"
-            title={t('common.quit')}
-          >
-            ✕
-          </button>
-        )}
+        <TopRightDropdown 
+          show={true} 
+          onQuit={onQuit}
+          {...(userAvatar && { userAvatar })}
+        />
       </div>
     </div>
-  );
-};
+  )
+}

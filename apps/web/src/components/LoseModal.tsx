@@ -1,4 +1,4 @@
-import { useTranslation } from '../i18n/useTranslation';
+import { useTranslation } from '../i18n/useTranslation'
 
 type LoseModalProps = {
   isOpen: boolean;
@@ -11,10 +11,10 @@ export const LoseModal = ({
   secretWord,
   onContinue,
 }: LoseModalProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
   
   if (!isOpen) {
-    return null;
+    return null
   }
 
   return (
@@ -41,5 +41,5 @@ export const LoseModal = ({
         </div>
       </div>
     </div>
-  );
-};
+  )
+}

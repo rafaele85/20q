@@ -1,18 +1,18 @@
-import { useEffect, useRef } from 'react';
-import type { QuestionAnswer } from '@20q/types';
-import { QuestionAnswerItem } from './QuestionAnswerItem';
+import { useEffect, useRef } from 'react'
+import type { QuestionAnswer } from '@20q/types'
+import { QuestionAnswerItem } from './QuestionAnswerItem'
 
 type QuestionListProps = {
   questionLog: QuestionAnswer[];
 };
 
 export const QuestionList = ({ questionLog }: QuestionListProps) => {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null)
 
   // Auto-scroll to bottom when new questions are added
   useEffect(() => {
     if (!scrollRef.current) {
-      return;
+      return
     }
 
     // Use setTimeout to ensure DOM is updated before scrolling
@@ -21,15 +21,15 @@ export const QuestionList = ({ questionLog }: QuestionListProps) => {
         scrollRef.current.scrollTo({
           top: scrollRef.current.scrollHeight,
           behavior: 'smooth',
-        });
+        })
       }
-    }, 50); // Auto-scroll delay for DOM update
+    }, 50) // Auto-scroll delay for DOM update
 
     // Cleanup timeout on unmount or dependency change
     return () => {
-      clearTimeout(timeoutId);
-    };
-  }, [questionLog.length, questionLog]);
+      clearTimeout(timeoutId)
+    }
+  }, [questionLog.length, questionLog])
 
   return (
     <div 
@@ -41,5 +41,5 @@ export const QuestionList = ({ questionLog }: QuestionListProps) => {
         <QuestionAnswerItem key={entry.id} entry={entry} />
       ))}
     </div>
-  );
-};
+  )
+}

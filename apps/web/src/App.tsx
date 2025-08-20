@@ -1,28 +1,28 @@
-import { useEffect } from 'react';
+import { useEffect } from 'react'
 import {
   BrowserRouter as Router, Routes, Route, Navigate,
-} from 'react-router-dom';
-import { Landing } from './pages/Landing';
-import { NewGame } from './pages/NewGame';
-import { JoinGame } from './pages/JoinGame';
-import { LobbyPage } from './pages/LobbyPage';
-import { WordGenerationPage } from './pages/WordGenerationPage';
-import { ActiveGamePage } from './pages/ActiveGamePage';
-import Home from './pages/Home';
-import * as socketService from './lib/socket';
-import { DEFAULT_LANGUAGE } from '@20q/types';
-import './i18n/i18nIndex';
+} from 'react-router-dom'
+import { Landing } from './pages/Landing'
+import { NewGame } from './pages/NewGame'
+import { JoinGame } from './pages/JoinGame'
+import { LobbyPage } from './pages/LobbyPage'
+import { WordGenerationPage } from './pages/WordGenerationPage'
+import { ActiveGamePage } from './pages/ActiveGamePage'
+import Home from './pages/Home'
+import * as socketService from './lib/socket'
+import { DEFAULT_LANGUAGE } from '@20q/types'
+import './i18n/i18nIndex'
 
 const App = () => {
   useEffect(() => {
     // Connect socket once at app startup
-    socketService.connect();
+    socketService.connect()
     
     // Cleanup on app unmount
     return () => {
-      socketService.disconnect();
-    };
-  }, []);
+      socketService.disconnect()
+    }
+  }, [])
 
   return (
     <Router>
@@ -40,7 +40,7 @@ const App = () => {
         <Route path="/:lang/game" element={<Home />} />
       </Routes>
     </Router>
-  );
-};
+  )
+}
 
-export default App;
+export default App

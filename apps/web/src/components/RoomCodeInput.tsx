@@ -1,4 +1,4 @@
-import { useTranslation } from '../i18n/useTranslation';
+import { useTranslation } from '../i18n/useTranslation'
 
 type RoomCodeInputProps = {
   value: string;
@@ -6,7 +6,7 @@ type RoomCodeInputProps = {
 };
 
 export const RoomCodeInput = ({ value, onChange }: RoomCodeInputProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   return (
     <div className="mb-6 p-4 bg-blue-500/10 border border-blue-400/30 rounded-xl">
@@ -22,5 +22,5 @@ export const RoomCodeInput = ({ value, onChange }: RoomCodeInputProps) => {
         maxLength={6}
       />
     </div>
-  );
-};
+  )
+}

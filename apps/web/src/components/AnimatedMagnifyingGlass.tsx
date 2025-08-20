@@ -24,5 +24,5 @@ export const AnimatedMagnifyingGlass = () => {
         <div className="absolute top-0 left-0 w-1 h-1 bg-purple-300 rounded-full animate-ping-delayed-1000 opacity-50"></div>
       </div>
     </div>
-  );
-};
+  )
+}

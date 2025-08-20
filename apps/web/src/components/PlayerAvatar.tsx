@@ -1,7 +1,7 @@
-import type { Player } from '@20q/types';
-import { Avatar } from './Avatar';
-import { HostBadge } from './HostBadge';
-import { TurnIndicator } from './TurnIndicator';
+import type { Player } from '@20q/types'
+import { Avatar } from './Avatar'
+import { HostBadge } from './HostBadge'
+import { TurnIndicator } from './TurnIndicator'
 
 type PlayerAvatarProps = {
   player: Player;
@@ -12,8 +12,8 @@ type PlayerAvatarProps = {
 export const PlayerAvatar = ({
  player, isCurrentTurn, isHost, 
 }: PlayerAvatarProps) => {
-  const baseClasses = 'bg-white/5 hover:bg-white/10';
-  const containerClasses = `flex items-center space-x-3 p-2 rounded-lg transition-all ${baseClasses}`;
+  const baseClasses = 'bg-white/5 hover:bg-white/10'
+  const containerClasses = `flex items-center space-x-3 p-2 rounded-lg transition-all ${baseClasses}`
 
   return (
     <div className={containerClasses}>
@@ -26,5 +26,5 @@ export const PlayerAvatar = ({
       </div>
       <TurnIndicator show={isCurrentTurn} />
     </div>
-  );
-};
+  )
+}

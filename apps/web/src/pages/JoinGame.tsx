@@ -1,47 +1,47 @@
-import { useState } from 'react';
-import * as socketService from '../lib/socket';
-import { PlayerSetup } from '../components/PlayerSetup';
-import { TopLanguageSelector } from '../components/TopLanguageSelector';
-import { PageHeader } from '../components/PageHeader';
-import { RoomCodeInput } from '../components/RoomCodeInput';
-import { FormActionButtons } from '../components/FormActionButtons';
-import { useLanguageNavigation } from '../lib/languageRouting';
-import { useTranslation } from '../i18n/useTranslation';
+import { useState } from 'react'
+import * as socketService from '../lib/socket'
+import { PlayerSetup } from '../components/PlayerSetup'
+import { TopLanguageSelector } from '../components/TopLanguageSelector'
+import { PageHeader } from '../components/PageHeader'
+import { RoomCodeInput } from '../components/RoomCodeInput'
+import { FormActionButtons } from '../components/FormActionButtons'
+import { useLanguageNavigation } from '../lib/languageRouting'
+import { useTranslation } from '../i18n/useTranslation'
 
 export const JoinGame = () => {
-  const { navigateWithLanguage } = useLanguageNavigation();
-  const { t } = useTranslation();
-  const [nickname, setNickname] = useState('');
-  const [roomCode, setRoomCode] = useState('');
-  const [selectedAvatar, setSelectedAvatar] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const { navigateWithLanguage } = useLanguageNavigation()
+  const { t } = useTranslation()
+  const [nickname, setNickname] = useState('')
+  const [roomCode, setRoomCode] = useState('')
+  const [selectedAvatar, setSelectedAvatar] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleJoinGame = async () => {
     if (!nickname.trim() || !roomCode.trim() || !selectedAvatar.trim()) {
-      return;
+      return
     }
 
-    setIsLoading(true);
+    setIsLoading(true)
     try {
       const room = await socketService.joinRoom({
  roomCode: roomCode.trim(),
 playerName: nickname.trim(),
 avatar: selectedAvatar, 
-});
+})
       
       // Navigate to the lobby page for the joined room
-      navigateWithLanguage(`room/${room.id}/lobby`);
+      navigateWithLanguage(`room/${room.id}/lobby`)
     } catch (error) {
       // eslint-disable-next-line no-console
-      console.error('❌ Failed to join game:', error);
+      console.error('❌ Failed to join game:', error)
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
-  };
+  }
 
   const handleBack = () => {
-    navigateWithLanguage('');
-  };
+    navigateWithLanguage('')
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex flex-col items-start">
@@ -91,5 +91,5 @@ avatar: selectedAvatar,
         </div>
       </div>
     </div>
-  );
-};
+  )
+}

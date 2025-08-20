@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import type { SupportedLanguage } from '@20q/types';
-import { LANGUAGE_CONFIGS } from '@20q/types';
-import { useLanguageChanger } from '../lib/languageRouting';
+import { useState } from 'react'
+import type { SupportedLanguage } from '@20q/types'
+import { LANGUAGE_CONFIGS } from '@20q/types'
+import { useLanguageChanger } from '../lib/languageRouting'
 
 export const TopLanguageSelector = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const { changeLanguage, currentLanguage } = useLanguageChanger();
+  const [isOpen, setIsOpen] = useState(false)
+  const { changeLanguage, currentLanguage } = useLanguageChanger()
 
-  const selectedOption = LANGUAGE_CONFIGS.find((option) => option.code === currentLanguage);
+  const selectedOption = LANGUAGE_CONFIGS.find((option) => option.code === currentLanguage)
 
   const handleSelect = (language: SupportedLanguage) => {
-    changeLanguage(language);
-    setIsOpen(false);
-  };
+    changeLanguage(language)
+    setIsOpen(false)
+  }
 
   return (
     <div className="relative">
@@ -70,5 +70,5 @@ export const TopLanguageSelector = () => {
         </div>
       )}
     </div>
-  );
-};
+  )
+}

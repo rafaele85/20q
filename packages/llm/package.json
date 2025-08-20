@@ -23,7 +23,9 @@
     "test": "echo \"No tests yet\""
   },
   "dependencies": {
-    "openai": "^4.73.1"
+    "@types/uuid": "^10.0.0",
+    "openai": "^4.73.1",
+    "uuid": "^11.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

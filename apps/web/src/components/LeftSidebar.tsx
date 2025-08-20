@@ -1,6 +1,6 @@
-import type { ExtendedRoomState } from '@20q/types';
-import { PlayersList } from './PlayersList';
-import { useTranslation } from '../i18n/useTranslation';
+import type { ExtendedRoomState } from '@20q/types'
+import { PlayersList } from './PlayersList'
+import { useTranslation } from '../i18n/useTranslation'
 
 type LeftSidebarProps = {
   show: boolean;
@@ -8,10 +8,10 @@ type LeftSidebarProps = {
 };
 
 export const LeftSidebar = ({ show, room }: LeftSidebarProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
   
   if (!show || !room) {
-    return null;
+    return null
   }
 
   return (
@@ -24,5 +24,5 @@ export const LeftSidebar = ({ show, room }: LeftSidebarProps) => {
       </div>
       <PlayersList room={room} />
     </div>
-  );
-};
+  )
+}

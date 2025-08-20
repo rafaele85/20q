@@ -1,6 +1,6 @@
-import type { ExtendedRoomState } from '@20q/types';
-import * as socketService from '../lib/socket';
-import { useTranslation } from '../i18n/useTranslation';
+import type { ExtendedRoomState } from '@20q/types'
+import * as socketService from '../lib/socket'
+import { useTranslation } from '../i18n/useTranslation'
 
 type WaitingForRoundStartProps = {
   room: ExtendedRoomState;
@@ -11,9 +11,9 @@ type WaitingForRoundStartProps = {
 export const WaitingForRoundStart = ({
  room, onStartRound, roomStatus, 
 }: WaitingForRoundStartProps) => {
-  const { t } = useTranslation();
-  const isHost = room.hostId === socketService.getSocket()?.id;
-  const canStartRound = isHost && room.players.length > 0 && roomStatus === 'idle';
+  const { t } = useTranslation()
+  const isHost = room.hostId === socketService.getSocket()?.id
+  const canStartRound = isHost && room.players.length > 0 && roomStatus === 'idle'
 
   return (
     <div className="flex-1 flex items-center justify-center">
@@ -35,5 +35,5 @@ export const WaitingForRoundStart = ({
         </div>
       )}
     </div>
-  );
-};
+  )
+}

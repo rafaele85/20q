@@ -1,6 +1,6 @@
-import type { ExtendedRoomState } from '@20q/types';
-import { QuestionForm } from './QuestionForm';
-import { QuestionHistory } from './QuestionHistory';
+import type { ExtendedRoomState } from '@20q/types'
+import { QuestionForm } from './QuestionForm'
+import { QuestionHistory } from './QuestionHistory'
 
 type ActiveRoundProps = {
   room: ExtendedRoomState;
@@ -26,7 +26,7 @@ export const ActiveRound = ({
       {/* Question History - scrollable area that takes remaining space */}
       {room.currentRound && (
         <div className="flex-1 mb-4 min-h-0">
-          <QuestionHistory questionLog={room.currentRound.questionLog} currentRoom={room} isMyTurn={isMyTurn()} />
+          <QuestionHistory questionLog={room.currentRound.questionLog} isMyTurn={isMyTurn()} />
         </div>
       )}
       
@@ -44,5 +44,5 @@ export const ActiveRound = ({
         </div>
       )}
     </div>
-  );
-};
+  )
+}

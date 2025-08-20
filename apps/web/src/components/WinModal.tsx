@@ -1,4 +1,4 @@
-import { useTranslation } from '../i18n/useTranslation';
+import { useTranslation } from '../i18n/useTranslation'
 
 type WinModalProps = {
   isOpen: boolean;
@@ -15,10 +15,10 @@ export const WinModal = ({
   isCurrentPlayerWinner,
   onContinue,
 }: WinModalProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
   
   if (!isOpen) {
-    return null;
+    return null
   }
 
   return (
@@ -45,5 +45,5 @@ export const WinModal = ({
         </div>
       </div>
     </div>
-  );
-};
+  )
+}

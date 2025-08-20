@@ -1,10 +1,10 @@
-import { Disclosure } from '@headlessui/react';
-import { useTranslation } from '../i18n/useTranslation';
-import { HowToPlayStep } from './HowToPlayStep';
-import { StepIcon } from './StepIcon';
+import { Disclosure } from '@headlessui/react'
+import { useTranslation } from '../i18n/useTranslation'
+import { HowToPlayStep } from './HowToPlayStep'
+import { StepIcon } from './StepIcon'
 
 export const HowToPlaySection = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   return (
     <Disclosure as="div" className="mb-12" defaultOpen={true}>
@@ -44,5 +44,5 @@ export const HowToPlaySection = () => {
         </div>
       </Disclosure.Panel>
     </Disclosure>
-  );
-};
+  )
+}

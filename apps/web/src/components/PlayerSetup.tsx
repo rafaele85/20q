@@ -1,4 +1,4 @@
-import { useTranslation } from '../i18n/useTranslation';
+import { useTranslation } from '../i18n/useTranslation'
 
 type PlayerSetupProps = {
   nickname: string;
@@ -24,7 +24,7 @@ const avatarOptions = [
 '🎪',
 '🎲',
 '🎸',
-];
+]
 
 export const PlayerSetup = ({
   nickname,
@@ -32,7 +32,7 @@ export const PlayerSetup = ({
   onNicknameChange,
   onAvatarChange,
 }: PlayerSetupProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   return (
     <>
@@ -73,5 +73,5 @@ export const PlayerSetup = ({
         </div>
       </div>
     </>
-  );
-};
+  )
+}

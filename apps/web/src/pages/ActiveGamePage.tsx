@@ -1,53 +1,70 @@
-import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import { ActiveRound } from '../components/ActiveRound';
-import { GameLayout } from '../components/GameLayout';
-import { useGameSocket } from '../hooks/useGameSocket';
-import { WinModal } from '../components/WinModal';
-import { LoseModal } from '../components/LoseModal';
-import * as socketService from '../lib/socket';
-import * as userService from '../services/userService';
-import { useLanguageNavigation } from '../lib/languageRouting';
-import { useTranslation } from '../i18n/useTranslation';
+import { useState, useEffect } from 'react'
+import { useParams } from 'react-router-dom'
+import { ActiveRound } from '../components/ActiveRound'
+import { GameLayout } from '../components/GameLayout'
+import { useGameSocket } from '../hooks/useGameSocket'
+import { WinModal } from '../components/WinModal'
+import { LoseModal } from '../components/LoseModal'
+import { useTTS } from '../hooks/useTTS'
+import * as socketService from '../lib/socket'
+import * as userService from '../services/userService'
+import { useLanguageNavigation } from '../lib/languageRouting'
+import { useTranslation } from '../i18n/useTranslation'
 
 export const ActiveGamePage = () => {
-  const { t } = useTranslation();
-  const params = useParams<{ roomId: string }>();
-  const { navigateWithLanguage } = useLanguageNavigation();
-  const [question, setQuestion] = useState('');
+  const { t } = useTranslation()
+  const params = useParams<{ roomId: string }>()
+  const { navigateWithLanguage } = useLanguageNavigation()
+  const [question, setQuestion] = useState('')
   const [validationError, setValidationError] = useState<{ 
     error: string; 
     issues: string[]; 
-  } | null>(null);
+  } | null>(null)
   const [gameResult, setGameResult] = useState<{ 
     type: 'win' | 'lose'; 
     winner?: string; 
     secretWord: string; 
-  } | null>(null);
+  } | null>(null)
 
+  const { playTTSAudio } = useTTS()
+  
+  const handleTTSPlayback = async (audioData: string) => {
+    try {
+      await playTTSAudio(audioData)
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('Failed to play TTS audio:', error)
+    }
+  }
+  
   const {
  connected, currentRoom, handleQuitGame, 
 } = useGameSocket({
     onRoomUpdate: (room) => {
       // Navigate back to lobby if round ends
       if (!room.currentRound) {
-        navigateWithLanguage(`room/${room.id}/lobby`);
+        navigateWithLanguage(`room/${room.id}/lobby`)
       }
     },
-    onQuestionAnswered: () => {
-      setValidationError(null);
+    onQuestionAnswered: (data) => {
+      setValidationError(null)
+      
+      // Play TTS audio if available
+      if (data.audioData) {
+        handleTTSPlayback(data.audioData)
+      }
     },
     onQuestionValidationError: (data) => {
       setValidationError({
         error: data.error,
         issues: data.issues,
-      });
+      })
     },
     onQuestionError: (data) => {
       setValidationError({
         error: data.error,
         issues: [],
-      });
+      })
     },
     onRoundEnded: (data) => {
       if (data.result === 'win') {
@@ -55,76 +72,76 @@ export const ActiveGamePage = () => {
           type: 'win',
           winner: data.winnerName || 'Unknown',
           secretWord: data.secretWord,
-        });
+        })
       } else {
         setGameResult({
           type: 'lose',
           secretWord: data.secretWord,
-        });
+        })
       }
     },
-  });
+  })
 
   useEffect(() => {
     // Fetch room state from backend using roomId from URL
     if (params.roomId && !currentRoom) {
-      socketService.fetchRoomState(params.roomId);
+      socketService.fetchRoomState(params.roomId)
     }
   }, [
 params.roomId,
 currentRoom,
-]);
+])
 
   const handleQuestionChange = (value: string) => {
-    setQuestion(value);
+    setQuestion(value)
     if (validationError) {
-      setValidationError(null);
+      setValidationError(null)
     }
-  };
+  }
 
   const handleQuestionSubmit = async () => {
     if (!currentRoom || !question.trim()) {
-      return;
+      return
     }
 
     try {
-      await socketService.submitQuestion(currentRoom.id, question.trim());
-      setQuestion('');
+      await socketService.submitQuestion(currentRoom.id, question.trim())
+      setQuestion('')
     } catch (error) {
       // eslint-disable-next-line no-console
-      console.error('Failed to submit question:', error);
+      console.error('Failed to submit question:', error)
     }
-  };
+  }
 
   const isMyTurn = () => {
     if (!currentRoom || !currentRoom.currentRound) {
-      return false;
+      return false
     }
 
-    const mySocketId = socketService.getSocket()?.id;
+    const mySocketId = socketService.getSocket()?.id
 
-    return currentRoom.currentRound.turnPlayerId === mySocketId;
-  };
+    return currentRoom.currentRound.turnPlayerId === mySocketId
+  }
 
   const handleCloseGameResult = async () => {
     if (!currentRoom) {
-      setGameResult(null);
+      setGameResult(null)
 
-      return;
+      return
     }
 
     try {
       // Reset round to lobby state
-      await socketService.resetRound(currentRoom.id);
-      setGameResult(null);
+      await socketService.resetRound(currentRoom.id)
+      setGameResult(null)
       // Navigation to lobby will happen via onRoomUpdate
     } catch (error) {
       // eslint-disable-next-line no-console
-      console.error('Failed to reset round:', error);
+      console.error('Failed to reset round:', error)
       // Still close the modal even if reset fails
-      setGameResult(null);
+      setGameResult(null)
     }
-  };
+  }
 
   if (!currentRoom) {
     return (
@@ -138,7 +155,7 @@ currentRoom,
           <div className="text-white text-xl">{t('lobby.loadingRoom')}</div>
         </div>
       </GameLayout>
-    );
+    )
   }
 
   return (
@@ -174,5 +191,5 @@ currentRoom,
         onContinue={handleCloseGameResult}
       />
     </>
-  );
-};
+  )
+}

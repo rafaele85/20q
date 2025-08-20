@@ -1,17 +1,17 @@
-import { useLanguageNavigation } from '../lib/languageRouting';
-import { useTranslation } from '../i18n/useTranslation';
+import { useLanguageNavigation } from '../lib/languageRouting'
+import { useTranslation } from '../i18n/useTranslation'
 
 export const LandingActionButtons = () => {
-  const { navigateWithLanguage } = useLanguageNavigation();
-  const { t } = useTranslation();
+  const { navigateWithLanguage } = useLanguageNavigation()
+  const { t } = useTranslation()
 
   const handleNewGame = () => {
-    navigateWithLanguage('new-game');
-  };
+    navigateWithLanguage('new-game')
+  }
 
   const handleJoinGame = () => {
-    navigateWithLanguage('join-game');
-  };
+    navigateWithLanguage('join-game')
+  }
 
   return (
     <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -28,5 +28,5 @@ export const LandingActionButtons = () => {
         {t('landing.joinGame')}
       </button>
     </div>
-  );
-};
+  )
+}

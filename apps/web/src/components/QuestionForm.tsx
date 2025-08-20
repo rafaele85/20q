@@ -1,5 +1,5 @@
-import React from 'react';
-import { useTranslation } from '../i18n/useTranslation';
+import React from 'react'
+import { useTranslation } from '../i18n/useTranslation'
 
 type QuestionFormProps = {
   question: string;
@@ -18,15 +18,15 @@ export const QuestionForm = ({
   validationError,
   isProcessing = false,
 }: QuestionFormProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
   const handleKeyPress = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      onSubmit();
+      e.preventDefault()
+      onSubmit()
     }
-  };
+  }
 
-  const hasValidationError = validationError !== null;
+  const hasValidationError = validationError !== null
 
   return (
     <div className="space-y-3">
@@ -86,5 +86,5 @@ export const QuestionForm = ({
         </div>
       )}
     </div>
-  );
-};
+  )
+}

@@ -1,59 +1,59 @@
-import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import type { ExtendedRoomState } from '@20q/types';
-import * as socketService from '../lib/socket';
-import { RoomPanel } from '../components/RoomPanel';
-import { Header } from '../components/Header';
-import { WinModal } from '../components/WinModal';
-import { LoseModal } from '../components/LoseModal';
-import { MainContent } from '../components/MainContent';
-import { LeftSidebar } from '../components/LeftSidebar';
-import { TopNavigation } from '../components/TopNavigation';
-import * as userService from '../services/userService';
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import type { ExtendedRoomState } from '@20q/types'
+import * as socketService from '../lib/socket'
+import { RoomPanel } from '../components/RoomPanel'
+import { Header } from '../components/Header'
+import { WinModal } from '../components/WinModal'
+import { LoseModal } from '../components/LoseModal'
+import { MainContent } from '../components/MainContent'
+import { LeftSidebar } from '../components/LeftSidebar'
+import { TopNavigation } from '../components/TopNavigation'
+import * as userService from '../services/userService'
 
 const Home = () => {
-  const location = useLocation();
-  const [connected, setConnected] = useState(() => socketService.isConnected());
-  const [currentRoom, setCurrentRoom] = useState<ExtendedRoomState | null>(null);
-  const [question, setQuestion] = useState('');
+  const location = useLocation()
+  const [connected, setConnected] = useState(() => socketService.isConnected())
+  const [currentRoom, setCurrentRoom] = useState<ExtendedRoomState | null>(null)
+  const [question, setQuestion] = useState('')
   const [validationError, setValidationError] = useState<{ 
     error: string; 
     issues: string[]; 
-  } | null>(null);
+  } | null>(null)
   const [gameResult, setGameResult] = useState<{ 
     type: 'win' | 'lose'; 
     winner?: string; 
     secretWord: string; 
-  } | null>(null);
+  } | null>(null)
 
   useEffect(() => {
     // Initialize connection state based on current socket status
-    setConnected(socketService.isConnected());
+    setConnected(socketService.isConnected())
 
     socketService.connect({
       onConnect: () => {
-        setConnected(true);
+        setConnected(true)
       },
       onDisconnect: () => {
-        setConnected(false);
+        setConnected(false)
       },
       onRoomUpdate: (room) => {
-        setCurrentRoom(room);
+        setCurrentRoom(room)
       },
       onQuestionAnswered: () => {
-        setValidationError(null);
+        setValidationError(null)
       },
       onQuestionValidationError: (data) => {
         setValidationError({
           error: data.error,
           issues: data.issues,
-        });
+        })
       },
       onQuestionError: (data) => {
         setValidationError({
           error: data.error,
           issues: [],
-        });
+        })
       },
       onRoundEnded: (data) => {
         if (data.result === 'win') {
@@ -61,95 +61,99 @@ const Home = () => {
             type: 'win',
             winner: data.winnerName || 'Unknown',
             secretWord: data.secretWord,
-          });
+          })
         } else {
           setGameResult({
             type: 'lose',
             secretWord: data.secretWord,
-          });
+          })
         }
       },
-    });
+    })
 
-    const state = location.state as { room?: ExtendedRoomState; nickname?: string; avatar?: string };
+    const isValidState = (obj: unknown): obj is { room?: ExtendedRoomState; nickname?: string; avatar?: string } => {
+      return typeof obj === 'object' && obj !== null
+    }
+    
+    const state = isValidState(location.state) ? location.state : {}
 
     if (state?.room) {
-      setCurrentRoom(state.room);
+      setCurrentRoom(state.room)
     }
-  }, [location.state]);
+  }, [location.state])
 
   const handleStartRound = async () => {
     if (!currentRoom) {
-      return;
+      return
     }
 
     try {
-      const room = await socketService.startRound(currentRoom.id);
+      const room = await socketService.startRound(currentRoom.id)
 
-      setCurrentRoom(room);
+      setCurrentRoom(room)
     } catch (error) {
       // eslint-disable-next-line no-console
-      console.error('Failed to start round:', error);
+      console.error('Failed to start round:', error)
     }
-  };
+  }
 
   const handleQuestionChange = (value: string) => {
-    setQuestion(value);
+    setQuestion(value)
     if (validationError) {
-      setValidationError(null);
+      setValidationError(null)
     }
-  };
+  }
 
   const handleQuestionSubmit = async () => {
     if (!currentRoom || !question.trim()) {
-      return;
+      return
     }
 
     try {
-      await socketService.submitQuestion(currentRoom.id, question.trim());
+      await socketService.submitQuestion(currentRoom.id, question.trim())
 
-      setQuestion('');
+      setQuestion('')
     } catch (error) {
       // eslint-disable-next-line no-console
-      console.error('Failed to submit question:', error);
+      console.error('Failed to submit question:', error)
     }
-  };
+  }
 
   const isMyTurn = () => {
     if (!currentRoom || !currentRoom.currentRound) {
-      return false;
+      return false
     }
 
-    const mySocketId = socketService.getSocket()?.id;
+    const mySocketId = socketService.getSocket()?.id
 
-    return currentRoom.currentRound.turnPlayerId === mySocketId;
-  };
+    return currentRoom.currentRound.turnPlayerId === mySocketId
+  }
 
   const handleCloseGameResult = async () => {
     if (!currentRoom) {
-      setGameResult(null);
+      setGameResult(null)
 
-      return;
+      return
     }
 
     try {
       // Reset round to lobby state
-      const resetRoom = await socketService.resetRound(currentRoom.id);
+      const resetRoom = await socketService.resetRound(currentRoom.id)
 
-      setCurrentRoom(resetRoom);
-      setGameResult(null);
+      setCurrentRoom(resetRoom)
+      setGameResult(null)
     } catch (error) {
       // eslint-disable-next-line no-console
-      console.error('Failed to reset round:', error);
+      console.error('Failed to reset round:', error)
       // Still close the modal even if reset fails
-      setGameResult(null);
+      setGameResult(null)
     }
-  };
+  }
 
   const handleQuitGame = () => {
-    setCurrentRoom(null);
-    window.location.href = '/';
-  };
+    setCurrentRoom(null)
+    window.location.href = '/'
+  }
 
   const statusSection = (
     <div className="flex flex-col flex-1 min-h-0">
@@ -167,9 +171,9 @@ const Home = () => {
         />
       )}
     </div>
-  );
+  )
 
-  const userAvatar = currentRoom ? userService.getCurrentUserAvatar(currentRoom) : null;
+  const userAvatar = currentRoom ? userService.getCurrentUserAvatar(currentRoom) : null
 
   return (
     <div className="h-screen bg-gradient-to-br from-blue-900 to-purple-900 overflow-hidden">
@@ -179,7 +183,7 @@ const Home = () => {
         <div className="flex-1 flex flex-col">
           <TopNavigation 
             connected={connected}
-            userAvatar={userAvatar}
+            {...(userAvatar && { userAvatar })}
             onQuit={handleQuitGame}
             showTitle={true}
           />
@@ -204,7 +208,7 @@ const Home = () => {
         onContinue={handleCloseGameResult}
       />
     </div>
-  );
-};
+  )
+}
 
-export default Home;
+export default Home

@@ -1,16 +1,16 @@
-import { useParams } from 'react-router-dom';
-import { useEffect } from 'react';
-import { WaitingForWordGeneration } from '../components/WaitingForWordGeneration';
-import { GameLayout } from '../components/GameLayout';
-import { useGameSocket } from '../hooks/useGameSocket';
-import { useLanguageNavigation } from '../lib/languageRouting';
-import { useTranslation } from '../i18n/useTranslation';
-import * as socketService from '../lib/socket';
+import { useParams } from 'react-router-dom'
+import { useEffect } from 'react'
+import { WaitingForWordGeneration } from '../components/WaitingForWordGeneration'
+import { GameLayout } from '../components/GameLayout'
+import { useGameSocket } from '../hooks/useGameSocket'
+import { useLanguageNavigation } from '../lib/languageRouting'
+import { useTranslation } from '../i18n/useTranslation'
+import * as socketService from '../lib/socket'
 
 export const WordGenerationPage = () => {
-  const { t } = useTranslation();
-  const { navigateWithLanguage } = useLanguageNavigation();
-  const params = useParams<{ roomId: string }>();
+  const { t } = useTranslation()
+  const { navigateWithLanguage } = useLanguageNavigation()
+  const params = useParams<{ roomId: string }>()
   
   const {
     connected,
@@ -20,17 +20,17 @@ export const WordGenerationPage = () => {
     onRoomUpdate: (room) => {
       // Navigate to active game when word generation is complete
       if (room.currentRound && room.processingStatus === 'idle') {
-        navigateWithLanguage(`room/${room.id}/game`);
+        navigateWithLanguage(`room/${room.id}/game`)
       }
     },
-  });
+  })
 
   useEffect(() => {
     // Fetch room state from backend using roomId from URL
     if (params.roomId && !currentRoom) {
-      socketService.fetchRoomState(params.roomId);
+      socketService.fetchRoomState(params.roomId)
     }
-  }, [params.roomId, currentRoom]);
+  }, [params.roomId, currentRoom])
 
   if (!currentRoom) {
     return (
@@ -44,7 +44,7 @@ export const WordGenerationPage = () => {
           <div className="text-white text-xl">{t('lobby.loadingRoom')}</div>
         </div>
       </GameLayout>
-    );
+    )
   }
 
   return (
@@ -60,5 +60,5 @@ export const WordGenerationPage = () => {
         </div>
       </div>
     </GameLayout>
-  );
-};
+  )
+}

@@ -12,5 +12,5 @@ export const QuestionBubble = ({ question, isCurrentUser }: QuestionBubbleProps)
     }`}>
       <p className="text-sm">{question}</p>
     </div>
-  );
-};
+  )
+}

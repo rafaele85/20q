@@ -1,11 +1,11 @@
-import { useTranslation } from '../i18n/useTranslation';
+import { useTranslation } from '../i18n/useTranslation'
 
 type EmptyQuestionListProps = {
   isMyTurn: boolean;
 };
 
 export const EmptyQuestionList = ({ isMyTurn }: EmptyQuestionListProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
   
   return (
     <div className="h-full flex flex-col bg-white/5 rounded-lg backdrop-blur-sm border border-white/10 p-4">
@@ -16,5 +16,5 @@ export const EmptyQuestionList = ({ isMyTurn }: EmptyQuestionListProps) => {
         </p>
       </div>
     </div>
-  );
-};
+  )
+}

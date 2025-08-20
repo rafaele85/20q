@@ -1,59 +1,67 @@
 import {
  useParams, useNavigate, useLocation, 
-} from 'react-router-dom';
-import type { SupportedLanguage } from '@20q/types';
-import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@20q/types';
+} from 'react-router-dom'
+import type { SupportedLanguage } from '@20q/types'
+import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@20q/types'
 
 // Get current language from URL
 export const useCurrentLanguage = (): SupportedLanguage => {
-  const params = useParams<{ lang?: string }>();
+  const params = useParams<{ lang?: string }>()
   
-  return params.lang && SUPPORTED_LANGUAGES.includes(params.lang as SupportedLanguage)
-    ? (params.lang as SupportedLanguage)
-    : DEFAULT_LANGUAGE;
-};
+  const isValidLanguage = (lang: string): lang is SupportedLanguage => {
+    return SUPPORTED_LANGUAGES.some(supportedLang => supportedLang === lang)
+  }
+  
+  return params.lang && isValidLanguage(params.lang)
+    ? params.lang
+    : DEFAULT_LANGUAGE
+}
 
 // Navigate to a path with language prefix
 export const useLanguageNavigation = () => {
-  const navigate = useNavigate();
-  const currentLanguage = useCurrentLanguage();
+  const navigate = useNavigate()
+  const currentLanguage = useCurrentLanguage()
 
   const navigateWithLanguage = (path: string, options?: { replace?: boolean }) => {
-    const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-    const fullPath = `/${currentLanguage}/${cleanPath}`;
+    const cleanPath = path.startsWith('/') ? path.slice(1) : path
+    const fullPath = `/${currentLanguage}/${cleanPath}`
 
-    navigate(fullPath, options);
-  };
+    navigate(fullPath, options)
+  }
 
   return {
  navigateWithLanguage,
 currentLanguage, 
-};
-};
+}
+}
 
 // Change language while preserving the current path
 export const useLanguageChanger = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const currentLanguage = useCurrentLanguage();
+  const navigate = useNavigate()
+  const location = useLocation()
+  const currentLanguage = useCurrentLanguage()
 
   const changeLanguage = (newLanguage: SupportedLanguage) => {
-    const pathParts = location.pathname.split('/');
+    const pathParts = location.pathname.split('/')
     
     // Replace or add language in URL
-    if (pathParts[1] && SUPPORTED_LANGUAGES.includes(pathParts[1] as SupportedLanguage)) {
-      pathParts[1] = newLanguage;
-    } else {
-      pathParts.splice(1, 0, newLanguage);
+    const isValidLanguage = (lang: string): lang is SupportedLanguage => {
+      return SUPPORTED_LANGUAGES.some(supportedLang => supportedLang === lang)
     }
     
-    const newPath = pathParts.join('/');
+    if (pathParts[1] && isValidLanguage(pathParts[1])) {
+      pathParts[1] = newLanguage
+    } else {
+      pathParts.splice(1, 0, newLanguage)
+    }
+    
+    const newPath = pathParts.join('/')
 
-    navigate(newPath + location.search, { replace: true });
-  };
+    navigate(newPath + location.search, { replace: true })
+  }
 
   return {
  changeLanguage,
 currentLanguage, 
-};
-};
+}
+}

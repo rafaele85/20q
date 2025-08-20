@@ -21,6 +21,7 @@ export type RoomSettings = {
   maxPlayers: number;
   questionsLimit: number;
   language: SupportedLanguage;
+  ttsEnabled: boolean;
 }
 
 export type RoomState = {

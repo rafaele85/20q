@@ -1,7 +1,7 @@
-import { useTranslation } from '../i18n/useTranslation';
+import { useTranslation } from '../i18n/useTranslation'
 
 export const WaitingForWordGeneration = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
   
   return (
     <div className="flex-1 flex items-center justify-center">
@@ -12,5 +12,5 @@ export const WaitingForWordGeneration = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}

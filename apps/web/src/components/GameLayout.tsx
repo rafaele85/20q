@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
-import type { ExtendedRoomState } from '@20q/types';
-import { LeftSidebar } from './LeftSidebar';
-import { GameHeader } from './GameHeader';
-import { MainContent } from './MainContent';
+import type { ReactNode } from 'react'
+import type { ExtendedRoomState } from '@20q/types'
+import { LeftSidebar } from './LeftSidebar'
+import { GameHeader } from './GameHeader'
+import { MainContent } from './MainContent'
 
 type GameLayoutProps = {
   currentRoom: ExtendedRoomState | null;
@@ -37,5 +37,5 @@ export const GameLayout = ({
         </div>
       </div>
     </div>
-  );
-};
+  )
+}

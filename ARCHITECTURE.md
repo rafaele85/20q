@@ -327,11 +327,64 @@ This approach keeps prompts maintainable and allows non-developers to iterate on
 - Tracing: request → orchestrator → LLM GM spans; sampled.
 - Logs: structured (pino), correlation IDs per round.
 
+## Text-to-Speech (TTS) Architecture
+
+### Design Decision: Backend-Initiated TTS Broadcasting
+
+**Architecture**: Backend generates TTS audio once per answer and broadcasts to all room participants, rather than frontend-initiated per-user requests.
+
+**Rationale**:
+- **Cost Efficiency**: Generate TTS audio once per question instead of N times (where N = number of players wanting TTS)
+- **Bandwidth Optimization**: Single generation with broadcast distribution
+- **Consistency**: All players receive audio simultaneously with identical timing
+- **Simplicity**: Room-level TTS setting managed by host, backend already knows room configuration
+
+### TTS Flow
+
+1. **Question Answered**: LLM provides answer to question
+2. **TTS Check**: Backend checks `room.settings.ttsEnabled` and player type
+3. **Audio Generation**: If enabled, generate TTS audio once using room's language setting
+4. **Broadcast**: Send `tts:audio` event to all room participants with audio data
+5. **Client Playback**: Frontend receives audio and plays automatically
+
+### TTS Filtering Rules
+
+- **Room Setting**: Only generate TTS if `room.settings.ttsEnabled` is `true`
+- **AI Agents**: Skip TTS for players with "AI-" prefix in their name
+- **System Messages**: Skip TTS for non-player generated content (if any)
+
+### Implementation Details
+
+**Backend (`apps/api/src/services/socket.ts`)**:
+- After LLM generates answer, check TTS eligibility
+- Call `generateTTSAudio()` with question + answer + player name
+- Use room's language setting from `room.settings.language`
+- Broadcast audio as base64 encoded data via `tts:audio` event
+
+**Frontend (`apps/web/src/components/QuestionAnswerItem.tsx`)**:
+- Remove TTS generation logic from component
+- Add socket listener for `tts:audio` events
+- Auto-play received audio data
+- Show TTS playing indicator during playback
+
+**TTS Service (`packages/llm/src/textToSpeech.ts`)**:
+- Accept room language parameter instead of per-request language
+- Format text as: `"Is it alive? Yes, Alice"` (question + answer + player name)
+- Return audio buffer for broadcasting
+
+### Benefits
+
+- **Performance**: Single TTS generation per answer vs multiple per-user generations
+- **Cost Control**: Reduces OpenAI TTS API usage by factor of room size
+- **User Experience**: Synchronized audio playback across all players
+- **Server Efficiency**: Centralized TTS processing and distribution
+
 ## Tech Stack Summary
 
 - **Backend**: Node.js, Fastify, Socket.IO (or `ws`), Prisma, Redis, Postgres, OpenAI SDK, optional LangChain.
 - **Frontend**: React, Vite, Tailwind, shadcn/ui, Zustand, Framer Motion.
 - **Infra**: Docker, K8s (or Fly.io/Render for MVP), GitHub Actions CI, Playwright E2E.
+- **TTS**: OpenAI Text-to-Speech API with backend-initiated broadcasting
 
 ## Milestones
 

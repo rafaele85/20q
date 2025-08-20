@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from 'react'
 
 type MainContentProps = {
   children: ReactNode;
@@ -11,5 +11,5 @@ export const MainContent = ({ children }: MainContentProps) => {
         {children}
       </div>
     </div>
-  );
-};
+  )
+}

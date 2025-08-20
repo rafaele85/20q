@@ -1,15 +1,15 @@
-import type { QuestionAnswer } from '@20q/types';
-import { PlayerName } from './PlayerName';
-import { QuestionBubble } from './QuestionBubble';
-import { Answer } from './Answer';
-import * as userService from '../services/userService';
+import type { QuestionAnswer } from '@20q/types'
+import { PlayerName } from './PlayerName'
+import { QuestionBubble } from './QuestionBubble'
+import { Answer } from './Answer'
+import * as userService from '../services/userService'
 
 type QuestionAnswerItemProps = {
   entry: QuestionAnswer;
 };
 
 export const QuestionAnswerItem = ({ entry }: QuestionAnswerItemProps) => {
-  const isCurrentUser = userService.isCurrentUser(entry.playerId);
+  const isCurrentUser = userService.isCurrentUser(entry.playerId)
   
   return (
     <div className={`flex ${isCurrentUser ? 'justify-end' : 'justify-start'}`}>
@@ -19,5 +19,5 @@ export const QuestionAnswerItem = ({ entry }: QuestionAnswerItemProps) => {
         <Answer answer={entry.answer} isCurrentUser={isCurrentUser} />
       </div>
     </div>
-  );
-};
+  )
+}

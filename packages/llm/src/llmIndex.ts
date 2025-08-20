@@ -18,3 +18,16 @@ export type {
 } from './agent.js';
 
 export { generateStrategicAction } from './strategicAction.js';
+
+export { 
+  generateSpeech,
+  formatQuestionAnswerTTS,
+  isTTSConfigured,
+} from './textToSpeech.js';
+
+export type {
+  TTSVoice,
+  TTSLanguage,
+  TTSRequest,
+  TTSResult,
+} from './textToSpeech.js';

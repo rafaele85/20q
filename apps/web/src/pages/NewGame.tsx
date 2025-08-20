@@ -1,49 +1,49 @@
-import { useState } from 'react';
-import * as socketService from '../lib/socket';
-import { PlayerSetup } from '../components/PlayerSetup';
-import { TopLanguageSelector } from '../components/TopLanguageSelector';
-import { PageHeader } from '../components/PageHeader';
-import { GameSettings } from '../components/GameSettings';
-import { FormActionButtons } from '../components/FormActionButtons';
-import { useLanguageNavigation, useCurrentLanguage } from '../lib/languageRouting';
-import { useTranslation } from '../i18n/useTranslation';
+import { useState } from 'react'
+import * as socketService from '../lib/socket'
+import { PlayerSetup } from '../components/PlayerSetup'
+import { TopLanguageSelector } from '../components/TopLanguageSelector'
+import { PageHeader } from '../components/PageHeader'
+import { GameSettings } from '../components/GameSettings'
+import { FormActionButtons } from '../components/FormActionButtons'
+import { useLanguageNavigation, useCurrentLanguage } from '../lib/languageRouting'
+import { useTranslation } from '../i18n/useTranslation'
 
 export const NewGame = () => {
-  const { navigateWithLanguage } = useLanguageNavigation();
-  const currentLanguage = useCurrentLanguage();
-  const { t } = useTranslation();
-  const [nickname, setNickname] = useState('');
-  const [selectedAvatar, setSelectedAvatar] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const { navigateWithLanguage } = useLanguageNavigation()
+  const currentLanguage = useCurrentLanguage()
+  const { t } = useTranslation()
+  const [nickname, setNickname] = useState('')
+  const [selectedAvatar, setSelectedAvatar] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleCreateGame = async () => {
     if (!nickname.trim() || !selectedAvatar.trim()) {
-      return;
+      return
     }
 
-    setIsLoading(true);
+    setIsLoading(true)
     try {
       const room = await socketService.createRoom({
  hostNickname: nickname.trim(),
 avatar: selectedAvatar,
 language: currentLanguage, 
-});
+})
       
       // Navigate to the lobby page for the created room
       // eslint-disable-next-line no-console
-      console.log('🧭 NAVIGATION: NewGame -> Lobby, room:', room.code, room.id);
-      navigateWithLanguage(`room/${room.id}/lobby`);
+      console.log('🧭 NAVIGATION: NewGame -> Lobby, room:', room.code, room.id)
+      navigateWithLanguage(`room/${room.id}/lobby`)
     } catch (error) {
       // eslint-disable-next-line no-console
-      console.error('Failed to create game:', error);
+      console.error('Failed to create game:', error)
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
-  };
+  }
 
   const handleBack = () => {
-    navigateWithLanguage('');
-  };
+    navigateWithLanguage('')
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex flex-col items-start">
@@ -90,5 +90,5 @@ language: currentLanguage,
         </div>
       </div>
     </div>
-  );
-};
+  )
+}

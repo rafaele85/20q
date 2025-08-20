@@ -36,7 +36,7 @@ const baseConfig = [
       'prefer-const': 'error',
       'no-var': 'error',
       'eqeqeq': 'error',
-      'semi': ['error', 'always'],
+      'semi': ['error', 'never'],
       'comma-dangle': ['error', 'always-multiline'],
       'quotes': ['error', 'single'],
       'object-curly-spacing': ['error', 'always'],
@@ -66,7 +66,13 @@ const baseConfig = [
           'selector': 'ImportExpression',
           'message': 'Dynamic imports are not allowed. Use static imports at the top level instead.'
         }
-      ]
+      ],
+      // Custom rules as requested
+      'no-underscore-dangle': ['error', { 'allow': [], 'allowAfterThis': false, 'allowAfterSuper': false, 'enforceInMethodNames': true, 'allowFunctionParams': false }],
+      '@typescript-eslint/consistent-type-assertions': ['error', { 'assertionStyle': 'never' }],
+      'prefer-arrow-callback': 'error',
+      'prefer-promise-reject-errors': 'error',
+      'no-promise-executor-return': 'error'
     }
   }
 ];

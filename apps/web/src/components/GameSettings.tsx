@@ -1,7 +1,7 @@
-import { useTranslation } from '../i18n/useTranslation';
+import { useTranslation } from '../i18n/useTranslation'
 
 export const GameSettings = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   return (
     <div>
@@ -23,5 +23,5 @@ export const GameSettings = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}

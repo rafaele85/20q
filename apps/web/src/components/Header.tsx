@@ -1,11 +1,11 @@
-import { useTranslation } from '../i18n/useTranslation';
+import { useTranslation } from '../i18n/useTranslation'
 
 type HeaderProps = {
   connected: boolean;
 };
 
 export const Header = ({ connected }: HeaderProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
   
   return (
     <>
@@ -23,5 +23,5 @@ export const Header = ({ connected }: HeaderProps) => {
         {t('landing.challenge')}
       </p>
     </>
-  );
-};
+  )
+}

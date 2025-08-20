@@ -8,5 +8,5 @@ export const PlayerName = ({ playerName, isCurrentUser }: PlayerNameProps) => {
     <div className={`text-xs text-gray-400 mb-1 ${isCurrentUser ? 'text-right' : 'text-left'}`}>
       {playerName}
     </div>
-  );
-};
+  )
+}

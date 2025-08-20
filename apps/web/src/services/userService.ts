@@ -1,30 +1,30 @@
-import type { ExtendedRoomState } from '@20q/types';
-import * as socketService from '../lib/socket';
+import type { ExtendedRoomState } from '@20q/types'
+import * as socketService from '../lib/socket'
 
 export const getCurrentUserAvatar = (room: ExtendedRoomState | null) => {
   if (!room) {
-    return undefined;
+    return undefined
   }
   
-  const mySocketId = socketService.getSocket()?.id;
-  const currentUser = room.players.find((p) => p.id === mySocketId);
+  const mySocketId = socketService.getSocket()?.id
+  const currentUser = room.players.find((p) => p.id === mySocketId)
   
-  return currentUser?.avatar;
-};
+  return currentUser?.avatar
+}
 
 export const isCurrentUser = (playerId: string) => {
-  const mySocketId = socketService.getSocket()?.id;
+  const mySocketId = socketService.getSocket()?.id
 
-  return playerId === mySocketId;
-};
+  return playerId === mySocketId
+}
 
 export const getCurrentUserName = (room: ExtendedRoomState | null) => {
   if (!room) {
-    return '';
+    return ''
   }
   
-  const mySocketId = socketService.getSocket()?.id;
-  const currentUser = room.players.find((p) => p.id === mySocketId);
+  const mySocketId = socketService.getSocket()?.id
+  const currentUser = room.players.find((p) => p.id === mySocketId)
 
-  return currentUser?.name || '';
-};
+  return currentUser?.name || ''
+}

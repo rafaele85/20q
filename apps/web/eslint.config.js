@@ -36,7 +36,7 @@ const baseConfig = [
       'prefer-const': 'error',
       'no-var': 'error',
       'eqeqeq': 'error',
-      'semi': ['error', 'always'],
+      'semi': ['error', 'never'],
       'comma-dangle': ['error', 'always-multiline'],
       'quotes': ['error', 'single'],
       'object-curly-spacing': ['error', 'always'],
@@ -47,7 +47,13 @@ const baseConfig = [
       'max-params': ['error', 2],
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/explicit-function-return-type': 'off',
-      '@typescript-eslint/consistent-type-definitions': ['error', 'type']
+      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+      // Custom rules as requested
+      'no-underscore-dangle': ['error', { 'allow': [], 'allowAfterThis': false, 'allowAfterSuper': false, 'enforceInMethodNames': true, 'allowFunctionParams': false }],
+      '@typescript-eslint/consistent-type-assertions': ['error', { 'assertionStyle': 'never' }],
+      'prefer-arrow-callback': 'error',
+      'prefer-promise-reject-errors': 'error',
+      'no-promise-executor-return': 'error'
     }
   }
 ];
@@ -60,6 +66,9 @@ export default [
         window: 'readonly',
         document: 'readonly',
         console: 'readonly',
+        atob: 'readonly',
+        Audio: 'readonly',
+        URL: 'readonly',
       },
       parserOptions: {
         project: './tsconfig.json',

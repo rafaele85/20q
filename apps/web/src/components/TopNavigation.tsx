@@ -1,10 +1,10 @@
-import { useTranslation } from '../i18n/useTranslation';
-import { TopRightDropdown } from './TopRightDropdown';
-import { TopLanguageSelector } from './TopLanguageSelector';
+import { useTranslation } from '../i18n/useTranslation'
+import { TopRightDropdown } from './TopRightDropdown'
+import { TopLanguageSelector } from './TopLanguageSelector'
 
 type TopNavigationProps = {
   connected?: boolean;
-  userAvatar?: string | null | undefined;
+  userAvatar?: string;
   onQuit?: () => void;
   showTitle?: boolean;
   showLanguageSelector?: boolean;
@@ -17,7 +17,7 @@ export const TopNavigation = ({
   showTitle = true,
   showLanguageSelector = false, 
 }: TopNavigationProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   return (
     <div className="flex items-start justify-between p-6">
@@ -42,14 +42,14 @@ export const TopNavigation = ({
       <div className="flex-shrink-0">
         {/* Language selector or quit button */}
         {showLanguageSelector && <TopLanguageSelector />}
-        {userAvatar && onQuit && (
+        {onQuit && (
           <TopRightDropdown 
             show={true} 
             onQuit={onQuit}
-            userAvatar={userAvatar}
+            {...(userAvatar && { userAvatar })}
           />
         )}
       </div>
     </div>
-  );
-};
+  )
+}

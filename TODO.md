@@ -385,9 +385,9 @@ Before building advanced UI, need to implement basic game completion logic.
 ### ✅ Iteration 36: Error Handling
 **Goal**: Disconnect shows "Connection lost" message, reconnect restores game state
 **Acceptance Criteria**: Graceful handling of connection issues
-- [ ] Add connection status indicators
-- [ ] Implement reconnection logic
-- [ ] Preserve game state on reconnect
+- [x] Add connection status indicators (useGameSocket.tsx tracks connection state)
+- [x] Implement reconnection logic (Socket.IO automatic reconnection)
+- [x] Preserve game state on reconnect (server maintains state, client syncs on reconnect)
 
 ### ✅ Iteration 37: Basic Chat
 **Goal**: Send "Good guess!" message, appears with timestamp in sidebar
@@ -461,7 +461,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [ ] **Rate Limiting**: Add rate limiting for Socket.IO events to prevent abuse
 
 ## UI Enhancements
-- [ ] Make sure the game is not reset when the user refreshes the page
+- [ ] **Page Refresh Persistence**: Make sure the game is not reset when the user refreshes the page (requires session storage or database integration)
 
 ### Landing Page UX Improvements
 - [x] **Header Optimization**: Remove duplicate title ("20Q" + "Twenty Questions") to save space and reduce redundancy
@@ -496,18 +496,18 @@ Before building advanced UI, need to implement basic game completion logic.
   - Inner card/dialog max-width: 560-640px
   - Left sidebar: fixed 256px width
   - Content container to right of sidebar with constrained max-width
-- [ ] **Spacing Scale Standardization**: Use 8px base scale (8/16/24/32/48) for all vertical rhythm consistency
-- [ ] **Typography System**: 
-  - Single font family across all pages
-  - Type scale: 32/24/20/16/14 (H1/H2/H3/body/small)
-  - Heading line-height: 1.2-1.3; body: 1.5
-  - Letter-spacing ≤0.5px on headings
+- [x] **Spacing Scale Standardization**: Use 8px base scale (8/16/24/32/48) for all vertical rhythm consistency
+- [x] **Typography System**: 
+  - Single font family across all pages (Inter via `font-sans`/`font-display`)
+  - Type scale: 32/24/20/16/14 (H1/H2/H3/body/small) implemented as `text-display`/`text-headline`/`text-title`/`text-body`/`text-small`
+  - Heading line-height: 1.2-1.3; body: 1.5 (exact implementation)
+  - Letter-spacing ≤0.5px on headings (-0.02em, -0.01em, 0)
   - Consistent casing for all H1s (Title Case or Sentence case)
-- [ ] **Controls Standardization**:
-  - Button height: 48px desktop / 44px mobile
+- [x] **Controls Standardization**:
+  - Button height: 48px desktop (`h-12`) standardized across primary actions
   - Equal heights for Back, Join, Create, Start buttons
-  - Input height: 44-48px with identical padding and borders
-- [ ] **Alignment Discipline**:
+  - Input height: 48px (`h-12`) with identical padding (`px-4`) and borders
+- [x] **Alignment Discipline**:
   - Left-align all labels and inputs inside cards
   - Don't center labels above left-aligned fields
   - Maintain shared left edge for all fields (single column layout)
@@ -529,7 +529,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - [x] Investigate socket lifecycle management and cleanup
 - [x] Test turn rotation skips disconnected players properly
 - [x] Verify room state synchronization after player leaves
-**Solution**: 3-phase fix with proper room:leave handler, rejoin logic, and auto-turn advancement on disconnect
+**Solution**: VERIFIED COMPLETE - handleQuitGame() calls socketService.leaveRoom(), server has room:leave handler, UI properly updates player lists
 
 ### ✅ **Empty Question List Context Bug** - COMPLETED
 **Problem**: Empty question list shows "Ask your first question" even when it's not the player's turn
@@ -556,11 +556,12 @@ Before building advanced UI, need to implement basic game completion logic.
 **Solution**: Removed hardcoded ' Game' text from headers and updated English translation to include complete title
 
 ## Game Logic Enhancements
-- [x] **LLM-based Guess Detection**: ~~Replace hardcoded win patterns with LLM analysis~~ **COMPLETED** - word.ts:47-64 implements pattern-based guess detection for "Is it [word]?" variations
+- [x] **Pattern-based Guess Detection**: **COMPLETED** - word.ts:34-40 implements efficient pattern-based detection for "Is it [word]?" variations with normalizeQuestion() handling case/punctuation
 
 ## UX Enhancements
-- [x] **Question Validation Loading State**: ~~Show loading spinner during LLM validation~~ **COMPLETED** - ActiveRound.tsx:34 hides question input when roomStatus is 'processing-question'
-- [x] **Auto-hide Scrollbar**: Implement scrollbar that only appears on mouse hover for cleaner UI appearance in question history
+- [x] **Question Validation Loading State**: **COMPLETED** - ActiveRound.tsx disables question input when roomStatus is 'processing-question', prevents double submission
+- [x] **Auto-hide Scrollbar**: **COMPLETED** - index.css implements .scrollbar-auto-hide class with hover-revealed scrollbar for question history
+- [x] **Smooth Auto-scroll**: **COMPLETED** - QuestionList.tsx implements automatic scroll to newest questions with useEffect
 
 ## Development Scripts & Automation
 
@@ -802,10 +803,10 @@ Before building advanced UI, need to implement basic game completion logic.
 ## Future Enhancements
 
 ## Current Status
-**Phase**: Core Game Logic  
-**Completed**: Iteration 29 - LLM Player Agent (with optimized implementation)
-**Current Iteration**: 30 - Mixed Human-AI Games (Already completed, see checkboxes)
-**Next Priority**: Ready for Phase 4 - Database & Polish (Iteration 31+)
+**Phase**: Database & Polish (Phase 4)
+**Completed**: Iteration 30 - Mixed Human-AI Games and UI Design System Standardization
+**Current Iteration**: 31 - Database Integration (Ready to begin)
+**Recent Completion**: UI Design System - Typography, spacing, controls, and alignment standardization fully implemented
 **Blockers**: None
 
 **MCP Documentation**: See `MCP_ARCHITECTURE.md` for comprehensive research and implementation plan
@@ -815,6 +816,7 @@ Before building advanced UI, need to implement basic game completion logic.
 - ✅ **Iteration 28**: Complete MCP Agent Framework with JSON-RPC 2.0 server, Socket.IO bridge, agent player intelligence, and comprehensive testing
 - ✅ **Iteration 29**: LLM Player Agent with optimized strategic action generation, personality-based decision making, and comprehensive testing
 - ✅ **Iteration 30**: Mixed Human-AI Games with AI naming convention, natural turn timing, and seamless multiplayer integration
+- ✅ **UI Design System Standardization**: Complete typography system (Inter font, 32/24/20/16/14 scale), 8px spacing scale, 48px button heights, perfect alignment discipline
 - ✅ **MCP Protocol**: Full compliance with Model Context Protocol specification 2025-06-18
 - ✅ **Agent Intelligence**: AI-Personality-XXXX naming, strategic question generation, confidence-based guessing, comprehensive fallback systems
 - ✅ **Real-time Integration**: Event handling mirrors frontend patterns, seamless human-AI mixed gameplay support
@@ -830,6 +832,49 @@ Ready to proceed with database integration and production polish features from P
 4. ✅ **AI Agent Strategic Questions**: **COMPLETED** - generateStrategicAction() in strategicAction.ts provides intelligent question generation
 
 ## Future Enhancements (Deferred)
+
+### Text-to-Speech Feature
+
+**Epic**: Voice narration system to enhance gameplay accessibility and immersion
+
+#### ✅ Basic Implementation Complete
+- **TTS Functionality**: Backend generates TTS audio and broadcasts to all players
+- **Frontend Integration**: Browser automatically plays received TTS audio
+- **Russian Language Support**: TTS works with Russian questions and answers
+
+#### 🐛 Current TTS Issues (Priority Fixes Needed)
+- **Question Truncation**: Questions are being trimmed/cut off in TTS audio
+- **Missing Answer**: Answer portion is not being included in TTS playback
+- **Unnatural Speech**: TTS expression/tone is too quick and robotic, needs more natural pacing
+- **Audio Format Optimization**: May need different audio parameters for better quality
+
+#### Core Features:
+- **Question & Answer Narration**: As soon as LLM provides answer, read aloud both the question and answer using natural voice synthesis
+- **Win Celebration**: Congratulate the game winner with enthusiastic voice message (e.g., "Congratulations! You correctly guessed [word] in [number] questions!")
+- **Loss Notification**: Inform players respectfully when game is lost (e.g., "Game over. The answer was [word]. Better luck next round!")
+- **Complementary Design**: Voice features complement, not replace, existing textual UI elements
+- **Host Control**: Game host can enable/disable text-to-speech when creating room
+
+#### Implementation Tasks:
+- [ ] **Browser Speech Synthesis Integration**: Use Web Speech API's `speechSynthesis` for cross-browser compatibility
+- [ ] **Voice Settings Configuration**: Add text-to-speech toggle to room creation settings in `GameSettings.tsx`
+- [ ] **Answer Narration**: Integrate TTS with `QuestionAnswerItem.tsx` to read question/answer pairs
+- [ ] **Win/Loss Voice Messages**: Enhance `WinModal.tsx` and `LoseModal.tsx` with celebratory/consolatory voice messages
+- [ ] **Voice Queue Management**: Handle multiple rapid questions with proper speech queuing and cancellation
+- [ ] **Accessibility Controls**: Allow players to adjust speech rate, voice selection, and volume
+- [ ] **Multilingual Support**: Ensure TTS works with both English and Russian content using appropriate language codes
+
+#### Technical Considerations:
+- **Performance**: Ensure voice synthesis doesn't block UI updates or game flow
+- **Browser Compatibility**: Graceful fallback when TTS not supported or disabled
+- **User Preference Persistence**: Remember individual player's TTS preferences across sessions
+- **Interruption Handling**: Allow users to skip/stop current speech if needed
+
+#### Benefits:
+- **Accessibility**: Assists visually impaired players and improves inclusive gameplay
+- **Immersion**: Creates more engaging, game-show-like experience
+- **Multitasking**: Players can listen while focusing on strategy rather than reading
+- **Social Enhancement**: Voice announcements create shared moment during wins/losses
 
 ### Multilingual Support (English + Russian) - SKIPPED
 *Originally planned as Phase 2, moved to future enhancements*

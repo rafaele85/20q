@@ -1,5 +1,5 @@
-import { PendingQuestionSpinner } from './PendingQuestionSpinner';
-import { useTranslation } from '../i18n/useTranslation';
+import { PendingQuestionSpinner } from './PendingQuestionSpinner'
+import { useTranslation } from '../i18n/useTranslation'
 
 type AnswerProps = {
   answer: string;
@@ -7,7 +7,7 @@ type AnswerProps = {
 };
 
 export const Answer = ({ answer, isCurrentUser }: AnswerProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
   
   return (
     <div className={`mt-1 text-xs ${isCurrentUser ? 'text-right' : 'text-left'}`}>
@@ -27,5 +27,5 @@ export const Answer = ({ answer, isCurrentUser }: AnswerProps) => {
         </span>
       )}
     </div>
-  );
-};
+  )
+}

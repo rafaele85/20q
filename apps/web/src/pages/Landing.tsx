@@ -1,7 +1,7 @@
-import { TopLanguageSelector } from '../components/TopLanguageSelector';
-import { HowToPlaySection } from '../components/HowToPlaySection';
-import { GameTitleSection } from '../components/GameTitleSection';
-import { LandingActionButtons } from '../components/LandingActionButtons';
+import { TopLanguageSelector } from '../components/TopLanguageSelector'
+import { HowToPlaySection } from '../components/HowToPlaySection'
+import { GameTitleSection } from '../components/GameTitleSection'
+import { LandingActionButtons } from '../components/LandingActionButtons'
 
 export const Landing = () => {
 
@@ -31,5 +31,5 @@ export const Landing = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}

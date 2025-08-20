@@ -1,4 +1,4 @@
-import { useTranslation } from '../i18n/useTranslation';
+import { useTranslation } from '../i18n/useTranslation'
 
 type FormActionButtonsProps = {
   onBack: () => void;
@@ -19,11 +19,11 @@ export const FormActionButtons = ({
   loadingText,
   submitVariant = 'green',
 }: FormActionButtonsProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
   
   const submitColorClasses = submitVariant === 'green' 
     ? 'bg-green-600 hover:bg-green-700 focus:bg-green-700 hover:shadow-green-500/25 focus:shadow-green-500/25 focus:ring-green-400/50'
-    : 'bg-blue-600 hover:bg-blue-700 focus:bg-blue-700 hover:shadow-blue-500/25 focus:shadow-blue-500/25 focus:ring-blue-400/50';
+    : 'bg-blue-600 hover:bg-blue-700 focus:bg-blue-700 hover:shadow-blue-500/25 focus:shadow-blue-500/25 focus:ring-blue-400/50'
 
   return (
     <div className="flex gap-3">
@@ -41,5 +41,5 @@ export const FormActionButtons = ({
         {isLoading ? loadingText : submitText}
       </button>
     </div>
-  );
-};
+  )
+}

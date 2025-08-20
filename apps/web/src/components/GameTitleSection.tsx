@@ -1,7 +1,7 @@
-import { useTranslation } from '../i18n/useTranslation';
+import { useTranslation } from '../i18n/useTranslation'
 
 export const GameTitleSection = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   return (
     <>
@@ -19,5 +19,5 @@ export const GameTitleSection = () => {
         <p className="leading-relaxed">{t('landing.mystery')}</p>
       </div>
     </>
-  );
-};
+  )
+}

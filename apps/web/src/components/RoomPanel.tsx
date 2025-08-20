@@ -1,7 +1,7 @@
-import type { ExtendedRoomState } from '@20q/types';
-import { WaitingForRoundStart } from './WaitingForRoundStart';
-import { WaitingForWordGeneration } from './WaitingForWordGeneration';
-import { ActiveRound } from './ActiveRound';
+import type { ExtendedRoomState } from '@20q/types'
+import { WaitingForRoundStart } from './WaitingForRoundStart'
+import { WaitingForWordGeneration } from './WaitingForWordGeneration'
+import { ActiveRound } from './ActiveRound'
 
 type RoomPanelProps = {
   show: boolean;
@@ -27,10 +27,10 @@ export const RoomPanel = ({
   roomStatus,
 }: RoomPanelProps) => {
   if (!show || !room) {
-    return null;
+    return null
   }
 
-  const isRoundActive = room.currentRound !== null;
+  const isRoundActive = room.currentRound !== null
 
   // Determine which state to show
   if (!isRoundActive) {
@@ -45,7 +45,7 @@ export const RoomPanel = ({
           />
         </div>
       </div>
-    );
+    )
   }
 
   if (isRoundActive && roomStatus === 'generating-word') {
@@ -56,7 +56,7 @@ export const RoomPanel = ({
           <WaitingForWordGeneration />
         </div>
       </div>
-    );
+    )
   }
 
   // State 3: Active Game - Round started and word generated
@@ -74,5 +74,5 @@ export const RoomPanel = ({
         />
       </div>
     </div>
-  );
-};
+  )
+}

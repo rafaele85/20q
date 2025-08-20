@@ -1,13 +1,13 @@
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
+import i18n from 'i18next'
+import { initReactI18next } from 'react-i18next'
 import {
  DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, translations, 
-} from '@20q/types';
+} from '@20q/types'
 
 // Build resources object dynamically from supported languages using shared translations
 const resources = Object.fromEntries(
   SUPPORTED_LANGUAGES.map((lang) => [lang, { translation: translations[lang] }]),
-);
+)
 
 void i18n
   .use(initReactI18next)
@@ -21,6 +21,6 @@ void i18n
     
     // Enable debug mode in development
     debug: false,
-  });
+  })
 
-export default i18n;
+export default i18n

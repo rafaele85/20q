@@ -4,7 +4,7 @@ type StepIconProps = {
 };
 
 export const StepIcon = ({ type, size = 'large' }: StepIconProps) => {
-  const iconSize = size === 'small' ? 'w-4 h-4' : 'w-6 h-6';
+  const iconSize = size === 'small' ? 'w-4 h-4' : 'w-6 h-6'
   
   const icons = {
     question: (
@@ -22,7 +22,7 @@ export const StepIcon = ({ type, size = 'large' }: StepIconProps) => {
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     ),
-  };
+  }
 
-  return icons[type];
-};
+  return icons[type]
+}

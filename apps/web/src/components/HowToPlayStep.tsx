@@ -1,5 +1,5 @@
-import { type ReactNode } from 'react';
-import { useTranslation } from '../i18n/useTranslation';
+import { type ReactNode } from 'react'
+import { useTranslation } from '../i18n/useTranslation'
 
 type HowToPlayStepProps = {
   icon: ReactNode;
@@ -9,7 +9,7 @@ type HowToPlayStepProps = {
 };
 
 export const HowToPlayStep = ({ icon, stepNumber, description, colorClass }: HowToPlayStepProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   return (
     <div className="text-center">
@@ -19,5 +19,5 @@ export const HowToPlayStep = ({ icon, stepNumber, description, colorClass }: How
       <h4 className="font-display text-title text-white mb-2">{t('landing.step')} {stepNumber}</h4>
       <p className="text-white/80 font-sans text-small">{description}</p>
     </div>
-  );
-};
+  )
+}
