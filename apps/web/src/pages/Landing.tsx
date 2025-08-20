@@ -28,13 +28,17 @@ export const Landing = () => {
         <TopLanguageSelector />
       </div>
       
-      {/* Main content with top alignment */}
-      <div className="min-h-screen flex flex-col pt-6 pb-6 px-6 relative z-10">
-        <div className="text-center w-[768px] mx-auto px-6">
+      {/* Page container with max-width constraint */}
+      <div className="min-h-screen max-w-[1200px] mx-auto relative z-10">
+        {/* 12-column grid with 24px gutters */}
+        <div className="grid grid-cols-12 gap-6 px-6 py-8 min-h-screen">
+          {/* Centered content spanning most columns */}
+          <div className="col-span-12 lg:col-start-2 lg:col-span-10 xl:col-start-3 xl:col-span-8 self-center">
+            <div className="text-center w-full max-w-[768px] mx-auto px-6">
           {/* Main Content with Glassmorphism */}
-          <div className="bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+          <div className="bg-white/10 backdrop-blur-md border border-white/30 rounded-xl p-8 shadow-2xl relative overflow-hidden">
             {/* Subtle inner glow */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent rounded-2xl pointer-events-none"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent rounded-xl pointer-events-none"></div>
             
             {/* Content wrapper */}
             <div className="relative z-10">
@@ -61,17 +65,19 @@ export const Landing = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={handleNewGame}
-                  className="font-sans text-body font-semibold bg-green-600 hover:bg-green-700 text-white py-4 px-12 rounded-2xl shadow-lg hover:shadow-2xl hover:shadow-green-500/25 transform hover:scale-105 hover:-translate-y-0.5 transition-all duration-300"
+                  className="font-sans text-body font-semibold bg-green-600 hover:bg-green-700 focus:bg-green-700 text-white py-4 px-12 rounded-xl shadow-lg hover:shadow-2xl hover:shadow-green-500/25 focus:shadow-2xl focus:shadow-green-500/25 transform hover:scale-105 hover:-translate-y-0.5 focus:scale-105 focus:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-green-400/50 transition-all duration-300"
                 >
                   {t('landing.newGame')}
                 </button>
                 <button
                   onClick={handleJoinGame}
-                  className="font-sans text-body font-semibold bg-blue-600 hover:bg-blue-700 text-white py-4 px-12 rounded-2xl shadow-lg hover:shadow-2xl hover:shadow-blue-500/25 transform hover:scale-105 hover:-translate-y-0.5 transition-all duration-300"
+                  className="font-sans text-body font-semibold bg-blue-600 hover:bg-blue-700 focus:bg-blue-700 text-white py-4 px-12 rounded-xl shadow-lg hover:shadow-2xl hover:shadow-blue-500/25 focus:shadow-2xl focus:shadow-blue-500/25 transform hover:scale-105 hover:-translate-y-0.5 focus:scale-105 focus:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-blue-400/50 transition-all duration-300"
                 >
                   {t('landing.joinGame')}
                 </button>
               </div>
+            </div>
+          </div>
             </div>
           </div>
         </div>
